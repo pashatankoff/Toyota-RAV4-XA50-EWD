@@ -1,7 +1,8 @@
 /* EWD fetch shim: file://-режим без сервера.
    На file:// браузер блокирует fetch к локальным файлам — shim отдаёт данные
    из window.__EWD_DATA (ewd_data.js) и чанков pos_svgs/*.js.
-   На http(s) всё работает как раньше. */
+   На http(s) всё работает как раньше.
+   Также: ewdMarkHi() — мигающая чёткая окантовка выноски в окне «Расположение». */
 (function () {
   var isFile = location.protocol === 'file:';
   var orig = window.fetch ? window.fetch.bind(window) : null;
@@ -40,5 +41,23 @@
       s.onerror = function () { rej(new Error('SVG-чанк не найден: ' + base)); };
       document.head.appendChild(s);
     });
+  };
+
+  /* ewdMarkHi(svg, el): мигающая ЧЁТКАЯ окантовка самой выноски (без rect —
+     не захватывает соседей). Контур 1px (drop-shadow без размытия) + мигание. */
+  function ensureStyle() {
+    if (document.getElementById('ewdHiStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'ewdHiStyle';
+    st.textContent =
+      '.ewdHiMark{filter:drop-shadow(1px 0 0 #ff1a1a) drop-shadow(-1px 0 0 #ff1a1a) drop-shadow(0 1px 0 #ff1a1a) drop-shadow(0 -1px 0 #ff1a1a);animation:ewdHiBlink .55s step-start infinite}' +
+      '.ewdHiText{fill:#f00;font-weight:700;animation:ewdHiBlink .55s step-start infinite}' +
+      '@keyframes ewdHiBlink{0%,100%{opacity:1}50%{opacity:.28}}';
+    document.head.appendChild(st);
+  }
+  window.ewdMarkHi = function (svg, el) {
+    if (!el) return;
+    ensureStyle();
+    el.classList.add('ewdHiMark');
   };
 })();

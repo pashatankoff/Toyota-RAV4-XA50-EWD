@@ -28,6 +28,12 @@ body{display:flex;flex-direction:column}
 /* filter bar */
 #filterbar{display:flex;align-items:center;gap:12px;background:#eaf0f6;border-bottom:1px solid #d0d8e0;padding:6px 14px;font-size:12px;color:#345;flex-wrap:wrap}
 #filterbar .flabel{color:#67808f;font-weight:600}
+/* favorites */
+.row .fav{cursor:pointer;color:#b9c2cc;font-size:15px;margin-left:8px;user-select:none;line-height:1;flex:none}
+.row .fav:hover{color:#e8a700}
+.row .fav.on{color:#e8a700}
+#favOnly{border:1px solid #c3ced9;background:#fff;color:#345;border-radius:5px;padding:4px 11px;cursor:pointer;font-size:12px}
+#favOnly.on{background:#e8a700;border-color:#c78f00;color:#fff}
 .fgroup{display:inline-flex;border:1px solid #c3ced9;border-radius:5px;overflow:hidden}
 .fgroup button{border:none;background:#fff;color:#345;padding:4px 11px;cursor:pointer;font-size:11.5px;border-right:1px solid #d5dee8}
 .fgroup button:last-child{border-right:none}
@@ -72,6 +78,7 @@ body{display:flex;flex-direction:column}
   <span class="flabel">Engine</span>
   <select id="fEngine"><option value="all">All</option></select>
   <button id="fReset">Reset</button>
+  <button id="favOnly" title="Показывать только избранные системы">★ Только избранные</button>
   <span id="fCount" style="margin-left:auto;color:#67808f"></span>
 </div>
 <div id="main">
@@ -3354,6 +3361,10 @@ function el(t,c,x){const e=document.createElement(t); if(c)e.className=c; if(x!=
 
 function icon(tw){ const s=el('span','tw'); if(tw) s.innerHTML='&#9654;'; return s; }
 
+function favIdOf(d){ return String((d&&(d.code||d.partNo||d.name))||''); }
+function favMap(){ try{ return JSON.parse(localStorage.getItem('ewdFavs')||'{}'); }catch(e){ return {}; } }
+function isFav(d){ return !!favMap()[favIdOf(d)]; }
+function toggleFav(d, st){ const m=favMap(); const id=favIdOf(d); if(m[id]) delete m[id]; else m[id]=1; localStorage.setItem('ewdFavs', JSON.stringify(m)); const on=!!m[id]; st.classList.toggle('on', on); st.textContent=on?'★':'☆'; applyFilter(); }
 function buildRow(label, kind, data, hasKids){
   const row=el('div','row '+kind);
   row.dataset.kind=kind;
@@ -3361,6 +3372,13 @@ function buildRow(label, kind, data, hasKids){
   row.appendChild(tw);
   const nm=el('span','nm',label); row.appendChild(nm);
   row._data=data;
+  if((kind==='sys'||kind==='cat') && data){
+    const fav=isFav(data);
+    const st=el('span','fav'+(fav?' on':''), fav?'★':'☆');
+    st.title='Избранное — показывать в фильтре «★ Только избранные»';
+    st.addEventListener('click',(e)=>{ e.stopPropagation(); toggleFav(data, st); });
+    row.appendChild(st);
+  }
   return row;
 }
 
@@ -3547,9 +3565,20 @@ function sysMatches(sys){
 }
 function applyFilter(){
   let shown=0, total=0;
+  const favOnly=document.getElementById('favOnly').classList.contains('on');
+  const fm=favMap();
   document.querySelectorAll('.row.sys').forEach(r=>{
     total++;
-    const ok=sysMatches(r._data);
+    let favOk=true;
+    if(favOnly){
+      favOk=!!fm[favIdOf(r._data)];
+      if(!favOk){
+        const ck=r.closest('.kids');
+        const catRow=ck&&ck.parentElement?ck.parentElement.querySelector(':scope > .row.cat'):null;
+        if(catRow&&fm[favIdOf(catRow._data)]) favOk=true;
+      }
+    }
+    const ok=sysMatches(r._data) && favOk;
     r.parentElement.classList.toggle('hidden',!ok);
     if(ok) shown++;
   });
@@ -3582,6 +3611,8 @@ function initFilter(){
     });
   });
   sel.addEventListener('change',applyFilter);
+  const favBtn=document.getElementById('favOnly');
+  favBtn.addEventListener('click',()=>{ favBtn.classList.toggle('on'); applyFilter(); });
   document.getElementById('fReset').addEventListener('click',()=>{
     document.querySelectorAll('.fgroup').forEach(g=>g.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i===0)));
     sel.value='all'; applyFilter();

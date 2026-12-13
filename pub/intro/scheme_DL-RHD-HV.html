@@ -75,8 +75,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
 #fbModal .fbWrap{background:#fff;border:1px solid #d5dee8;border-radius:8px;padding:6px}
 #fbModal .fbNote{margin-top:8px;font-size:12px;color:#666}
 </style>
-<script src="ewd_data.js"></script>
-<script src="ewd_fetch_shim.js"></script>
+<script src="ewd_data.js?v=2"></script>
+<script src="ewd_fetch_shim.js?v=3"></script>
 </head>
 <body>
 <header><span class="b">DL-RHD-HV (SYS055)</span><span class="s">System Circuit · 16 layers · 55 components</span>
@@ -4406,14 +4406,14 @@ function __ld(u,k){ try{ fetch(u).then(function(r){return r.json()}).then(functi
 __ld('conn_map.json?v=5','CONNMAP');
 __ld('signal_decoder.json?v=5','SIGDEC');
 __ld('pin_signals.json?v=5','PINSIG');
-__ld('signal_dict.json?v=5','SIGDICT');
+__ld('signal_dict.json?v=6','SIGDICT');
 __ld('block_signals.json?v=5','BLOCKSIG');
 __ld('fitbody_index.json?v=5','FITIDX');
-__ld('pin_detail.json?v=5','PINDETAIL');
+__ld('pin_detail.json?v=6','PINDETAIL');
 function closeDetail(){ var m=document.getElementById('detailModal'); if(m) m.style.display='none'; }
 function loadPinDetail(){ if(window.PINDETAIL&&window.PINDETAIL.__ok) return Promise.resolve(window.PINDETAIL);
   if(!window.__posLoad){ window.__posLoad=fetch('pos_index.json?v=2').then(function(r){return r.json()}).then(function(m){window.POSIDX=m||{};}).catch(function(){window.POSIDX=window.POSIDX||{};}); }
-  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=5').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
+  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=6').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
 function eH(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function zoomImg(src){ var lb=document.getElementById('imgLb'); if(!lb){ lb=document.createElement('div'); lb.id='imgLb'; lb.onclick=function(){lb.style.display='none';}; lb.innerHTML='<img alt="">'; document.body.appendChild(lb); } var im=lb.querySelector('img'); im.src=src; lb.style.display='flex'; }
 function openFitBody(name,page,code){
@@ -4475,7 +4475,7 @@ function openFitBody(name,page,code){
       var match=false;
       if(code){ match=(ac===String(code).toLowerCase()); }
       else { match=!!(tt&&nm&&tt.indexOf(nm)>=0); }
-      if(match){ found.push(a); a.style.filter='drop-shadow(0 0 3px #f00) drop-shadow(0 0 6px #f00)'; }
+      if(match){ found.push(a); ewdMarkHi(svg,a); }
     }
     if(found.length){
       if(code){ note.innerHTML='Подсвечен разъём '+eH(code)+' — кружок с его кодом на схеме.'; }
@@ -4484,7 +4484,7 @@ function openFitBody(name,page,code){
       var texts=svg.querySelectorAll('text'), tf=0;
       for(var ti=0;ti<texts.length;ti++){
         var tx=(texts[ti].textContent||'').trim().toLowerCase();
-        if(nm&&tx===nm){ texts[ti].style.fill='#f00'; texts[ti].style.fontWeight='bold'; tf++; }
+        if(nm&&tx===nm){ texts[ti].classList.add('ewdHiText'); tf++; }
       }
       if(tf){ note.innerHTML='Подсвечена метка «'+eH(name)+'» на схеме расположения.'; }
       else { note.innerHTML='Маркер для «'+eH(name)+'»'+(code?' (разъём '+eH(code)+')':'')+' не найден — показана вся страница.'; }
@@ -4518,9 +4518,10 @@ function posPages(cd,nm){
   return out.slice(0,2);
 }
 function posLabel(fn){
-  var m=String(fn).match(/fitBody[LR]?-?([PWG]\d*)/i);
-  if(m) return m[1];
-  return String(fn).replace(/^scheme_/,'').replace(/\.html$/,'');
+  var s=String(fn);
+  var m=s.match(/fitBody([LR])-?([PWG]\d*)/i);
+  if(m) return m[2]+' · '+m[1].toUpperCase();
+  return s.replace(/^scheme_/,'').replace(/\.html$/,'');
 }
 function openDetail(){
   var sel=window._sel; if(!sel) return;
