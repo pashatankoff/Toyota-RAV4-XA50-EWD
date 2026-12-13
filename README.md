@@ -120,10 +120,14 @@ Toyota-RAV4-XA50 EWD/
 3. Репозиторий создан, код загружен. Все дальнейшие правки: кнопка **Sync/Commit** в VS Code.
 
 ### Релиз для скачивания
-1. На странице репозитория GitHub: **Releases → Create a new release**.
-2. Тег, например `v1.0`, название «Toyota-RAV4-XA50 EWD (Electrical Wiring Diagram) — интерактивные схемы».
-3. GitHub автоматически приложит архив **Source code (zip)** — этого достаточно: пользователь скачивает, распаковывает и открывает `START_HERE.html`.
-4. Можно дополнительно приложить свой ZIP с `pub/` на случай, если нужна «чистая» поставка без `tools/`.
+* **Готовый релиз v0.1:** https://github.com/pashatankoff/Toyota-RAV4-XA50-EWD/releases/tag/v0.1
+  — архив `Toyota-RAV4-XA50-EWD-v0.1.zip` (43 МБ): распаковать → `START_HERE.html`
+  или `start_server.bat`.
+* Сборка архива: `powershell -ExecutionPolicy Bypass -File tools\make_release.ps1 -Version 0.2`
+  (ZIP собирается Python'ом — пути в архиве через `/`, распаковка работает
+  на Windows / macOS / Linux).
+* Следующий релиз: **Releases → Create a new release**, тег `v0.2`, к ассетам
+  приложить свежесобранный ZIP (GitHub сам добавит Source code).
 
 ### Пользователю релиза
 Скачать ZIP → распаковать → **двойной клик по `START_HERE.html`** (или `start_server.bat` для режима сервера). Ничего устанавливать не нужно.
