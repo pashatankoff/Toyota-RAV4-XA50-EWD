@@ -1,0 +1,41 @@
+﻿<?xml version="1.0"?>
+<!-- Generator: Adobe Illustrator 10.0, SVG Export Plug-In . SVG Version: 3.0.0 Build 77)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"[
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+	<!ENTITY st0 "fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st1 "fill:none;stroke:#000000;stroke-width:0.6;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st2 "font-size:6px;">
+	<!ENTITY st3 "font-family:'Arial';">
+	<!ATTLIST svg
+		ewd:ver CDATA #IMPLIED
+		xmlns:ewd CDATA #FIXED "http://shcl.co.jp/ewd"
+		xmlns:a CDATA #FIXED "http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/">
+	<!ATTLIST g
+		ewd:pinNo CDATA #IMPLIED>
+]>
+<svg width="91.651" height="19.414" viewBox="0 0 91.651 19.414" style="overflow:visible;enable-background:new 0 0 91.651 19.414" xml:space="preserve" onload="call_execInitLoadProc_svg('connector')" ewd:ver="2.3.2.17" xmlns="&ns_svg;" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" xmlns:ewd="http://shcl.co.jp/ewd" xmlns:xlink="&ns_xlink;">
+<script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js"/>
+<g id="レイヤー_1">
+	<path style="&st1;" d="M40.16,14.665V0.5"/>
+	<path style="&st1;" d="M54.324,0.5v14.165"/>
+	<path style="&st1;" d="M68.489,0.5l5.666,3.541l-5.666,3.542l5.666,3.541l-5.666,3.541"/>
+	<path style="&st1;" d="M25.996,0.5L20.33,4.041l5.666,3.542l-5.666,3.541l5.666,3.541"/>
+	<path style="&st1;" d="M85.486,4.75v2.833"/>
+	<path style="&st0;" d="M85.486,0.5H0.5v14.165h5.666v4.25H20.33v-4.25h65.156"/>
+	<path style="&st0;" d="M85.486,0.5v4.25h2.833V0.5h2.833v7.083h-5.666v7.082"/>
+	<path style="&st1;" d="M25.996,14.665V0.5"/>
+	<path style="&st1;" d="M68.489,14.665V0.5"/>
+	<path style="&st1;" d="M6.166,0.5l2.833,2.833h8.499L20.33,0.5"/>
+	<g ewd:pinNo="1">
+		<text transform="matrix(1 0 0 1 31.4146 9.7676)"><tspan x="0" y="0" style="&st3; &st2;">1</tspan></text>
+	</g>
+	<g ewd:pinNo="2">
+		<text transform="matrix(1 0 0 1 45.5791 9.7676)"><tspan x="0" y="0" style="&st3; &st2;">2</tspan></text>
+	</g>
+	<g ewd:pinNo="3">
+		<text transform="matrix(1 0 0 1 59.7432 9.7676)"><tspan x="0" y="0" style="&st3; &st2;">3</tspan></text>
+	</g>
+</g>
+</svg>

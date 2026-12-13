@@ -1,0 +1,4722 @@
+{
+"ABFS": {
+"en": "Airbag activation signal",
+"ru": "Сигнал активации подушек безопасности",
+"flag": "модельный"
+},
+"ACAN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ACC": {
+"en": "ACC power supply",
+"ru": "Питание ACC",
+"flag": "модельный"
+},
+"ACC1": {
+"en": "Power source (ACC)",
+"ru": "Источник питания (ACC)",
+"flag": "модельный"
+},
+"ACCD": {
+"en": "ACC signal",
+"ru": "Сигнал ACC (зажигание аксессуаров)",
+"flag": "стандарт"
+},
+"ACCI": {
+"en": "ACC relay",
+"ru": "Реле ACC",
+"flag": "модельный"
+},
+"ACL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ACPB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ACPE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ACT": {
+"en": "Door lock motor lock drive output",
+"ru": "Выход управления запиранием электропривода замка двери",
+"flag": "модельный"
+},
+"ACT+": {
+"en": "Door lock motor lock drive output",
+"ru": "Выход управления запиранием электропривода замка двери",
+"flag": "модельный"
+},
+"ACT-": {
+"en": "Door lock motor lock drive output",
+"ru": "Выход управления запиранием электропривода замка двери",
+"flag": "модельный"
+},
+"ACTD": {
+"en": "Driver door lock motor unlock drive output",
+"ru": "Выход управления отпиранием электропривода замка двери водителя",
+"flag": "модельный"
+},
+"ACTG": {
+"en": "Collision door lock release signal",
+"ru": "Сигнал отпирания замков дверей при столкновении",
+"flag": "модельный"
+},
+"ADIM": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ADPG": {
+"en": "External device connection detection signal",
+"ru": "Сигнал обнаружения подключения внешнего устройства",
+"flag": "модельный"
+},
+"AGND": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"AHBI": {
+"en": "Auto high beam switch signal input",
+"ru": "Вход сигнала выключателя автоматического дальнего света",
+"flag": "модельный"
+},
+"AHID": {
+"en": "Auto high beam switch indicator drive output",
+"ru": "Выход управления индикатором выключателя автоматического дальнего света",
+"flag": "модельный"
+},
+"ALI": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ALSD": {
+"en": "TRAIL mode switch (integration control and panel assembly) signal",
+"ru": "Сигнал переключателя режима TRAIL (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"AM": {
+"en": "Constant power source",
+"ru": "Источник постоянного питания",
+"flag": "модельный"
+},
+"AM1": {
+"en": "Ignition switch AM1",
+"ru": "Выключатель зажигания AM1",
+"flag": "модельный"
+},
+"AMD": {
+"en": "Same as auxiliary battery voltage",
+"ru": "Равно напряжению вспомогательной АКБ",
+"flag": "модельный"
+},
+"AMR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ANT1": {
+"en": "Transponder key coil power source",
+"ru": "Источник питания катушки транспондерного ключа",
+"flag": "модельный"
+},
+"ANT2": {
+"en": "Transponder key coil communication signal",
+"ru": "Сигнал связи катушки транспондерного ключа",
+"flag": "модельный"
+},
+"ARI": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ASGN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ASL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ASLM": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"AU1": {
+"en": "Audio input 1",
+"ru": "Аудиовход 1",
+"flag": "модельный"
+},
+"AU2": {
+"en": "Audio input 2",
+"ru": "Аудиовход 2",
+"flag": "модельный"
+},
+"AUTO": {
+"en": "Power window motor AUTO UP input",
+"ru": "Выход автоматического подъема электродвигателя электрического стеклоподъемника (AUTO UP)",
+"flag": "модельный"
+},
+"AUXI": {
+"en": "Auxiliary input",
+"ru": "Дополнительный вход",
+"flag": "модельный"
+},
+"AZBI": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BACK": {
+"en": "Back",
+"ru": "Задний ход",
+"flag": "модельный"
+},
+"BAT": {
+"en": "HIGH-level CAN bus line - Battery positive (+)",
+"ru": "Питание от аккумулятора",
+"flag": "стандарт"
+},
+"BATB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BATT": {
+"en": "Battery (for measuring battery voltage and for ECM memory)",
+"ru": "Питание от аккумулятора",
+"flag": "стандарт"
+},
+"BBL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BBL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BBR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BBR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BBZ": {
+"en": "No. 2 clearance warning buzzer signal",
+"ru": "Сигнал зуммера системы помощи при парковке № 2",
+"flag": "модельный"
+},
+"BCB+": {
+"en": "Power source to front television camera",
+"ru": "Источник питания передней телекамеры",
+"flag": "модельный"
+},
+"BCL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BCL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BCR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BCR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BCTY": {
+"en": "Back door courtesy light switch input",
+"ru": "Вход концевого выключателя плафона двери багажного отделения",
+"flag": "модельный"
+},
+"BCV+": {
+"en": "Front television camera assembly display ground",
+"ru": "Масса дисплея передней телекамеры в сборе",
+"flag": "модельный"
+},
+"BCV-": {
+"en": "Front television camera assembly display ground",
+"ru": "Масса дисплея передней телекамеры в сборе",
+"flag": "модельный"
+},
+"BCYL": {
+"en": "No. 1 luggage compartment light assembly output",
+"ru": "Выход плафона освещения багажного отделения № 1 в сборе",
+"flag": "модельный"
+},
+"BD+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BD-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BDDN": {
+"en": "Back door control switch signal",
+"ru": "Сигнал выключателя управления дверью багажного отделения",
+"flag": "модельный"
+},
+"BDL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BDL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BDR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BDR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BDSU": {
+"en": "Back door opener switch input",
+"ru": "Вход выключателя отпирания двери багажного отделения",
+"flag": "модельный"
+},
+"BE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BECU": {
+"en": "Auxiliary battery power supply",
+"ru": "Питание вспомогательной АКБ",
+"flag": "модельный"
+},
+"BFG": {
+"en": "Fog light switch off",
+"ru": "Выключатель противотуманных фар выключен",
+"flag": "модельный"
+},
+"BFL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BFL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BFR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BFR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BGND": {
+"en": "Front television camera assembly display ground",
+"ru": "Масса дисплея передней телекамеры в сборе",
+"flag": "модельный"
+},
+"BHT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BI": {
+"en": "+B power source input",
+"ru": "Вход питания +B",
+"flag": "модельный"
+},
+"BIN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BIN1": {
+"en": "Battery",
+"ru": "Аккумуляторная батарея",
+"flag": "модельный"
+},
+"BIN2": {
+"en": "Battery",
+"ru": "Аккумуляторная батарея",
+"flag": "модельный"
+},
+"BL": {
+"en": "Back-up light relay",
+"ru": "Реле фонарей заднего хода",
+"flag": "модельный"
+},
+"BLB": {
+"en": "IG power source",
+"ru": "Источник питания IG",
+"flag": "модельный"
+},
+"BLGD": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"BLPE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BLPU": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BLPV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BLPW": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BLSW": {
+"en": "Panoramic view monitor switch signal",
+"ru": "Сигнал выключателя системы панорамного обзора",
+"flag": "модельный"
+},
+"BLW": {
+"en": "Blower motor speed control signal",
+"ru": "Сигнал управления частотой вращения электродвигателя вентилятора",
+"flag": "модельный"
+},
+"BM1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BM2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BNT1": {
+"en": "Engine hood courtesy switch (hood lock assembly) signal",
+"ru": "Сигнал концевого выключателя капота (замка капота в сборе)",
+"flag": "модельный"
+},
+"BO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BO1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BOF": {
+"en": "Power source for front sensor circuit",
+"ru": "Источник питания для цепи переднего датчика",
+"flag": "модельный"
+},
+"BOR": {
+"en": "Power source for rear sensor circuit",
+"ru": "Источник питания для цепи заднего датчика",
+"flag": "модельный"
+},
+"BRB": {
+"en": "IG power source",
+"ru": "Источник питания IG",
+"flag": "модельный"
+},
+"BRE2": {
+"en": "Ground (vacuum sensor assembly)",
+"ru": "Масса (датчика разрежения в сборе)",
+"flag": "модельный"
+},
+"BRGD": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"BRK": {
+"en": "Brake",
+"ru": "Тормоз",
+"flag": "модельный"
+},
+"BRVC": {
+"en": "Vacuum sensor assembly power supply",
+"ru": "Питание датчика разрежения в сборе",
+"flag": "модельный"
+},
+"BS": {
+"en": "ABS solenoid relay power supply",
+"ru": "Питание реле соленоидов ABS",
+"flag": "модельный"
+},
+"BSL+": {
+"en": "Blind spot monitor indicator comes on",
+"ru": "Индикатор системы мониторинга слепых зон загорается",
+"flag": "модельный"
+},
+"BSLC": {
+"en": "4WD ECU assembly power supply",
+"ru": "Питание блока управления 4WD",
+"flag": "модельный"
+},
+"BSM": {
+"en": "Outer rear view mirror indicator comes on",
+"ru": "Индикатор наружного зеркала заднего вида загорается",
+"flag": "модельный"
+},
+"BSR+": {
+"en": "Blind spot monitor indicator comes on",
+"ru": "Индикатор системы мониторинга слепых зон загорается",
+"flag": "модельный"
+},
+"BTH+": {
+"en": "Serial communication",
+"ru": "Последовательная связь",
+"flag": "модельный"
+},
+"BTH-": {
+"en": "Serial communication",
+"ru": "Последовательная связь",
+"flag": "модельный"
+},
+"BUS": {
+"en": "BUS IC control signal",
+"ru": "Сигнал управления микросхемой шины (BUS IC)",
+"flag": "модельный"
+},
+"BUZ": {
+"en": "RCTA buzzer (blind spot monitor buzzer) operation signal",
+"ru": "Сигнал управления зуммером RCTA (зуммер системы контроля слепых зон)",
+"flag": "модельный"
+},
+"BZN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BZP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"BZR": {
+"en": "Wireless door lock buzzer output",
+"ru": "Выход зуммера системы дистанционного управления замками дверей",
+"flag": "модельный"
+},
+"BZR+": {
+"en": "Wireless door lock buzzer output",
+"ru": "Выход зуммера системы дистанционного управления замками дверей",
+"flag": "модельный"
+},
+"CA+": {
+"en": "Power source",
+"ru": "Источник питания",
+"flag": "модельный"
+},
+"CAN+": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия высокого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CAN-": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия высокого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CANCEL": {
+"en": "Cancel",
+"ru": "Отмена",
+"flag": "модельный"
+},
+"CANH": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Шина CAN, высокий уровень",
+"flag": "стандарт"
+},
+"CANL": {
+"en": "LOW-level CAN bus line - Ground",
+"ru": "Шина CAN, низкий уровень",
+"flag": "стандарт"
+},
+"CANN": {
+"en": "LOW-level CAN bus line - Ground",
+"ru": "Линия низкого уровня шины CAN - масса",
+"flag": "модельный"
+},
+"CANP": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия высокого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CAYH": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия высокого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CAYL": {
+"en": "LOW-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия низкого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CB+": {
+"en": "Power source",
+"ru": "Источник питания",
+"flag": "модельный"
+},
+"CBI": {
+"en": "Auxiliary battery voltage applied between terminals M32-1 (SMRB) and M32-3 (GND)",
+"ru": "Напряжение вспомогательной АКБ приложено между выводами M32-1 (SMRB) и M32-3 (GND)",
+"flag": "модельный"
+},
+"CBR+": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"CBR-": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"CBZ": {
+"en": "No. 1 clearance warning buzzer signal",
+"ru": "Сигнал зуммера предупреждения о недопустимой дистанции",
+"flag": "модельный"
+},
+"CCS": {
+"en": "Steering pad switch circuit",
+"ru": "Цепь переключателя на рулевом колесе",
+"flag": "модельный"
+},
+"CCV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CD0": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CD1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CDL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CDL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CDR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CDR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CEB+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CEG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CEI": {
+"en": "Auxiliary battery voltage not applied between terminals M32-4 (SMRG) and M32-3 (GND)",
+"ru": "Напряжение вспомогательной АКБ не приложено между выводами M32-4 (SMRG) и M32-3 (GND)",
+"flag": "модельный"
+},
+"CEV+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CEV-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CG": {
+"en": "Chassis ground",
+"ru": "Масса кузова",
+"flag": "модельный"
+},
+"CGND": {
+"en": "Camera ground",
+"ru": "Масса камеры",
+"flag": "модельный"
+},
+"CLG1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLG2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLG5": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLG6": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLG7": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLG8": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CLL": {
+"en": "Park/Neutral position switch assembly signal",
+"ru": "Сигнал выключателя запрещения запуска двигателя (Park/Neutral) в сборе",
+"flag": "модельный"
+},
+"CLS": {
+"en": "Sliding roof close switch input signal",
+"ru": "Сигнал закрывания для привода люка",
+"flag": "модельный"
+},
+"CLSW": {
+"en": "Tire pressure warning reset switch",
+"ru": "Выключатель сброса системы контроля давления в шинах",
+"flag": "модельный"
+},
+"CLTB": {
+"en": "Automatic light control sensor power supply output",
+"ru": "Выход питания датчика автоматического управления освещением",
+"flag": "модельный"
+},
+"CLTE": {
+"en": "Automatic light control sensor ground",
+"ru": "Масса датчика автоматического управления освещением",
+"flag": "модельный"
+},
+"CLTS": {
+"en": "Automatic light control sensor signal input",
+"ru": "Вход сигнала датчика автоматического управления освещением",
+"flag": "модельный"
+},
+"CND1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CNH1": {
+"en": "Local bus communication signal",
+"ru": "Сигнал связи локальной шины",
+"flag": "модельный"
+},
+"CNH2": {
+"en": "HIGH-level CAN bus line - LOW-level CAN bus line",
+"ru": "Линия высокого уровня шины CAN - линия низкого уровня шины CAN",
+"flag": "модельный"
+},
+"CNL1": {
+"en": "Local bus communication signal",
+"ru": "Сигнал связи локальной шины",
+"flag": "модельный"
+},
+"CNL2": {
+"en": "LOW-level CAN bus line - Ground",
+"ru": "Линия низкого уровня шины CAN - масса",
+"flag": "модельный"
+},
+"COB1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CODE": {
+"en": "Signal input from transponder key amplifier",
+"ru": "Вход сигнала от усилителя транспондерного ключа",
+"flag": "модельный"
+},
+"COS1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"COZ1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CPU": {
+"en": "Central processing unit",
+"ru": "Центральный процессор",
+"flag": "модельный"
+},
+"CR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CSEL": {
+"en": "Procedure: Engine switch off All doors closed",
+"ru": "Порядок действий: выключатель зажигания выключен, все двери закрыты",
+"flag": "модельный"
+},
+"CSW": {
+"en": "VSC OFF switch input",
+"ru": "Вход выключателя VSC OFF",
+"flag": "модельный"
+},
+"CSWA": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CTLA": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CTY": {
+"en": "Front door courtesy light switch assembly input",
+"ru": "Вход концевого выключателя плафона передней двери в сборе",
+"flag": "модельный"
+},
+"CURT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"CUTB": {
+"en": "Auxiliary battery power supply",
+"ru": "Питание вспомогательной АКБ",
+"flag": "модельный"
+},
+"CV+": {
+"en": "Video signal",
+"ru": "Видеосигнал",
+"flag": "модельный"
+},
+"CV-": {
+"en": "Video signal",
+"ru": "Видеосигнал",
+"flag": "модельный"
+},
+"CXP1": {
+"en": "CXPI communication line",
+"ru": "Линия связи CXPI",
+"flag": "модельный"
+},
+"CXPI": {
+"en": "Clock Extension Peripheral Interface",
+"ru": "Периферийный интерфейс расширения тактирования",
+"flag": "модельный"
+},
+"DATA": {
+"en": "Data line",
+"ru": "Линия передачи данных",
+"flag": "модельный"
+},
+"DB1": {
+"en": "Shift lever position signal",
+"ru": "Сигнал положения селектора АКПП",
+"flag": "модельный"
+},
+"DB2": {
+"en": "Shift lever position signal",
+"ru": "Сигнал положения селектора АКПП",
+"flag": "модельный"
+},
+"DBKL": {
+"en": "",
+"ru": "Сигнал выключателя пряжки ремня безопасности сиденья водителя",
+"flag": "модельный"
+},
+"DC+": {
+"en": "Back door lock assembly (back door lock motor) circuit",
+"ru": "Цепь замка двери багажного отделения в сборе (электропривода замка двери багажного отделения)",
+"flag": "модельный"
+},
+"DC-": {
+"en": "Back door lock assembly (back door lock motor) circuit",
+"ru": "Цепь замка двери багажного отделения в сборе (электропривода замка двери багажного отделения)",
+"flag": "модельный"
+},
+"DGND": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"DIST": {
+"en": "No switch pushed",
+"ru": "Переключатели не нажаты",
+"flag": "модельный"
+},
+"DK+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DK-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DOMR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DOUT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DOWN": {
+"en": "Power window motor DOWN input",
+"ru": "Вход опускания электродвигателя стеклоподъемника (DOWN)",
+"flag": "модельный"
+},
+"DRLY": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DRN1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DRN2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DRN3": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DRN4": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DRN5": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DS1": {
+"en": "Power back door unit assembly LH (door sensor) signal",
+"ru": "Сигнал привода двери багажного отделения LH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DS2": {
+"en": "Power back door unit assembly LH (door sensor) signal",
+"ru": "Сигнал привода двери багажного отделения LH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DSG": {
+"en": "Power back door unit assembly LH (door sensor) ground",
+"ru": "Масса привода двери багажного отделения LH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DSG2": {
+"en": "Power back door unit assembly RH (door sensor) ground",
+"ru": "Масса привода двери багажного отделения RH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DSV": {
+"en": "Power back door unit assembly LH (door sensor) power supply",
+"ru": "Питание привода двери багажного отделения LH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DSV2": {
+"en": "Power back door unit assembly RH (door sensor) power supply",
+"ru": "Питание привода двери багажного отделения RH в сборе (датчика двери)",
+"flag": "модельный"
+},
+"DSWH": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"DWN": {
+"en": "Roof sunshade close switch input signal",
+"ru": "Входной сигнал выключателя закрывания шторки люка крыши",
+"flag": "модельный"
+},
+"EAU": {
+"en": "No switch pushed",
+"ru": "Переключатели не нажаты",
+"flag": "модельный"
+},
+"ECAN": {
+"en": "Stop and start system cancel switch (eco run cancel switch assembly) signal",
+"ru": "Сигнал выключателя отмены системы «Стоп-Старт» (выключателя отмены экономичного режима в сборе)",
+"flag": "модельный"
+},
+"ECC": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ECCS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ECM": {
+"en": "Required Sensors/Components (Main)",
+"ru": "Необходимые датчики/компоненты (основные)",
+"flag": "модельный"
+},
+"ECOS": {
+"en": "Integration control and panel assembly (ECO switch) signal",
+"ru": "Сигнал блока управления и панели приборов в сборе (выключателя режима ECO)",
+"flag": "модельный"
+},
+"ECU": {
+"en": "ECO mode switch being pushed and held",
+"ru": "Выключатель режима ECO нажат и удерживается",
+"flag": "модельный"
+},
+"ECUB": {
+"en": "Battery power supply",
+"ru": "Питание от аккумуляторной батареи",
+"flag": "модельный"
+},
+"EDOR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"EF": {
+"en": "",
+"ru": "Масса зуммера предупреждения о недопустимой дистанции",
+"flag": "модельный"
+},
+"EFII": {
+"en": "EFI communication input(Signal input from ECM to transponder key ECU assembly)",
+"ru": "Вход связи EFI (вход сигнала от ECM к блоку управления транспондерным ключом в сборе)",
+"flag": "модельный"
+},
+"EFIO": {
+"en": "EFI communication output(Signal output from transponder key ECU assembly to ECM)",
+"ru": "Выход связи EFI (выход сигнала от блока управления транспондерным ключом в сборе к ECM)",
+"flag": "модельный"
+},
+"EGA+": {
+"en": "EGR valve assembly operation signal",
+"ru": "Сигнал управления клапаном EGR в сборе",
+"flag": "модельный"
+},
+"EGA-": {
+"en": "EGR valve assembly operation signal",
+"ru": "Сигнал управления клапаном EGR в сборе",
+"flag": "модельный"
+},
+"EGB+": {
+"en": "EGR valve assembly operation signal",
+"ru": "Сигнал управления клапаном EGR в сборе",
+"flag": "модельный"
+},
+"EGB-": {
+"en": "EGR valve assembly operation signal",
+"ru": "Сигнал управления клапаном EGR в сборе",
+"flag": "модельный"
+},
+"EGND": {
+"en": "Oil pump with solenoid assembly directions signal",
+"ru": "Сигнал направления вращения масляного насоса с соленоидом в сборе",
+"flag": "модельный"
+},
+"EHT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"EI": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"EKNK": {
+"en": "Knock control sensor signal",
+"ru": "Сигнал датчика детонации",
+"flag": "модельный"
+},
+"EL": {
+"en": "Light control switch TAIL position",
+"ru": "Положение TAIL переключателя управления освещением",
+"flag": "модельный"
+},
+"EMOP": {
+"en": "Oil pump with solenoid assembly directions signal",
+"ru": "Сигнал направления вращения масляного насоса с соленоидом в сборе",
+"flag": "модельный"
+},
+"EMP+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"EMP-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ENTER": {
+"en": "Enter",
+"ru": "Ввод",
+"flag": "модельный"
+},
+"EO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"EP": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"EPA": {
+"en": "Accelerator pedal sensor ground (main)",
+"ru": "Масса датчика педали акселератора (основная)",
+"flag": "модельный"
+},
+"EPA2": {
+"en": "Accelerator pedal sensor ground (sub)",
+"ru": "Масса датчика педали акселератора (дополнительная)",
+"flag": "модельный"
+},
+"EPTO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ER": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ERTA": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ERTH": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"ES": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"ESS": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"ETA": {
+"en": "Throttle position sensor signal (for sensor malfunction detection)",
+"ru": "Сигнал датчика положения дроссельной заслонки (для обнаружения неисправности датчика)",
+"flag": "модельный"
+},
+"ETHO": {
+"en": "ATF temperature 10°C (50°F)",
+"ru": "Сигнал датчика температуры ATF",
+"flag": "модельный"
+},
+"ETHT": {
+"en": "Transmission fluid temp. ground",
+"ru": "Масса датчика температуры рабочей жидкости трансмиссии",
+"flag": "модельный"
+},
+"ETHW": {
+"en": "Engine coolant temp. ground",
+"ru": "Масса датчика температуры охлаждающей жидкости двигателя",
+"flag": "модельный"
+},
+"ETM+": {
+"en": "Electronic throttle motor (+)",
+"ru": "Электродвигатель дроссельной заслонки (+)",
+"flag": "модельный"
+},
+"ETM-": {
+"en": "Electronic throttle motor (-)",
+"ru": "Электродвигатель дроссельной заслонки (-)",
+"flag": "модельный"
+},
+"ETTA": {
+"en": "Throttle position sensor ground",
+"ru": "Масса датчика положения дроссельной заслонки",
+"flag": "модельный"
+},
+"EVSW": {
+"en": "EV mode switch (integration control and panel assembly) signal",
+"ru": "Сигнал выключателя режима EV (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"EXI3": {
+"en": "Brake hold switch (integration control and panel assembly) input",
+"ru": "Вход выключателя функции удержания тормоза (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"FB1+": {
+"en": "Stereo component amplifier assembly voice signal 1",
+"ru": "Голосовой сигнал 1 усилителя аудиосистемы в сборе",
+"flag": "модельный"
+},
+"FB2+": {
+"en": "Stereo component amplifier assembly voice signal 2",
+"ru": "Голосовой сигнал 2 усилителя аудиосистемы в сборе",
+"flag": "модельный"
+},
+"FB1-": {
+"en": "Stereo component amplifier assembly voice signal 1",
+"ru": "Голосовой сигнал 1 усилителя аудиосистемы в сборе",
+"flag": "модельный"
+},
+"FB2-": {
+"en": "Stereo component amplifier assembly voice signal 2",
+"ru": "Голосовой сигнал 2 усилителя аудиосистемы в сборе",
+"flag": "модельный"
+},
+"FBGN": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"FCP+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FCP-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FDEF": {
+"en": "Front wiper deicer relay (DEICER) signal",
+"ru": "Сигнал реле обогревателя зоны покоя стеклоочистителей ветрового стекла (DEICER)",
+"flag": "модельный"
+},
+"FDWN": {
+"en": "Down position",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель вертикального перемещения передней части (опускания))",
+"flag": "модельный"
+},
+"FE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FFGO": {
+"en": "Fog light switch input",
+"ru": "Вход выключателя противотуманных фар",
+"flag": "модельный"
+},
+"FG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FL+": {
+"en": "Sound signal (Front Left)",
+"ru": "Звуковой сигнал (передний левый)",
+"flag": "модельный"
+},
+"FL-": {
+"en": "Sound signal (Front Left)",
+"ru": "Звуковой сигнал (передний левый)",
+"flag": "модельный"
+},
+"FLCY": {
+"en": "Front door courtesy light switch assembly LH input",
+"ru": "Вход концевого выключателя плафона передней двери LH в сборе",
+"flag": "модельный"
+},
+"FOLD": {
+"en": "Fold",
+"ru": "Складывание",
+"flag": "модельный"
+},
+"FP0": {
+"en": "Battery cooling blower monitor signal",
+"ru": "Контрольный сигнал вентилятора охлаждения ВВБ",
+"flag": "модельный"
+},
+"FP+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FP-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FPC": {
+"en": "Fuel pump control",
+"ru": "Управление топливным насосом",
+"flag": "модельный"
+},
+"FPG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FPU": {
+"en": "Fuel pressure up",
+"ru": "Повышение давления топлива",
+"flag": "модельный"
+},
+"FPV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FPW": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FR": {
+"en": "Sound signal (Front Right)",
+"ru": "Звуковой сигнал (передний правый)",
+"flag": "модельный"
+},
+"FR2": {
+"en": "Fuel level signal",
+"ru": "Сигнал уровня топлива",
+"flag": "модельный"
+},
+"FR+": {
+"en": "Sound signal (Front Right)",
+"ru": "Звуковой сигнал (передний правый)",
+"flag": "модельный"
+},
+"FR-": {
+"en": "Sound signal (Front Right)",
+"ru": "Звуковой сигнал (передний правый)",
+"flag": "модельный"
+},
+"FRCY": {
+"en": "Front door courtesy light switch assembly RH input",
+"ru": "Вход концевого выключателя плафона передней двери RH в сборе",
+"flag": "модельный"
+},
+"FREE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FREL": {
+"en": "Fuel lid lock with motor assembly operation signal",
+"ru": "Сигнал управления замком лючка топливного бака с электроприводом в сборе",
+"flag": "модельный"
+},
+"FRV+": {
+"en": "Front vertical motor signal (upward)",
+"ru": "Сигнал электродвигателя вертикального перемещения передней части (движение вверх)",
+"flag": "модельный"
+},
+"FRV-": {
+"en": "Front vertical motor signal (upward)",
+"ru": "Сигнал электродвигателя вертикального перемещения передней части (движение вниз)",
+"flag": "модельный"
+},
+"FRVD": {
+"en": "Front vertical switch (downward) signal",
+"ru": "Сигнал переключателя вертикальной регулировки передней части подушки (вниз)",
+"flag": "модельный"
+},
+"FRVU": {
+"en": "Front vertical switch (upward) signal",
+"ru": "Сигнал переключателя вертикальной регулировки передней части подушки (вверх)",
+"flag": "модельный"
+},
+"FS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FSPT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FSW": {
+"en": "Open position",
+"ru": "Открытое положение",
+"flag": "модельный"
+},
+"FSW+": {
+"en": "Open position",
+"ru": "Открытое положение",
+"flag": "модельный"
+},
+"FSW-": {
+"en": "Open position",
+"ru": "Открытое положение",
+"flag": "модельный"
+},
+"FUEL": {
+"en": "Fuel lid opener switch signal",
+"ru": "Сигнал выключателя открывания лючка топливного бака",
+"flag": "модельный"
+},
+"FUL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"FUP": {
+"en": "Up position",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель вертикального перемещения передней части (подъема))",
+"flag": "модельный"
+},
+"FV": {
+"en": "Fuel sender gauge (Power source)",
+"ru": "Датчик уровня топлива (источник питания)",
+"flag": "модельный"
+},
+"GA0": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"GB0": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB3": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB4": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB5": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GB+": {
+"en": "Power source to video signal",
+"ru": "Источник питания видеосигнала",
+"flag": "модельный"
+},
+"GC0": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GCS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GCSG": {
+"en": "Generator resolver signal",
+"ru": "Сигнал резольвера генератора",
+"flag": "модельный"
+},
+"GD0": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GD1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GGND": {
+"en": "Video signal ground",
+"ru": "Масса видеосигнала",
+"flag": "модельный"
+},
+"GI": {
+"en": "Camshaft position sensor signal",
+"ru": "Сигнал датчика положения распределительного вала",
+"flag": "модельный"
+},
+"GIB": {
+"en": "Battery current sensor",
+"ru": "Датчик тока аккумуляторной батареи",
+"flag": "модельный"
+},
+"GMT": {
+"en": "Generator temperature sensor",
+"ru": "Датчик температуры генератора",
+"flag": "модельный"
+},
+"GMTG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GND": {
+"en": "Ground",
+"ru": "Масса (земля)",
+"flag": "стандарт"
+},
+"GND0": {
+"en": "Ground 0",
+"ru": "Масса 0",
+"flag": "модельный"
+},
+"GND1": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"GND2": {
+"en": "Ground",
+"ru": "Масса 2 (земля)",
+"flag": "стандарт"
+},
+"GND3": {
+"en": "Skid control ECU (Brake booster with master cylinder assembly) ground 3",
+"ru": "Масса 3 блока управления противоскольжением (усилителя тормозов с главным тормозным цилиндром в сборе)",
+"flag": "модельный"
+},
+"GND4": {
+"en": "Skid control ECU (Brake booster with master cylinder assembly) ground 4",
+"ru": "Масса 4 блока управления противоскольжением (усилителя тормозов с главным тормозным цилиндром в сборе)",
+"flag": "модельный"
+},
+"GND5": {
+"en": "Skid control ECU (Brake booster with master cylinder assembly) ground 5",
+"ru": "Масса 5 блока управления противоскольжением (усилителя тормозов с главным тормозным цилиндром в сборе)",
+"flag": "модельный"
+},
+"GND6": {
+"en": "Skid control ECU (Brake booster with master cylinder assembly) ground 6",
+"ru": "Масса 6 блока управления противоскольжением (усилителя тормозов с главным тормозным цилиндром в сборе)",
+"flag": "модельный"
+},
+"GPBS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GRF": {
+"en": "Generator resolver reference signal",
+"ru": "Опорный сигнал резольвера генератора",
+"flag": "модельный"
+},
+"GRFG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GSN": {
+"en": "Generator resolver signal",
+"ru": "Сигнал резольвера генератора",
+"flag": "модельный"
+},
+"GSNG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GSW": {
+"en": "Collision detection signal",
+"ru": "Сигнал обнаружения столкновения",
+"flag": "модельный"
+},
+"GSW2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GSW3": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"GV2+": {
+"en": "Video signal (Digital)",
+"ru": "Видеосигнал (цифровой)",
+"flag": "модельный"
+},
+"GV2-": {
+"en": "Video signal (Digital)",
+"ru": "Видеосигнал (цифровой)",
+"flag": "модельный"
+},
+"GVG1": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"GVG2": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"GVO+": {
+"en": "Video signal (Digital)",
+"ru": "Видеосигнал (цифровой)",
+"flag": "модельный"
+},
+"GVO-": {
+"en": "Video signal (Digital)",
+"ru": "Видеосигнал (цифровой)",
+"flag": "модельный"
+},
+"HAF": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HAZ": {
+"en": "Hazard warning signal switch signal (Output)",
+"ru": "Сигнал выключателя аварийной световой сигнализации (выход)",
+"flag": "модельный"
+},
+"HCTY": {
+"en": "Engine hood courtesy switch input signal",
+"ru": "Входной сигнал концевого выключателя капота",
+"flag": "модельный"
+},
+"HD": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HDCS": {
+"en": "Downhill assist control switch input",
+"ru": "Вход выключателя системы помощи при спуске со склона",
+"flag": "модельный"
+},
+"HEAD": {
+"en": "Light control switch HEAD position input",
+"ru": "Вход сигнала положения HEAD переключателя освещения",
+"flag": "модельный"
+},
+"HF": {
+"en": "Headlight dimmer switch flash position",
+"ru": "Положение мигания дальним светом переключателя света фар",
+"flag": "модельный"
+},
+"HI": {
+"en": "Shade Motor operates",
+"ru": "Электродвигатель шторки работает",
+"flag": "модельный"
+},
+"HL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HLC": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HMCH": {
+"en": "Communication signal",
+"ru": "Сигнал связи",
+"flag": "модельный"
+},
+"HMCL": {
+"en": "Communication signal",
+"ru": "Сигнал связи",
+"flag": "модельный"
+},
+"HO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HORN": {
+"en": "Vehicle horn drive",
+"ru": "Управление звуковым сигналом автомобиля",
+"flag": "модельный"
+},
+"HR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"HRLY": {
+"en": "H-LP LH relay drive output",
+"ru": "Выход управления реле левой фары (H-LP LH)",
+"flag": "модельный"
+},
+"HRY2": {
+"en": "H-LP RH relay drive output",
+"ru": "Выход управления реле правой фары (H-LP RH)",
+"flag": "модельный"
+},
+"HSDN": {
+"en": "MG shutdown signal",
+"ru": "Сигнал отключения электродвигателя-генератора (MG)",
+"flag": "модельный"
+},
+"HTR": {
+"en": "Forward recognition with heater hood sub-assembly operation signal",
+"ru": "Сигнал работы кожуха камеры переднего обзора с обогревателем в сборе",
+"flag": "модельный"
+},
+"HU": {
+"en": "Headlight dimmer switch high position",
+"ru": "Положение дальнего света переключателя света фар",
+"flag": "модельный"
+},
+"HZRI": {
+"en": "Brake hold switch (Integration control and panel assembly) input",
+"ru": "Вход выключателя поддержания тормозного усилия (выключателя стояночного тормоза с электроприводом)",
+"flag": "модельный"
+},
+"IB0": {
+"en": "Battery current sensor",
+"ru": "Датчик тока аккумуляторной батареи",
+"flag": "модельный"
+},
+"IB1": {
+"en": "Battery current sensor 1",
+"ru": "Датчик тока аккумуляторной батареи 1",
+"flag": "модельный"
+},
+"IC": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ICL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ICL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ICR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ICR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IDW": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IG": {
+"en": "IG power supply",
+"ru": "Питание зажигания (IG)",
+"flag": "стандарт"
+},
+"IG0": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IG1": {
+"en": "IG1 power source input",
+"ru": "Питание зажигания IG1",
+"flag": "стандарт"
+},
+"IG2": {
+"en": "Power source (IG)",
+"ru": "Источник питания (IG)",
+"flag": "модельный"
+},
+"IG+": {
+"en": "IG power supply",
+"ru": "Питание зажигания (IG)",
+"flag": "стандарт"
+},
+"IGB": {
+"en": "Power source",
+"ru": "Питание системы зажигания (IG)",
+"flag": "стандарт"
+},
+"IGCT": {
+"en": "Motor generator control ECU (MG ECU) power source",
+"ru": "Источник питания блока управления электродвигателем-генератором (MG ECU)",
+"flag": "модельный"
+},
+"IGS": {
+"en": "Ignition status",
+"ru": "Состояние зажигания",
+"flag": "модельный"
+},
+"IGS1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IGSW": {
+"en": "Power switch on (IG)",
+"ru": "Сигнал замка зажигания (запуск)",
+"flag": "стандарт"
+},
+"IGT1": {
+"en": "No. 1 ignition coil assembly signal(ignition signal)",
+"ru": "Сигнал катушки зажигания № 1 в сборе (сигнал зажигания)",
+"flag": "модельный"
+},
+"IGT2": {
+"en": "No. 2 ignition coil assembly signal(ignition signal)",
+"ru": "Сигнал катушки зажигания № 2 в сборе (сигнал зажигания)",
+"flag": "модельный"
+},
+"IGT3": {
+"en": "No. 3 ignition coil assembly signal(ignition signal)",
+"ru": "Сигнал катушки зажигания № 3 в сборе (сигнал зажигания)",
+"flag": "модельный"
+},
+"IGT4": {
+"en": "No. 4 ignition coil assembly signal(ignition signal)",
+"ru": "Сигнал катушки зажигания № 4 в сборе (сигнал зажигания)",
+"flag": "модельный"
+},
+"ILE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ILK": {
+"en": "Interlock switch",
+"ru": "Выключатель блокировки",
+"flag": "модельный"
+},
+"ILL+": {
+"en": "Illumination signal",
+"ru": "Сигнал подсветки",
+"flag": "модельный"
+},
+"ILL-": {
+"en": "Illumination signal",
+"ru": "Сигнал подсветки",
+"flag": "модельный"
+},
+"ILLB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IMI": {
+"en": "EFI communication input(Signal output from ID code box (immobiliser code ECU) to ECM)",
+"ru": "Вход связи EFI (выход сигнала от блока идентификационного кода (блока управления кодом иммобилайзера) к ECM)",
+"flag": "модельный"
+},
+"IMO": {
+"en": "EFI communication output(Signal input from ECM to ID code box (immobiliser code ECU))",
+"ru": "Сигнал иммобилайзера (без ключа)",
+"flag": "стандарт"
+},
+"IND": {
+"en": "Security indicator light signal",
+"ru": "Сигнал индикатора охранной сигнализации",
+"flag": "модельный"
+},
+"IND1": {
+"en": "Manual (SOS) switch red indicator illumination signal",
+"ru": "Сигнал включения красного индикатора выключателя ручного экстренного вызова (SOS)",
+"flag": "модельный"
+},
+"IND2": {
+"en": "Manual (SOS) switch green indicator illumination signal",
+"ru": "Сигнал включения зеленого индикатора выключателя ручного экстренного вызова (SOS)",
+"flag": "модельный"
+},
+"IND+": {
+"en": "Security indicator light signal",
+"ru": "Сигнал индикатора охранной сигнализации",
+"flag": "модельный"
+},
+"IND-": {
+"en": "Security indicator light signal",
+"ru": "Сигнал индикатора охранной сигнализации",
+"flag": "модельный"
+},
+"INDD": {
+"en": "Shift position indicator signal",
+"ru": "Сигнал индикатора положения селектора АКПП",
+"flag": "модельный"
+},
+"INDM": {
+"en": "Shift position indicator signal",
+"ru": "Сигнал индикатора положения селектора АКПП",
+"flag": "модельный"
+},
+"INDN": {
+"en": "Shift position indicator signal",
+"ru": "Сигнал индикатора положения селектора АКПП",
+"flag": "модельный"
+},
+"INDP": {
+"en": "Shift position indicator signal",
+"ru": "Сигнал индикатора положения селектора АКПП",
+"flag": "модельный"
+},
+"INDR": {
+"en": "Shift position indicator signal",
+"ru": "Сигнал индикатора положения селектора АКПП",
+"flag": "модельный"
+},
+"INT": {
+"en": "Tire pressure warning light signal",
+"ru": "Сигнал индикатора системы контроля давления в шинах",
+"flag": "модельный"
+},
+"IOUT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ISIF": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"IWP": {
+"en": "Inverter water pump assembly signal",
+"ru": "Сигнал водяного насоса инвертора в сборе",
+"flag": "модельный"
+},
+"KLS+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"KLS-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"KNK1": {
+"en": "Knock control sensor signal",
+"ru": "Сигнал датчика детонации",
+"flag": "модельный"
+},
+"KSIN": {
+"en": "Kick detection signal",
+"ru": "Сигнал датчика обнаружения движения ногой",
+"flag": "модельный"
+},
+"KSOT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"KSW": {
+"en": "Un-lock warning switch input",
+"ru": "Вход выключателя сигнализатора наличия ключа в замке зажигания",
+"flag": "модельный"
+},
+"LA": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"LA+": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"LA-": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"LAWR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LBE+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LBE-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LBL": {
+"en": "Brake fluid level warning switch input",
+"ru": "Вход выключателя сигнализатора уровня тормозной жидкости",
+"flag": "модельный"
+},
+"LBR+": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"LBR-": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"LCB+": {
+"en": "Power source to side television camera assembly LH",
+"ru": "Источник питания боковой телекамеры LH в сборе",
+"flag": "модельный"
+},
+"LCK1": {
+"en": "Electric parking brake switch (integration control and panel assembly) lock 1",
+"ru": "Включение электрического стояночного тормоза 1 (от блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"LCK2": {
+"en": "Electric parking brake switch (integration control and panel assembly) lock 2",
+"ru": "Включение электрического стояночного тормоза 2 (от блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"LCTY": {
+"en": "Rear door courtesy light switch assembly LH input",
+"ru": "Вход выключателя освещения проема левой задней двери",
+"flag": "модельный"
+},
+"LCV+": {
+"en": "Side television camera assembly LH display signal input",
+"ru": "Вход сигнала дисплея боковой телекамеры LH в сборе",
+"flag": "модельный"
+},
+"LCV-": {
+"en": "Side television camera assembly LH display signal input",
+"ru": "Вход сигнала дисплея боковой телекамеры LH в сборе",
+"flag": "модельный"
+},
+"LDA": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LDWN": {
+"en": "Down position",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель опускания задней части)",
+"flag": "модельный"
+},
+"LE+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LE-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LEFT": {
+"en": "Left",
+"ru": "Влево",
+"flag": "модельный"
+},
+"LFLF": {
+"en": "Lumbar support adjuster switch (forward) signal",
+"ru": "Сигнал переключателя регулировки поясничной опоры (вперед)",
+"flag": "модельный"
+},
+"LFLR": {
+"en": "Lumbar support adjuster switch (rearward) signal",
+"ru": "Сигнал переключателя регулировки поясничной опоры (назад)",
+"flag": "модельный"
+},
+"LFT+": {
+"en": "Rear lifter motor signal (upward)",
+"ru": "Сигнал электродвигателя подъема задней части (подъем)",
+"flag": "модельный"
+},
+"LFT-": {
+"en": "Rear lifter motor signal (upward)",
+"ru": "Сигнал электродвигателя подъема (движение вниз)",
+"flag": "модельный"
+},
+"LFTD": {
+"en": "Rear lifter switch (downward) signal",
+"ru": "Сигнал переключателя вертикальной регулировки задней части подушки (вниз)",
+"flag": "модельный"
+},
+"LFTU": {
+"en": "Rear lifter switch (upward) signal",
+"ru": "Сигнал переключателя вертикальной регулировки задней части подушки (вверх)",
+"flag": "модельный"
+},
+"LGND": {
+"en": "Side television camera assembly LH ground",
+"ru": "Масса боковой телекамеры LH в сборе",
+"flag": "модельный"
+},
+"LIB": {
+"en": "Back door lock signal",
+"ru": "Сигнал блокировки двери багажного отделения",
+"flag": "модельный"
+},
+"LIDO": {
+"en": "Fuel lid courtesy switch signal",
+"ru": "Сигнал концевого выключателя лючка топливного бака",
+"flag": "модельный"
+},
+"LILL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LIN": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"LIN1": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"LIN2": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"LIN3": {
+"en": "LIN communication signal(A/C inverter, auxiliary battery)",
+"ru": "Сигнал связи LIN (инвертор кондиционера, вспомогательная АКБ)",
+"flag": "модельный"
+},
+"LKSW": {
+"en": "Steering pad switch assembly signal (distance control signal)",
+"ru": "Сигнал блока переключателей на рулевом колесе в сборе (сигнал управления дистанцией)",
+"flag": "модельный"
+},
+"LL": {
+"en": "Front/side turn signal light LH signal",
+"ru": "Сигнал переднего/бокового указателя поворота LH",
+"flag": "модельный"
+},
+"LLIN": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"LO": {
+"en": "Light control switch in HEAD position",
+"ru": "Переключатель управления освещением в положении HEAD",
+"flag": "модельный"
+},
+"LOUT": {
+"en": "LH side seat blower control signal",
+"ru": "Сигнал управления вентилятором системы климат-контроля",
+"flag": "модельный"
+},
+"LP": {
+"en": "Security indicator signal",
+"ru": "Сигнал индикатора охранной сигнализации",
+"flag": "модельный"
+},
+"LR": {
+"en": "Front/side turn signal light RH signal",
+"ru": "Сигнал переднего/бокового указателя поворота RH",
+"flag": "модельный"
+},
+"LS": {
+"en": "Motor operates",
+"ru": "Электродвигатель работает",
+"flag": "модельный"
+},
+"LSBO": {
+"en": "Back door lock signal",
+"ru": "Сигнал блокировки двери багажного отделения",
+"flag": "модельный"
+},
+"LSFL": {
+"en": "Front door LH unlock detection switch input",
+"ru": "Вход выключателя индикации отпирания передней двери LH",
+"flag": "модельный"
+},
+"LSFR": {
+"en": "Front door RH unlock detection switch input",
+"ru": "Вход выключателя индикации отпирания передней двери RH",
+"flag": "модельный"
+},
+"LSP+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LSP-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LSSR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"LST1": {
+"en": "Fuel lid status signal",
+"ru": "Сигнал состояния лючка топливного бака",
+"flag": "модельный"
+},
+"LSWL": {
+"en": "Rear door LH unlock detection switch signal",
+"ru": "Сигнал выключателя индикации отпирания задней двери LH",
+"flag": "модельный"
+},
+"LSWR": {
+"en": "Rear door RH unlock detection switch input",
+"ru": "Вход выключателя индикации отпирания задней двери RH",
+"flag": "модельный"
+},
+"LUP": {
+"en": "Up position",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель подъема задней части)",
+"flag": "модельный"
+},
+"MAC2": {
+"en": "Microphone 2 power source",
+"ru": "Источник питания микрофона 2",
+"flag": "модельный"
+},
+"MACC": {
+"en": "Microphone power supply",
+"ru": "Питание микрофона",
+"flag": "модельный"
+},
+"MAIN": {
+"en": "Radio signal (MAIN)",
+"ru": "Радиосигнал (MAIN)",
+"flag": "модельный"
+},
+"MAT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MCI+": {
+"en": "Receive microphone voice signal",
+"ru": "Прием голосового сигнала микрофона",
+"flag": "модельный"
+},
+"MCI-": {
+"en": "Receive microphone voice signal",
+"ru": "Прием голосового сигнала микрофона",
+"flag": "модельный"
+},
+"MCMD": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MCO+": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MCO-": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MCS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MCSG": {
+"en": "Motor resolver signal",
+"ru": "Сигнал резольвера электродвигателя",
+"flag": "модельный"
+},
+"MCVD": {
+"en": "Telephone microphone assembly power supply",
+"ru": "Питание микрофона телефона в сборе",
+"flag": "модельный"
+},
+"MF": {
+"en": "Forward position (A)",
+"ru": "Положение движения вперед (A)",
+"flag": "модельный"
+},
+"MGND": {
+"en": "Brake booster with accumulator pump assembly ground",
+"ru": "Масса усилителя тормозов с насосом гидроаккумулятора в сборе",
+"flag": "модельный"
+},
+"MH": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MI2+": {
+"en": "Microphone 2 voice signal",
+"ru": "Голосовой сигнал микрофона 2",
+"flag": "модельный"
+},
+"MI2-": {
+"en": "Microphone 2 voice signal",
+"ru": "Голосовой сигнал микрофона 2",
+"flag": "модельный"
+},
+"MIC+": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MIC-": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MICV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MILE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MIN+": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MIN-": {
+"en": "Microphone voice signal",
+"ru": "Голосовой сигнал микрофона",
+"flag": "модельный"
+},
+"MIST": {
+"en": "MIST position",
+"ru": "Положение MIST",
+"flag": "модельный"
+},
+"MLP": {
+"en": "Mirror light illuminates",
+"ru": "Подсветка зеркала горит",
+"flag": "модельный"
+},
+"MLP-": {
+"en": "Mirror light illuminates",
+"ru": "Подсветка зеркала горит",
+"flag": "модельный"
+},
+"MM": {
+"en": "SET switch signal for seat memory switch",
+"ru": "Сигнал переключателя SET запоминающего устройства сиденья",
+"flag": "модельный"
+},
+"MMRY": {
+"en": "SET switch pressed",
+"ru": "Выключатель SET нажат",
+"flag": "модельный"
+},
+"MMT": {
+"en": "Motor temperature sensor",
+"ru": "Датчик температуры электродвигателя",
+"flag": "модельный"
+},
+"MMTG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MO2+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MO2-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MODE": {
+"en": "Mode",
+"ru": "Режим",
+"flag": "модельный"
+},
+"MOP+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MOP-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MOPI": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MPOS": {
+"en": "Outer rear view mirror status signal input",
+"ru": "Вход сигнала состояния наружного зеркала заднего вида",
+"flag": "модельный"
+},
+"MPX": {
+"en": "LIN communication signal",
+"ru": "Сигнал связи LIN",
+"flag": "модельный"
+},
+"MPX1": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"MPX2": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"MR": {
+"en": "Forward position (A)",
+"ru": "Положение движения вперед (A)",
+"flag": "модельный"
+},
+"MREL": {
+"en": "EFI-MAIN NO. 1 relay operation signal",
+"ru": "Управляющий сигнал реле EFI-MAIN № 1",
+"flag": "модельный"
+},
+"MRF": {
+"en": "Motor resolver reference signal",
+"ru": "Опорный сигнал резольвера электродвигателя",
+"flag": "модельный"
+},
+"MRFG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MRI1": {
+"en": "Motor power supply input 1",
+"ru": "Вход питания электродвигателя 1",
+"flag": "модельный"
+},
+"MRI2": {
+"en": "Motor power supply input 2",
+"ru": "Вход питания электродвигателя 2",
+"flag": "модельный"
+},
+"MRL+": {
+"en": "Parking brake motor LH (parking brake actuator assembly LH) (+)",
+"ru": "Контакт (+) левого электродвигателя стояночного тормоза (левого блока управления стояночного тормоза)",
+"flag": "модельный"
+},
+"MRL-": {
+"en": "Parking brake motor LH (parking brake actuator assembly LH) (+)",
+"ru": "Контакт (-) левого электродвигателя стояночного тормоза (левого блока управления стояночного тормоза)",
+"flag": "модельный"
+},
+"MRO1": {
+"en": "Motor power supply output 1",
+"ru": "Выход питания электродвигателя 1",
+"flag": "модельный"
+},
+"MRO2": {
+"en": "Motor power supply output 2",
+"ru": "Выход питания электродвигателя 2",
+"flag": "модельный"
+},
+"MRR+": {
+"en": "Parking brake motor RH (parking brake actuator assembly RH) (+)",
+"ru": "Контакт (+) правого электродвигателя стояночного тормоза (правого блока управления стояночного тормоза)",
+"flag": "модельный"
+},
+"MRR-": {
+"en": "Parking brake motor RH (parking brake actuator assembly RH) (+)",
+"ru": "Контакт (-) правого электродвигателя стояночного тормоза (правого блока управления стояночного тормоза)",
+"flag": "модельный"
+},
+"MRY": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MSCH": {
+"en": "Local bus communication line",
+"ru": "Линия связи локальной шины",
+"flag": "модельный"
+},
+"MSCL": {
+"en": "Local bus communication line",
+"ru": "Линия связи локальной шины",
+"flag": "модельный"
+},
+"MSM+": {
+"en": "Steering pad switch signal",
+"ru": "Сигнал переключателей на рулевом колесе",
+"flag": "модельный"
+},
+"MSN": {
+"en": "Motor resolver signal",
+"ru": "Сигнал резольвера электродвигателя",
+"flag": "модельный"
+},
+"MSNG": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MSTI": {
+"en": "Steering pad switch signal",
+"ru": "Сигнал переключателей на рулевом колесе",
+"flag": "модельный"
+},
+"MSW+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MSW-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"MTRB": {
+"en": "Canister pump module ECM",
+"ru": "Насосный модуль адсорбера (ECM)",
+"flag": "модельный"
+},
+"MUT1": {
+"en": "Mute signal",
+"ru": "Сигнал отключения звука",
+"flag": "модельный"
+},
+"MUTE": {
+"en": "Mute signal",
+"ru": "Сигнал отключения звука",
+"flag": "модельный"
+},
+"MV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NCB": {
+"en": "Power source for sensor(specific voltage)",
+"ru": "Источник питания датчика (стабилизированное напряжение)",
+"flag": "модельный"
+},
+"NCO": {
+"en": "Transmission Revolution Sensor (NC) signal",
+"ru": "Сигнал датчика частоты вращения выходного вала NC",
+"flag": "модельный"
+},
+"NE": {
+"en": "Engine speed signal from ECM",
+"ru": "Сигнал частоты вращения коленвала",
+"flag": "стандарт"
+},
+"NE+": {
+"en": "Engine speed signal from ECM",
+"ru": "Сигнал частоты вращения двигателя от ECM",
+"flag": "модельный"
+},
+"NE-": {
+"en": "Engine speed signal from ECM",
+"ru": "Сигнал частоты вращения двигателя от ECM",
+"flag": "модельный"
+},
+"NEO": {
+"en": "Engine speed signal sent to other ECUs",
+"ru": "Выходной сигнал частоты вращения коленвала",
+"flag": "стандарт"
+},
+"NIWP": {
+"en": "Inverter water pump assembly signal",
+"ru": "Сигнал водяного насоса инвертора в сборе",
+"flag": "модельный"
+},
+"NL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NMB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NMO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NOB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NOO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NOPM": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NORM": {
+"en": "NORMAL mode switch (integration control and panel assembly) signal",
+"ru": "Сигнал переключателя режима NORMAL (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"NS+": {
+"en": "Video signal",
+"ru": "Видеосигнал",
+"flag": "модельный"
+},
+"NS-": {
+"en": "Video signal",
+"ru": "Видеосигнал",
+"flag": "модельный"
+},
+"NSG": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"NSSB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NSSO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NSW": {
+"en": "Park/Neutral position switch assembly signal",
+"ru": "Сигнал выключателя запрещения запуска двигателя (Park/Neutral) в сборе",
+"flag": "модельный"
+},
+"NTB": {
+"en": "Power source for sensor(specific voltage)",
+"ru": "Источник питания датчика (стабилизированное напряжение)",
+"flag": "модельный"
+},
+"NTO": {
+"en": "Transmission Revolution Sensor (NT) signal",
+"ru": "Сигнал датчика частоты вращения на входе NT",
+"flag": "модельный"
+},
+"NTS2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"NWP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OCV+": {
+"en": "Oil control valve (+)",
+"ru": "Клапан управления подачей масла (+)",
+"flag": "модельный"
+},
+"OCV-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"ODO": {
+"en": "TRIP switch signal",
+"ru": "Сигнал переключателя TRIP",
+"flag": "модельный"
+},
+"OFF": {
+"en": "Front door courtesy light switch assembly LH input signal",
+"ru": "Входной сигнал концевого выключателя плафона передней двери LH в сборе",
+"flag": "модельный"
+},
+"OIL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OILW": {
+"en": "Engine oil level signal",
+"ru": "Сигнал уровня моторного масла",
+"flag": "модельный"
+},
+"OMIL": {
+"en": "Outer rear view mirror indicator LH power source",
+"ru": "Питание индикатора левого наружного зеркала заднего вида",
+"flag": "модельный"
+},
+"OMIR": {
+"en": "Outer rear view mirror indicator RH power source",
+"ru": "Питание индикатора правого наружного зеркала заднего вида",
+"flag": "модельный"
+},
+"OMS": {
+"en": "Multi-terrain select switch (integration control and panel assembly) input",
+"ru": "Вход переключателя системы выбора режима движения по бездорожью (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"OMSG": {
+"en": "Multi-terrain select switch (integration control and panel assembly) ground",
+"ru": "Масса переключателя системы выбора режима движения по бездорожью (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"OPM1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OPN": {
+"en": "Slide switch (OPEN) signal",
+"ru": "Сигнал открывания для привода люка",
+"flag": "модельный"
+},
+"OPST": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OSE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OSL": {
+"en": "Power back door sensor assembly LH signal",
+"ru": "Сигнал датчика двери багажного отделения с электроприводом LH в сборе",
+"flag": "модельный"
+},
+"OSR": {
+"en": "Power back door sensor assembly RH signal",
+"ru": "Сигнал датчика двери багажного отделения с электроприводом RH в сборе",
+"flag": "модельный"
+},
+"OT+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OT-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"OUT": {
+"en": "Stop light switch assembly off(Brake pedal released)",
+"ru": "Выключатель стоп-сигналов в сборе выключен (педаль тормоза отпущена)",
+"flag": "модельный"
+},
+"PAON": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PAWL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PB": {
+"en": "Vacuum sensor assembly signal",
+"ru": "Сигнал датчика разрежения в сборе",
+"flag": "модельный"
+},
+"PBDS": {
+"en": "Power back door switch signal",
+"ru": "Сигнал выключателя двери багажного отделения с электроприводом",
+"flag": "модельный"
+},
+"PBKL": {
+"en": "Front passenger seat occupant detection sensor signal",
+"ru": "Сигнал выключателя пряжки ремня безопасности переднего пассажира",
+"flag": "модельный"
+},
+"PE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PEX": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PFL": {
+"en": "Fuel pressure sensor (for low pressure side) signal",
+"ru": "Сигнал датчика давления топлива (контура низкого давления)",
+"flag": "модельный"
+},
+"PGN2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PGND": {
+"en": "Power ground",
+"ru": "масса источника питания",
+"flag": "модельный"
+},
+"PIG": {
+"en": "Power source",
+"ru": "Источник питания",
+"flag": "модельный"
+},
+"PIM": {
+"en": "Manifold absolute pressure sensor signal",
+"ru": "Сигнал датчика давления во впускном коллекторе",
+"flag": "стандарт"
+},
+"PKB": {
+"en": "Parking brake signal",
+"ru": "Сигнал стояночного тормоза",
+"flag": "модельный"
+},
+"PL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PLKC": {
+"en": "Shift lock release request signal",
+"ru": "Сигнал запроса разблокировки селектора АКПП",
+"flag": "модельный"
+},
+"PLR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PLR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PMC+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PMC-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PNB": {
+"en": "Shift lever position signal",
+"ru": "Сигнал положения селектора АКПП",
+"flag": "модельный"
+},
+"POL": {
+"en": "Electric parking brake switch indicator light",
+"ru": "Контрольная лампа выключателя стояночного тормоза с электроприводом",
+"flag": "модельный"
+},
+"POS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"POUT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PR": {
+"en": "Fuel pressure sensor (for high pressure side) signal",
+"ru": "Сигнал датчика давления топлива (контура высокого давления)",
+"flag": "модельный"
+},
+"PR+": {
+"en": "Fuel pressure sensor (for high pressure side) signal",
+"ru": "Сигнал датчика давления топлива (контура высокого давления)",
+"flag": "модельный"
+},
+"PR2+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PR-": {
+"en": "Fuel pressure sensor (for high pressure side) signal",
+"ru": "Сигнал датчика давления топлива (контура высокого давления)",
+"flag": "модельный"
+},
+"PR2-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PRE": {
+"en": "Air conditioner pressure sensor signal",
+"ru": "Сигнал датчика давления системы кондиционирования",
+"flag": "модельный"
+},
+"PRG": {
+"en": "Output to door control receiver",
+"ru": "Выход к приемнику дистанционного управления замками дверей",
+"flag": "модельный"
+},
+"PRR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PRR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PS+": {
+"en": "Transmission revolution sensor input",
+"ru": "Вход датчика частоты вращения трансмиссии",
+"flag": "модельный"
+},
+"PS-": {
+"en": "Transmission revolution sensor input",
+"ru": "Вход датчика частоты вращения трансмиссии",
+"flag": "модельный"
+},
+"PSFT": {
+"en": "Shift lever position sensor power source",
+"ru": "Источник питания датчика положения селектора АКПП",
+"flag": "модельный"
+},
+"PTNK": {
+"en": "Fuel tank pressure sensor signal",
+"ru": "Сигнал датчика давления в топливном баке",
+"flag": "модельный"
+},
+"PTO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"PWR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RA+": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"RA-": {
+"en": "Power switch on (IG)",
+"ru": "Выключатель зажигания включен (IG)",
+"flag": "модельный"
+},
+"RB": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RB1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RBR+": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"RBR-": {
+"en": "Seat belt unfastened",
+"ru": "Ремень безопасности не пристегнут",
+"flag": "модельный"
+},
+"RCB+": {
+"en": "Power source to side television camera assembly RH",
+"ru": "Источник питания боковой телекамеры RH в сборе",
+"flag": "модельный"
+},
+"RCL+": {
+"en": "Reclining motor signal (forward)",
+"ru": "Сигнал электродвигателя наклона (наклон вперед)",
+"flag": "модельный"
+},
+"RCL-": {
+"en": "Reclining motor signal (forward)",
+"ru": "Сигнал электродвигателя наклона (откидывание назад)",
+"flag": "модельный"
+},
+"RCLF": {
+"en": "Reclining switch (forward) signal",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель наклона (смещение вперед))",
+"flag": "модельный"
+},
+"RCLR": {
+"en": "Reclining switch (rearward) signal",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель наклона (смещение назад))",
+"flag": "модельный"
+},
+"RCO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RCSB": {
+"en": "Rear center seat belt buckle switch signal",
+"ru": "Сигнал выключателя пряжки центрального ремня безопасности заднего сиденья",
+"flag": "модельный"
+},
+"RCTY": {
+"en": "Rear door courtesy light switch assembly RH input",
+"ru": "Вход выключателя освещения проема правой задней двери",
+"flag": "модельный"
+},
+"RCV+": {
+"en": "Side television camera assembly RH display ground",
+"ru": "Масса дисплея боковой телекамеры RH в сборе",
+"flag": "модельный"
+},
+"RCV-": {
+"en": "Side television camera assembly RH display ground",
+"ru": "Масса дисплея боковой телекамеры RH в сборе",
+"flag": "модельный"
+},
+"RDA": {
+"en": "Input from door control receiver",
+"ru": "Вход от приемника дистанционного управления замками дверей",
+"flag": "модельный"
+},
+"RDAM": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RDFG": {
+"en": "Rear window defogger signal",
+"ru": "Сигнал обогревателя заднего стекла",
+"flag": "модельный"
+},
+"RE+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RE-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"REL1": {
+"en": "Electric parking brake switch (integration control and panel assembly) release 1",
+"ru": "Выключение электрического стояночного тормоза 1 (от блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"REL2": {
+"en": "Electric parking brake switch (integration control and panel assembly) release 2",
+"ru": "Выключение электрического стояночного тормоза 2 (от блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"RET": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RETR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"REV": {
+"en": "Reverse signal",
+"ru": "Сигнал заднего хода",
+"flag": "модельный"
+},
+"REV2": {
+"en": "Reverse signal",
+"ru": "Сигнал заднего хода",
+"flag": "модельный"
+},
+"REVD": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RFC": {
+"en": "Cooling fan control signal",
+"ru": "Сигнал управления вентилятором системы охлаждения",
+"flag": "модельный"
+},
+"RFGO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RGND": {
+"en": "Side television camera assembly RH display ground",
+"ru": "Масса дисплея боковой телекамеры RH в сборе",
+"flag": "модельный"
+},
+"RIGHT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RL": {
+"en": "Sound signal (Rear Left)",
+"ru": "Звуковой сигнал (задний левый)",
+"flag": "модельный"
+},
+"RL+": {
+"en": "Sound signal (Rear Left)",
+"ru": "Звуковой сигнал (задний левый)",
+"flag": "модельный"
+},
+"RL-": {
+"en": "Sound signal (Rear Left)",
+"ru": "Звуковой сигнал (задний левый)",
+"flag": "модельный"
+},
+"RLMP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RLS1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RLS2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RLSB": {
+"en": "Rear LH seat belt buckle switch signal",
+"ru": "Сигнал выключателя пряжки левого ремня безопасности заднего сиденья",
+"flag": "модельный"
+},
+"RMT": {
+"en": "Rear motor temperature sensor",
+"ru": "Датчик температуры заднего электродвигателя",
+"flag": "модельный"
+},
+"RMTG": {
+"en": "Rear Motor Temperature",
+"ru": "Температура заднего электродвигателя",
+"flag": "модельный"
+},
+"ROUT": {
+"en": "RH side seat blower control signal",
+"ru": "Сигнал управления вентилятором системы климат-контроля",
+"flag": "модельный"
+},
+"RR+": {
+"en": "Sound signal (Rear Right)",
+"ru": "Вход (+) сигнала частоты вращения правого заднего колеса",
+"flag": "модельный"
+},
+"RR-": {
+"en": "Sound signal (Rear Right)",
+"ru": "Вход (-) сигнала частоты вращения правого заднего колеса",
+"flag": "модельный"
+},
+"RRID": {
+"en": "HELP indicator comes on.",
+"ru": "Индикатор HELP загорается",
+"flag": "модельный"
+},
+"RRSB": {
+"en": "Rear RH seat belt buckle switch signal",
+"ru": "Сигнал выключателя пряжки правого ремня безопасности заднего сиденья",
+"flag": "модельный"
+},
+"RSLP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RST": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RSW+": {
+"en": "Terminal required by law",
+"ru": "Вывод, требуемый законодательством",
+"flag": "модельный"
+},
+"RTRR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RTTA": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"RWRY": {
+"en": "Rear wiper motor assembly operation signal",
+"ru": "Сигнал работы электродвигателя заднего стеклоочистителя в сборе",
+"flag": "модельный"
+},
+"SBR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SDN": {
+"en": "&quot;-&quot; (Down shift) shift paddle switch operated and held",
+"ru": "Переключатель подрулевого лепестка понижения передачи (-) нажат и удерживается",
+"flag": "модельный"
+},
+"SEEK+": {
+"en": "Seek +",
+"ru": "Поиск +",
+"flag": "модельный"
+},
+"SEEK-": {
+"en": "Seek -",
+"ru": "Поиск -",
+"flag": "модельный"
+},
+"SET": {
+"en": "Set",
+"ru": "Установка",
+"flag": "модельный"
+},
+"SFL+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SFL-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SFR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SFR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SFT1": {
+"en": "Drive mode switch signal (SPORT mode)",
+"ru": "Сигнал переключателя режимов движения (режим SPORT)",
+"flag": "модельный"
+},
+"SFT2": {
+"en": "Drive mode switch signal (NORMAL mode)",
+"ru": "Сигнал переключателя режимов движения (режим NORMAL)",
+"flag": "модельный"
+},
+"SFT3": {
+"en": "Drive mode switch signal (ECO mode)",
+"ru": "Сигнал переключателя режимов движения (режим ECO)",
+"flag": "модельный"
+},
+"SFTD": {
+"en": "Down-shift switch signal",
+"ru": "Сигнал переключения на более низкую передачу",
+"flag": "модельный"
+},
+"SFTU": {
+"en": "Up-shift switch signal",
+"ru": "Сигнал переключения на более высокую передачу",
+"flag": "модельный"
+},
+"SFV": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SG": {
+"en": "Signal ground",
+"ru": "Сигнальная масса",
+"flag": "модельный"
+},
+"SGA": {
+"en": "Ground for No. 1 cooler thermistor",
+"ru": "Масса термистора испарителя кондиционера № 1",
+"flag": "модельный"
+},
+"SGD2": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"SGDN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SGN2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SGND": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"SGR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SH": {
+"en": "Security horn drive",
+"ru": "Управление звуковым сигналом охранной сигнализации",
+"flag": "модельный"
+},
+"SHRL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SI": {
+"en": "Speed signal for other system (Input)",
+"ru": "Сигнал скорости для другой системы (вход)",
+"flag": "модельный"
+},
+"SI0": {
+"en": "Battery cooling blower operation signal",
+"ru": "Сигнал работы вентилятора охлаждения ВВБ",
+"flag": "модельный"
+},
+"SI+": {
+"en": "Speed signal for other system (Input)",
+"ru": "Сигнал скорости для другой системы (вход)",
+"flag": "модельный"
+},
+"SI-": {
+"en": "Speed signal for other system (Input)",
+"ru": "Сигнал скорости для другой системы (вход)",
+"flag": "модельный"
+},
+"SIG": {
+"en": "IG power source circuit",
+"ru": "Цепь источника питания IG",
+"flag": "модельный"
+},
+"SIG1": {
+"en": "Manual (SOS) switch button condition signal",
+"ru": "Сигнал состояния кнопки выключателя ручного экстренного вызова (SOS)",
+"flag": "модельный"
+},
+"SIG-": {
+"en": "IG power source circuit",
+"ru": "Цепь источника питания IG",
+"flag": "модельный"
+},
+"SIL": {
+"en": "Bus &quot;+&quot; line",
+"ru": "Линия шины +",
+"flag": "модельный"
+},
+"SKG": {
+"en": "Brake pedal stroke sensor assembly ground",
+"ru": "Масса датчика хода педали тормоза в сборе",
+"flag": "модельный"
+},
+"SKG1": {
+"en": "Brake pedal stroke sensor 1 ground",
+"ru": "Масса датчика хода педали тормоза 1",
+"flag": "модельный"
+},
+"SKG2": {
+"en": "Brake pedal stroke sensor 2 ground",
+"ru": "Масса датчика хода педали тормоза 2",
+"flag": "модельный"
+},
+"SKS": {
+"en": "Brake pedal stroke sensor assembly signal input",
+"ru": "Вход сигнала датчика хода педали тормоза в сборе",
+"flag": "модельный"
+},
+"SKS1": {
+"en": "Brake pedal stroke sensor 1 signal input",
+"ru": "Вход сигнала датчика хода педали тормоза 1",
+"flag": "модельный"
+},
+"SKS2": {
+"en": "Brake pedal stroke sensor assembly signal input 2",
+"ru": "Вход сигнала 2 датчика хода педали тормоза в сборе",
+"flag": "модельный"
+},
+"SKSW": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SL1": {
+"en": "Solenoid (SL1) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL1)",
+"flag": "модельный"
+},
+"SL2": {
+"en": "Solenoid (SL2) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL2)",
+"flag": "модельный"
+},
+"SL1+": {
+"en": "Solenoid (SL1) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL1)",
+"flag": "модельный"
+},
+"SL2+": {
+"en": "Solenoid (SL2) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL2)",
+"flag": "модельный"
+},
+"SL3+": {
+"en": "Solenoid (SL3) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL3)",
+"flag": "модельный"
+},
+"SL4+": {
+"en": "Solenoid (SL4) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL4)",
+"flag": "модельный"
+},
+"SL5+": {
+"en": "Solenoid (SL5) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL5)",
+"flag": "модельный"
+},
+"SL6+": {
+"en": "Solenoid (SL6) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL6)",
+"flag": "модельный"
+},
+"SL1-": {
+"en": "Solenoid (SL1) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL1)",
+"flag": "модельный"
+},
+"SL2-": {
+"en": "Solenoid (SL2) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL2)",
+"flag": "модельный"
+},
+"SL3-": {
+"en": "Solenoid (SL3) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL3)",
+"flag": "модельный"
+},
+"SL4-": {
+"en": "Solenoid (SL4) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL4)",
+"flag": "модельный"
+},
+"SL5-": {
+"en": "Solenoid (SL5) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL5)",
+"flag": "модельный"
+},
+"SL6-": {
+"en": "Solenoid (SL6) valve signal",
+"ru": "Сигнал электромагнитного клапана (SL6)",
+"flag": "модельный"
+},
+"SLC+": {
+"en": "4WD linear solenoid signal",
+"ru": "Сигнал линейного соленоида 4WD",
+"flag": "модельный"
+},
+"SLC-": {
+"en": "4WD linear solenoid signal",
+"ru": "Сигнал линейного соленоида 4WD",
+"flag": "модельный"
+},
+"SLD1": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"SLD+": {
+"en": "Slide motor signal (forward)",
+"ru": "Сигнал электродвигателя продольного перемещения (движение вперед)",
+"flag": "модельный"
+},
+"SLD-": {
+"en": "Slide motor signal (forward)",
+"ru": "Сигнал электродвигателя продольного перемещения (движение назад)",
+"flag": "модельный"
+},
+"SLDF": {
+"en": "Slide switch (forward) signal",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель продольной регулировки (смещение вперед))",
+"flag": "модельный"
+},
+"SLDR": {
+"en": "Slide switch (rearward) signal",
+"ru": "Сигнал переключателя переднего сиденья с электроприводом (сиденья водителя) (переключатель продольной регулировки (смещение назад))",
+"flag": "модельный"
+},
+"SLED": {
+"en": "Manual (SOS) switch illumination power supply",
+"ru": "Питание подсветки выключателя ручного экстренного вызова (SOS)",
+"flag": "модельный"
+},
+"SLF+": {
+"en": "Front 4WD linear solenoid (transfer assembly) (+) output",
+"ru": "Выход (+) переднего линейного соленоида 4WD (раздаточной коробки в сборе)",
+"flag": "модельный"
+},
+"SLF-": {
+"en": "Front 4WD linear solenoid (transfer assembly) (+) output",
+"ru": "Выход (+) переднего линейного соленоида 4WD (раздаточной коробки в сборе)",
+"flag": "модельный"
+},
+"SLFS": {
+"en": "Front 4WD linear solenoid (transfer assembly) shield ground",
+"ru": "Масса экрана переднего линейного соленоида 4WD (раздаточной коробки в сборе)",
+"flag": "модельный"
+},
+"SLG+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SLG-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SLIN": {
+"en": "LIN communication line",
+"ru": "Линия связи LIN",
+"flag": "модельный"
+},
+"SLP": {
+"en": "Steering lock position signal",
+"ru": "Сигнал положения блокиратора рулевого управления",
+"flag": "модельный"
+},
+"SLP+": {
+"en": "Steering lock position signal",
+"ru": "Сигнал положения блокиратора рулевого управления",
+"flag": "модельный"
+},
+"SLP-": {
+"en": "Steering lock position signal",
+"ru": "Сигнал положения блокиратора рулевого управления",
+"flag": "модельный"
+},
+"SLPD": {
+"en": "Steering lock bar position signal",
+"ru": "Сигнал положения блокирующего стержня рулевого управления",
+"flag": "модельный"
+},
+"SLR+": {
+"en": "Rear 4WD linear solenoid (rear differential carrier assembly) (+) output",
+"ru": "Выход (+) заднего линейного соленоида 4WD (картера заднего дифференциала в сборе)",
+"flag": "модельный"
+},
+"SLR-": {
+"en": "Rear 4WD linear solenoid (rear differential carrier assembly) (+) output",
+"ru": "Выход (+) заднего линейного соленоида 4WD (картера заднего дифференциала в сборе)",
+"flag": "модельный"
+},
+"SLRS": {
+"en": "Rear 4WD linear solenoid (rear differential carrier assembly) shield ground",
+"ru": "Масса экрана заднего линейного соленоида 4WD (картера заднего дифференциала в сборе)",
+"flag": "модельный"
+},
+"SLS+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SLS-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SLT+": {
+"en": "Solenoid (SLT) valve signal",
+"ru": "Сигнал электромагнитного клапана (SLT)",
+"flag": "модельный"
+},
+"SLT-": {
+"en": "Solenoid (SLT) valve signal",
+"ru": "Сигнал электромагнитного клапана (SLT)",
+"flag": "модельный"
+},
+"SLU+": {
+"en": "Solenoid (SLU) valve signal",
+"ru": "Сигнал электромагнитного клапана (SLU)",
+"flag": "модельный"
+},
+"SLU-": {
+"en": "Solenoid (SLU) valve signal",
+"ru": "Сигнал электромагнитного клапана (SLU)",
+"flag": "модельный"
+},
+"SMRB": {
+"en": "System main relay operation signal",
+"ru": "Сигнал управления главным реле системы",
+"flag": "модельный"
+},
+"SMRG": {
+"en": "System main relay operation signal",
+"ru": "Сигнал управления главным реле системы",
+"flag": "модельный"
+},
+"SMRP": {
+"en": "System main relay operation signal",
+"ru": "Сигнал управления главным реле системы",
+"flag": "модельный"
+},
+"SNS": {
+"en": "Microphone circuit open detection signal",
+"ru": "Сигнал обнаружения обрыва цепи микрофона",
+"flag": "модельный"
+},
+"SNS2": {
+"en": "Microphone connection detection signal",
+"ru": "Сигнал обнаружения подключения микрофона",
+"flag": "модельный"
+},
+"SO": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SOF": {
+"en": "Front sensor communication signal (Front clearance sonar sensor)",
+"ru": "Сигнал передачи данных переднего датчика (переднего датчика системы ультразвуковой локации)",
+"flag": "модельный"
+},
+"SOFF": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SOL+": {
+"en": "Compressor solenoid operation signal",
+"ru": "Сигнал управления соленоидом компрессора",
+"flag": "модельный"
+},
+"SOL-": {
+"en": "Compressor solenoid operation signal",
+"ru": "Сигнал управления соленоидом компрессора",
+"flag": "модельный"
+},
+"SOR": {
+"en": "Rear sensor communication signal (Rear clearance sonar sensor)",
+"ru": "Сигнал передачи данных заднего датчика (заднего датчика системы ультразвуковой локации)",
+"flag": "модельный"
+},
+"SP1": {
+"en": "Speed sensor signal output",
+"ru": "Сигнал скорости автомобиля (1)",
+"flag": "стандарт"
+},
+"SP+": {
+"en": "Vehicle approaching speaker output",
+"ru": "Выход динамика системы оповещения о приближении автомобиля",
+"flag": "модельный"
+},
+"SP-": {
+"en": "Vehicle approaching speaker output",
+"ru": "Выход динамика системы оповещения о приближении автомобиля",
+"flag": "модельный"
+},
+"SPD": {
+"en": "Vehicle speed signal",
+"ru": "Сигнал скорости автомобиля",
+"flag": "стандарт"
+},
+"SPDP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SPI+": {
+"en": "Sound signal",
+"ru": "Звуковой сигнал",
+"flag": "модельный"
+},
+"SPI-": {
+"en": "Sound signal",
+"ru": "Звуковой сигнал",
+"flag": "модельный"
+},
+"SPO+": {
+"en": "Sound signal",
+"ru": "Звуковой сигнал",
+"flag": "модельный"
+},
+"SPO-": {
+"en": "Sound signal",
+"ru": "Звуковой сигнал",
+"flag": "модельный"
+},
+"SPR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SPRT": {
+"en": "SPORT mode switch (integration control and panel assembly) signal",
+"ru": "Сигнал переключателя режима SPORT (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"SR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SS1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SS2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SSCL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SSFV": {
+"en": "Front vertical position signal",
+"ru": "Сигнал положения передней части по вертикали",
+"flag": "модельный"
+},
+"SSR+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SSR-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SSRL": {
+"en": "Rear lifter position signal",
+"ru": "Сигнал подъема задней части",
+"flag": "модельный"
+},
+"SSRR": {
+"en": "Reclining position signal",
+"ru": "Сигнал положения наклона спинки сиденья",
+"flag": "модельный"
+},
+"SSRS": {
+"en": "Slide position signal",
+"ru": "Сигнал продольного положения",
+"flag": "модельный"
+},
+"SSW1": {
+"en": "",
+"ru": "Контактный сигнал выключателя «Старт-Стоп» (1)",
+"flag": "стандарт"
+},
+"SSW2": {
+"en": "",
+"ru": "Контактный сигнал выключателя «Старт-Стоп» (2)",
+"flag": "стандарт"
+},
+"ST": {
+"en": "Starter Relay Circuit Short to Battery",
+"ru": "Короткое замыкание цепи реле стартера на аккумуляторную батарею",
+"flag": "модельный"
+},
+"ST1": {
+"en": "Stop light switch signal",
+"ru": "Сигнал выключателя стоп-сигналов",
+"flag": "модельный"
+},
+"ST2": {
+"en": "Starter signal",
+"ru": "Сигнал стартера",
+"flag": "модельный"
+},
+"ST1-": {
+"en": "Stop light switch signal",
+"ru": "Сигнал стоп-сигнала (−)",
+"flag": "стандарт"
+},
+"STA": {
+"en": "Starter operation signal",
+"ru": "Сигнал стартера в сборе",
+"flag": "модельный"
+},
+"STA2": {
+"en": "Starter motor operation signal",
+"ru": "Сигнал работы стартера",
+"flag": "модельный"
+},
+"STAR": {
+"en": "Start",
+"ru": "Запуск",
+"flag": "модельный"
+},
+"STP": {
+"en": "Stop light switch signal",
+"ru": "Сигнал стоп-сигнала",
+"flag": "стандарт"
+},
+"STP1": {
+"en": "Stop light / brake 1",
+"ru": "Сигнал стоп-сигнала (1)",
+"flag": "стандарт"
+},
+"STP2": {
+"en": "Stop light control relay (Stop light switch assembly) input",
+"ru": "Вход реле управления стоп-сигналами (выключателя стоп-сигналов в сборе)",
+"flag": "модельный"
+},
+"STPO": {
+"en": "Stop light control relay (Stop light switch assembly) output",
+"ru": "Выход реле управления стоп-сигналами (выключателя стоп-сигналов в сборе)",
+"flag": "модельный"
+},
+"SUP": {
+"en": "Power source (ACC)",
+"ru": "Источник питания (ACC)",
+"flag": "модельный"
+},
+"SW": {
+"en": "Brake fluid level signal",
+"ru": "Сигнал уровня тормозной жидкости",
+"flag": "модельный"
+},
+"SW1": {
+"en": "Power source for light control rheostat",
+"ru": "Источник питания реостата регулировки яркости подсветки",
+"flag": "модельный"
+},
+"SW2": {
+"en": "Light control rheostat signal",
+"ru": "Сигнал реостата регулировки яркости подсветки",
+"flag": "модельный"
+},
+"SW3": {
+"en": "Light control rheostat ground",
+"ru": "Масса реостата регулировки яркости подсветки",
+"flag": "модельный"
+},
+"SWC": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SWG": {
+"en": "Steering pad switch ground",
+"ru": "Масса переключателей на рулевом колесе",
+"flag": "модельный"
+},
+"SWI1": {
+"en": "Electric parking brake switch (integration control and panel assembly)",
+"ru": "Выключатель электрического стояночного тормоза (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"SWI2": {
+"en": "Electric parking brake switch (integration control and panel assembly)",
+"ru": "Выключатель электрического стояночного тормоза (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"SWIL": {
+"en": "Push start switch illumination drive output",
+"ru": "Выход управления подсветкой кнопки запуска двигателя",
+"flag": "модельный"
+},
+"SWO1": {
+"en": "Electric parking brake switch (integration control and panel assembly)",
+"ru": "Выключатель электрического стояночного тормоза (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"SWO2": {
+"en": "Electric parking brake switch (integration control and panel assembly)",
+"ru": "Выключатель электрического стояночного тормоза (блока управления и панели приборов в сборе)",
+"flag": "модельный"
+},
+"SWP": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"SYSB": {
+"en": "System power source",
+"ru": "Источник питания системы",
+"flag": "модельный"
+},
+"TAIL": {
+"en": "Illumination signal",
+"ru": "Сигнал подсветки",
+"flag": "модельный"
+},
+"TAM": {
+"en": "Ambient temperature sensor signal",
+"ru": "Сигнал термистора в сборе",
+"flag": "модельный"
+},
+"TB0": {
+"en": "Battery temperature sensor 0",
+"ru": "Датчик температуры аккумуляторной батареи 0",
+"flag": "модельный"
+},
+"TB1": {
+"en": "Battery temperature sensor 1",
+"ru": "Датчик температуры аккумуляторной батареи 1",
+"flag": "модельный"
+},
+"TB2": {
+"en": "Battery temperature sensor 2",
+"ru": "Датчик температуры аккумуляторной батареи 2",
+"flag": "модельный"
+},
+"TB3": {
+"en": "Battery temperature sensor 3",
+"ru": "Датчик температуры аккумуляторной батареи 3",
+"flag": "модельный"
+},
+"TB4": {
+"en": "Battery temperature sensor 4",
+"ru": "Датчик температуры аккумуляторной батареи 4",
+"flag": "модельный"
+},
+"TB5": {
+"en": "Battery temperature sensor 5",
+"ru": "Датчик температуры аккумуляторной батареи 5",
+"flag": "модельный"
+},
+"TBKU": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TC": {
+"en": "TAIL cancel switch signal",
+"ru": "Контакт TC разъема DLC3",
+"flag": "модельный"
+},
+"TC0": {
+"en": "Intake air temperature sensor",
+"ru": "Датчик температуры воздуха на впуске",
+"flag": "модельный"
+},
+"TEA": {
+"en": "No. 1 cooler thermistor signal",
+"ru": "Сигнал термистора испарителя кондиционера № 1",
+"flag": "модельный"
+},
+"TEF": {
+"en": "No. 1 4 wheel drive position switch ground",
+"ru": "Масса выключателя положения полного привода (4WD) № 1",
+"flag": "модельный"
+},
+"TEL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TER": {
+"en": "No. 2 4 wheel drive position switch ground",
+"ru": "Масса выключателя положения полного привода (4WD) № 2",
+"flag": "модельный"
+},
+"THA": {
+"en": "Intake air temperature sensor (mass air flow meter sub-assembly) signal",
+"ru": "Сигнал датчика температуры воздуха на впуске",
+"flag": "стандарт"
+},
+"THO1": {
+"en": "ATF temperature sensor signal",
+"ru": "Сигнал датчика температуры ATF",
+"flag": "модельный"
+},
+"THR+": {
+"en": "Temperature sensor (+) input",
+"ru": "Вход (+) датчика температуры",
+"flag": "модельный"
+},
+"THR-": {
+"en": "Temperature sensor (+) input",
+"ru": "Вход (+) датчика температуры",
+"flag": "модельный"
+},
+"THTW": {
+"en": "No. 2 engine coolant temperature sensor signal",
+"ru": "Сигнал датчика температуры охлаждающей жидкости двигателя № 2",
+"flag": "модельный"
+},
+"THW": {
+"en": "Engine coolant temperature sensor signal",
+"ru": "Сигнал датчика температуры охлаждающей жидкости",
+"flag": "стандарт"
+},
+"TILT": {
+"en": "Sliding roof tilt switch input signal",
+"ru": "Входной сигнал переключателя наклона сдвижного люка крыши",
+"flag": "модельный"
+},
+"TL": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TME2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TMN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TMUT": {
+"en": "Mute signal",
+"ru": "Сигнал отключения звука",
+"flag": "модельный"
+},
+"TMVC": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TNF": {
+"en": "No. 1 4 wheel drive position switch input",
+"ru": "Вход выключателя положения полного привода (4WD) № 1",
+"flag": "модельный"
+},
+"TNR": {
+"en": "No. 2 4 wheel drive position switch input",
+"ru": "Вход выключателя положения полного привода (4WD) № 2",
+"flag": "модельный"
+},
+"TNS": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TOUT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TR": {
+"en": "Room temperature sensor signal",
+"ru": "Сигнал датчика температуры в салоне",
+"flag": "модельный"
+},
+"TR+": {
+"en": "Room temperature sensor signal",
+"ru": "Сигнал датчика температуры в салоне",
+"flag": "модельный"
+},
+"TRLY": {
+"en": "Front fog lights*1, Parking lights and front side marker lights drive output",
+"ru": "Выход управления передними противотуманными фарами*1, габаритными огнями и передними боковыми габаритными фонарями",
+"flag": "модельный"
+},
+"TRN": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRNL": {
+"en": "Rear turn signal light LH signal",
+"ru": "Сигнал заднего указателя поворота LH",
+"flag": "модельный"
+},
+"TRNR": {
+"en": "Rear turn signal light RH signal",
+"ru": "Сигнал заднего указателя поворота RH",
+"flag": "модельный"
+},
+"TRQ1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRQ2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRQG1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRQG2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRQV1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TRQV2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TSL": {
+"en": "LH side front seat heater sensor input signal",
+"ru": "Входной сигнал датчика обогрева переднего сиденья LH",
+"flag": "модельный"
+},
+"TSR": {
+"en": "RH side front seat heater sensor input signal",
+"ru": "Входной сигнал датчика обогрева переднего сиденья RH",
+"flag": "модельный"
+},
+"TSW5": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TSW6": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TTA": {
+"en": "Transmission fluid temperature sensor",
+"ru": "Датчик температуры рабочей жидкости трансмиссии",
+"flag": "модельный"
+},
+"TVCF": {
+"en": "No. 1 4 wheel drive position switch power supply output",
+"ru": "Выход питания выключателя положения полного привода (4WD) № 1",
+"flag": "модельный"
+},
+"TVCR": {
+"en": "No. 2 4 wheel drive position switch power supply output",
+"ru": "Выход питания выключателя положения полного привода (4WD) № 2",
+"flag": "модельный"
+},
+"TWL+": {
+"en": "Sound signal (Front Left)",
+"ru": "Звуковой сигнал (передний левый)",
+"flag": "модельный"
+},
+"TWL-": {
+"en": "Sound signal (Front Left)",
+"ru": "Звуковой сигнал (передний левый)",
+"flag": "модельный"
+},
+"TWR+": {
+"en": "Sound signal (Front Right)",
+"ru": "Звуковой сигнал (передний правый)",
+"flag": "модельный"
+},
+"TWR-": {
+"en": "Sound signal (Front Right)",
+"ru": "Звуковой сигнал (передний правый)",
+"flag": "модельный"
+},
+"TX+": {
+"en": "AVC-LAN communication signal",
+"ru": "Сигнал шины связи AVC-LAN",
+"flag": "модельный"
+},
+"TX1+": {
+"en": "AVC-LAN communication signal",
+"ru": "Сигнал шины связи AVC-LAN",
+"flag": "модельный"
+},
+"TX-": {
+"en": "AVC-LAN communication signal",
+"ru": "Сигнал шины связи AVC-LAN",
+"flag": "модельный"
+},
+"TX1-": {
+"en": "AVC-LAN communication signal",
+"ru": "Сигнал шины связи AVC-LAN",
+"flag": "модельный"
+},
+"TXCT": {
+"en": "Signal output to transponder key amplifier",
+"ru": "Управление передатчиком",
+"flag": "стандарт"
+},
+"TXM+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"TXM-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"UGD1": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"UGD4": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"UL": {
+"en": "Unlock switch not pushed",
+"ru": "Выключатель отпирания не нажат",
+"flag": "модельный"
+},
+"UL1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"UL3": {
+"en": "Driver door key-linked unlock input",
+"ru": "Вход отпирания от личинки замка двери водителя",
+"flag": "модельный"
+},
+"UN+": {
+"en": "Switch not pushed(Key removed)",
+"ru": "Выключатель не нажат (ключ извлечен)",
+"flag": "модельный"
+},
+"UN-": {
+"en": "Switch not pushed(Key removed)",
+"ru": "Выключатель не нажат (ключ извлечен)",
+"flag": "модельный"
+},
+"UNFOLD": {
+"en": "Unfold",
+"ru": "Раскладывание",
+"flag": "модельный"
+},
+"UP": {
+"en": "Power window motor UP input",
+"ru": "Вход подъема электродвигателя стеклоподъемника (UP)",
+"flag": "модельный"
+},
+"US1+": {
+"en": "Data signal",
+"ru": "Сигнал данных",
+"flag": "модельный"
+},
+"US4+": {
+"en": "USB communication line",
+"ru": "Линия связи USB",
+"flag": "модельный"
+},
+"US1-": {
+"en": "Data signal",
+"ru": "Сигнал данных",
+"flag": "модельный"
+},
+"US4-": {
+"en": "USB communication line",
+"ru": "Линия связи USB",
+"flag": "модельный"
+},
+"USB+": {
+"en": "USB communication line",
+"ru": "Линия связи USB",
+"flag": "модельный"
+},
+"USB-": {
+"en": "USB communication line",
+"ru": "Линия связи USB",
+"flag": "модельный"
+},
+"USBG": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"USBS": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"USBV": {
+"en": "DCM (telematics transceiver) power supply",
+"ru": "Питание блока DCM (телематического приемопередатчика)",
+"flag": "модельный"
+},
+"USG1": {
+"en": "Shield ground",
+"ru": "Масса экрана",
+"flag": "модельный"
+},
+"USV1": {
+"en": "Power source",
+"ru": "Источник питания",
+"flag": "модельный"
+},
+"VA1": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA2": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA3": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA4": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA5": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA6": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA7": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA8": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA9": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VA-": {
+"en": "Ground",
+"ru": "Масса",
+"flag": "модельный"
+},
+"VAD": {
+"en": "Hybrid Battery Cell Voltage",
+"ru": "Напряжение элемента гибридной аккумуляторной батареи",
+"flag": "модельный"
+},
+"VAL+": {
+"en": "Sound signal (Left)",
+"ru": "Звуковой сигнал (левый)",
+"flag": "модельный"
+},
+"VAR+": {
+"en": "Sound signal (Right)",
+"ru": "Звуковой сигнал (правый)",
+"flag": "модельный"
+},
+"VB1": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VB2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VB4": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VB6": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VB8": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VC": {
+"en": "Sensor ref. +5V",
+"ru": "Опорное напряжение 5 В (датчиков)",
+"flag": "стандарт"
+},
+"VC2": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VC5": {
+"en": "Sensor ref. +5V",
+"ru": "Опорное напряжение 5 В (датчиков)",
+"flag": "стандарт"
+},
+"VCC": {
+"en": "Supply voltage (Vcc)",
+"ru": "Напряжение питания (Vcc)",
+"flag": "модельный"
+},
+"VCM": {
+"en": "Vacuum warning switch signal",
+"ru": "Сигнал выключателя сигнализатора разрежения",
+"flag": "модельный"
+},
+"VCNE": {
+"en": "Power source of crankshaft position sensor (specific voltage)",
+"ru": "Источник питания датчика положения коленчатого вала (опорное напряжение)",
+"flag": "модельный"
+},
+"VCP2": {
+"en": "Power source of accelerator pedal position sensor (for VPA2)",
+"ru": "Источник питания датчика положения педали акселератора (для VPA2)",
+"flag": "модельный"
+},
+"VCPA": {
+"en": "Power source of accelerator pedal position sensor (for VPA)",
+"ru": "Источник питания датчика положения педали акселератора (для VPA)",
+"flag": "модельный"
+},
+"VCPT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VCSF": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VCSK": {
+"en": "Brake pedal stroke sensor assembly power supply output",
+"ru": "Выход питания датчика хода педали тормоза в сборе",
+"flag": "модельный"
+},
+"VCTA": {
+"en": "Power source of throttle position sensor (specific voltage)",
+"ru": "Источник питания датчика положения дроссельной заслонки (заданное напряжение)",
+"flag": "модельный"
+},
+"VDD": {
+"en": "Supply voltage (Vdd)",
+"ru": "Напряжение питания (Vdd)",
+"flag": "модельный"
+},
+"VGND": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VIB": {
+"en": "Power source for battery current sensor",
+"ru": "Источник питания датчика тока аккумуляторной батареи",
+"flag": "модельный"
+},
+"VL": {
+"en": "DC/DC Converter Voltage Sensor &quot;A&quot;(VL) Circuit Voltage Above Threshold",
+"ru": "Высокий уровень напряжения в цепи датчика напряжения A (VL) преобразователя DC/DC",
+"flag": "модельный"
+},
+"VLVB": {
+"en": "Wire harness or connector between vent valve and ECM Vent valve Canister (charcoal filter inside canister) clogged ECM",
+"ru": "Жгут проводов или разъем между продувочным клапаном и ECM, продувочный клапан, засорение адсорбера (угольного фильтра внутри адсорбера), ECM",
+"flag": "модельный"
+},
+"VOI+": {
+"en": "Voice signal",
+"ru": "Голосовой сигнал",
+"flag": "модельный"
+},
+"VOI-": {
+"en": "Voice signal",
+"ru": "Голосовой сигнал",
+"flag": "модельный"
+},
+"VOICE": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VOL+": {
+"en": "Volume +",
+"ru": "Громкость +",
+"flag": "модельный"
+},
+"VOL-": {
+"en": "Volume -",
+"ru": "Громкость -",
+"flag": "модельный"
+},
+"VOR+": {
+"en": "Receive voice signal",
+"ru": "Прием голосового сигнала",
+"flag": "модельный"
+},
+"VOR-": {
+"en": "Receive voice signal",
+"ru": "Прием голосового сигнала",
+"flag": "модельный"
+},
+"VOT+": {
+"en": "Sent voice signal",
+"ru": "Передаваемый голосовой сигнал",
+"flag": "модельный"
+},
+"VOT-": {
+"en": "Sent voice signal",
+"ru": "Передаваемый голосовой сигнал",
+"flag": "модельный"
+},
+"VOUT": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VPA": {
+"en": "Accelerator pedal position sensor signal (for engine control)",
+"ru": "Сигнал датчика положения педали акселератора (для управления двигателем)",
+"flag": "модельный"
+},
+"VPA2": {
+"en": "Accelerator pedal position sensor signal",
+"ru": "Сигнал датчика положения педали акселератора",
+"flag": "модельный"
+},
+"VR": {
+"en": "P1 position",
+"ru": "Положение P1",
+"flag": "модельный"
+},
+"VSK1": {
+"en": "Brake pedal stroke sensor 1 power supply output",
+"ru": "Выход питания датчика хода педали тормоза 1",
+"flag": "модельный"
+},
+"VSK2": {
+"en": "Brake pedal stroke sensor 2 power supply output",
+"ru": "Выход питания датчика хода педали тормоза 2",
+"flag": "модельный"
+},
+"VTA": {
+"en": "Throttle position",
+"ru": "Сигнал датчика положения дроссельной заслонки",
+"flag": "стандарт"
+},
+"VTA1": {
+"en": "Throttle position sensor signal (for engine control)",
+"ru": "Сигнал датчика положения дроссельной заслонки (для управления двигателем)",
+"flag": "модельный"
+},
+"VTA2": {
+"en": "Throttle position sensor signal (for sensor malfunction detection)",
+"ru": "Сигнал датчика положения дроссельной заслонки (для обнаружения неисправности датчика)",
+"flag": "модельный"
+},
+"VV+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VV-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VVE+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VVE-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VVI+": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"VVI-": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"WCSW": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"WF": {
+"en": "ON position",
+"ru": "Положение ON",
+"flag": "модельный"
+},
+"WF+": {
+"en": "ON position",
+"ru": "Положение ON",
+"flag": "модельный"
+},
+"WF-": {
+"en": "ON position",
+"ru": "Положение ON",
+"flag": "модельный"
+},
+"WHTR": {
+"en": "",
+"ru": "",
+"flag": "модельный"
+},
+"WJRL": {
+"en": "Rear 4WD linear solenoid LH (electro magnetic control coupling sub-assembly LH) (-) output",
+"ru": "Выход (-) заднего линейного соленоида 4WD LH (электромагнитной муфты управления LH в сборе)",
+"flag": "модельный"
+},
+"WJRR": {
+"en": "Rear 4WD linear solenoid RH (electro magnetic control coupling sub-assembly RH) (-) output",
+"ru": "Выход (-) заднего линейного соленоида 4WD RH (электромагнитной муфты управления RH в сборе)",
+"flag": "модельный"
+},
+"WJSL": {
+"en": "Rear 4WD linear solenoid LH (electro magnetic control coupling sub-assembly LH) (+) output",
+"ru": "Выход (+) заднего линейного соленоида 4WD LH (электромагнитной муфты управления LH в сборе)",
+"flag": "модельный"
+},
+"WJSR": {
+"en": "Rear 4WD linear solenoid RH (electro magnetic control coupling sub-assembly RH) (+) output",
+"ru": "Выход (+) заднего линейного соленоида 4WD RH (электромагнитной муфты управления RH в сборе)",
+"flag": "модельный"
+},
+"WK2": {
+"en": "Stereo component amplifier assembly start up signal",
+"ru": "Сигнал включения усилителя аудиосистемы в сборе",
+"flag": "модельный"
+},
+"WLVL": {
+"en": "Washer fluid level signal",
+"ru": "Сигнал уровня омывающей жидкости",
+"flag": "модельный"
+},
+"WPS": {
+"en": "Windshield wiper relay (WIPER) operation signal",
+"ru": "Сигнал работы реле стеклоочистителя ветрового стекла (WIPER)",
+"flag": "модельный"
+},
+"WR": {
+"en": "Front washer operation signal",
+"ru": "Сигнал включения омывателя ветрового стекла",
+"flag": "модельный"
+}
+}

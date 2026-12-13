@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<!--
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved.
+ * 
+ * Intro Version : 2.8.0.0.A
+ * Last Update: 2022/10/18
+-->
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<title>Introduction</title>
+<style>/* 
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved. 
+ * 
+ * Version : 2.3.0.20200519
+ * Last Update: 2022/10/18
+ */
+td.s1 {
+	color:            #666666;
+	background-color: #dfedf0;
+	font-size:        10pt;
+	font-weight:      bold;
+	padding-left:		18px;
+	border-style:     none;
+	border-color:     #cccccc;
+}
+
+
+ol.ss2 {
+	font-size:       10pt;
+	font-weight:     lighter;
+	list-style-type: lower-alpha;
+	margin-left:     30px;
+}
+
+
+ol.s2 {
+	color:           #5b80a4;
+	font-size:       10pt;
+	list-style-type: lower-alpha;
+}
+
+ol.s3 {
+	color:           #55969d;
+	font-size:       10pt;
+	font-weight:     bold;
+	list-style-type: lower-roman;
+	margin-left:     20px;
+}
+
+dt.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+	margin-left: 5px;
+}
+
+table.float {
+	border:   0px;
+	margin:   0px;
+	float:    right;
+}
+
+font.ptxt{
+	color:       #000000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+
+/* for wh-intro, repair 2012-03-12	*/
+img.intro_float {
+	float:    right;
+}
+.intro_caution {
+	color:       #ff0000;
+	font-size:   10pt;
+}
+.intro_notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+.intro_ptxt{
+	font-size:   10pt;
+	font-weight: lighter;
+}
+ol.intro_c1{
+  color : red;
+  list-style-type : lower-alpha;
+}
+
+span.intro_notice-dt {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_notice-dd {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+  list-style-type : disc;
+}
+
+span.intro_hint-dt {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_hint-dd {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+span.intro_s2_n {
+	color:				#5b80a4;
+	font-size:			10pt;
+	list-style-type:	none;
+}
+
+ol.intro_s4{
+  font-size : 10pt;
+  color : #008000;
+  list-style-type : lower-alpha;
+}
+
+ol.intro_s5 {
+	font-size:			10pt;
+	font-weight:      bold;
+	list-style-type:	upper-alpha;
+}
+
+ol.intro_h1{
+  color : #008000;
+  list-style-type : decimal;
+}
+
+
+/* for wh-intro, repair 2012-07-09	*/
+.intro_b{
+	font-size:   10pt;
+	font-weight:      bold;
+}
+
+/*******************************************/
+.intro_title {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.intro_title + hr {
+	width: 100%;
+}
+
+table.width100, 
+table.balloon_details,
+table.wh_guidelines,
+table.preparatory_items,
+table.terminal_replacement {
+	width: 100%;
+}
+
+table.collapse,
+table.balloon_details,
+table.wh_guidelines {
+	border-collapse: collapse;
+}
+
+table.separate,
+table.terminalTypes,
+table.preparatory_items {
+	border-collapse: separate;
+	border-spacing: 0px;
+}
+
+table.border1             , .border1 th             , .border1 td,
+table.balloon_details     , .balloon_details      th, .balloon_details      td,
+table.preparatory_items   , .preparatory_items    th, .preparatory_items    td,
+table.terminal_replacement, .terminal_replacement th, .terminal_replacement td,
+table.terminalTypes       , .terminalTypes        th, .terminalTypes        td,
+table.wh_guidelines       , .wh_guidelines > tbody > tr > th, .wh_guidelines > tbody > tr > td {
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.terminal_replacement td {
+	height: 36px;
+	font-size: 16px;
+	background-color: #ffffff;
+}
+
+table.terminal_replacement + p {
+	text-align: center;
+}
+table.terminal_replacement + p > img {
+	height: 50px;
+	width: 53px;
+}
+table.balloon_details tr td:first-child,
+table.balloon_details tr td:nth-child(3) {
+	width: 45px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+table.wire_colors td {
+	width: 126px;
+}
+
+table.intro_image td {
+	width: 750px;
+}
+.grossary_table {
+	border-collapse: collapse;
+}
+.grossary_table td[colspan="2"] {
+	text-align: center;
+}
+.grossary_table td > img {
+	height: 122px;
+	width: 159px;
+}
+
+table.wh_guidelines,
+table.preparatory_items {
+	background-color: #ffffff;
+}
+
+table.wh_guidelines > tbody > tr:first-child > td,
+table.preparatory_items tr:first-child td,
+table.preparatory_items tr td:first-child {
+	text-align: center;
+}
+table.wh_guidelines tr:first-child td:nth-child(2) {
+	width: 100px;
+}
+
+table.wh_guidelines > tbody > tr > td:nth-child(4),
+table.wh_guidelines > tbody > tr > td:nth-child(5) {
+	text-align: center;
+}
+table.wh_guidelines tr td:last-child ul {
+	padding-left: 15px;
+}
+table.wh_guidelines     td.noitem,
+table.preparatory_items td.noitem {
+	text-align: center;
+}
+
+table.terminalTypes td {
+	text-align: center;
+}
+
+td.wh_intro_image,
+td.repair_image {
+	width: 276px;
+	vertical-align: top;
+}
+
+td.repair_image > img {
+	width: 276px;
+}
+
+.warning_color {
+	color: #ff0000;
+}
+
+dl.intro_ja {
+	font-size: 10pt;
+}
+
+dl.intro_ja dt {
+	font-weight: bold;
+}
+</style>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title><span toy;translatable="yes">How to use this manual</span></title>
+</head>
+
+<body class="intro_ptxt"><br>
+  <table style="width: 96%;">
+    <tbody class="intro_ptxt">
+      <tr>
+        <td>
+          <p class="intro_title">
+            <span toy;translatable="yes">HOW TO USE THE Electrical Wiring Diagram</span>
+          </p>
+          <hr>
+          <dl>
+            <dt class="intro_b">
+              <span toy;translatable="yes">Contents of the Electrical Wiring Diagram (EWD)</span>
+            </dt>
+          </dl>
+          <dl>
+            <dd>
+              <span toy;translatable="yes">This document consists of the following sections.</span>
+            </dd>
+          </dl>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                  <img alt="NoImage"  src="images/1.png">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[A]: Introduction</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">This section explains how to use the Electrical Wiring Diagram.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[B]: System Circuit</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The circuit diagrams for the power sources, ground points and on-board systems can be viewed.</span>
+                  <br>
+                  <span toy;translatable="yes">(The wiring diagrams cover only the circuit connections between the power source and the electrical components)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[C]: Location &amp; Routing</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The locations of the wire harnesses, connectors and ground points can be viewed and the wiring diagrams are sorted into vehicle specific areas such as the engine compartment, instrument panel, etc. In addition, the relay location sections show the location of the relays, relay blocks, antennas, and ECUs, as well as the internal circuits.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[D]: Fuse List</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The locations of the fuses and fusible links as well as the related systems are sorted into vehicle specific areas and can be viewed quickly.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[E]: Connector List</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connectors are organized by wire harness, and information for the connectors, ground points, related systems, component locations, and wire harness routings can be checked quickly.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dt class="intro_b">
+              <span toy;translatable="yes">System Circuit</span>
+            </dt>
+          </dl>
+          <dl>
+            <dd>
+              <span toy;translatable="yes">The system circuit diagrams show electrical connections between the fuses and ground points of each system and are sorted into system functions. The power source circuit diagrams show the connections between the vehicle power source (on-board battery) and the fuses, and the ground point circuit diagrams show the connections between the ground points and the components.</span>
+            </dd>
+          </dl>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                  <img alt="NoImage"  src="images/kaoro.png">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[A]: Fuse</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The name and capacity of the fuse are shown.</span><br><span toy;translatable="yes">(For locations, refer to the Location & Routing section)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[B]: Power Supply</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The ignition switch position that supplies the power to the fuse is indicated.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[C]: Variations</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The information is given if connectors, wire connections, or wire colors are different depending on the vehicle model, engine type, specification, etc.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <img alt="NoImage"  src="images/6.png">
+                  <br>
+                  <br>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">How to Read Variation Information：</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">Example 1：(*3, *4 *1) indicated by [b] shown on the wiring diagram above</span>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <dl>
+                        <dd>
+                          <table class="collapse">
+                            <tbody>
+                              <tr>
+                                <td colspan="2">
+                                  <span toy;translatable="yes">Read the information shown on the area indicated by [a].</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td style="width: 20px;"></td>
+                                <td>
+                                  <span toy;translatable="yes">*3:1NR-FE</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td></td>
+                                <td>
+                                  <span toy;translatable="yes">*4:1NZ-FE</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>&nbsp;</td>
+                                <td>
+                                  <span toy;translatable="yes">*1:w/ Stop &amp; Start System</span>
+                                  <br>
+                                  <br>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td colspan="2">
+                                  <span toy;translatable="yes">A comma (,) between the symbols means “OR” and the absence of a comma (,) denotes “AND” in variation information, so the example (*3, *4 *1) mentioned above refers to the vehicle model that is equipped with the 1NR-FE "or" 1NZ-FE engine "and" the Stop & Start System.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </dd>
+                      </dl>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">Example 2： (*4, *2) indicated by [c] shown on the wiring diagram above</span>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl style="margin-top:0">
+            <dd>
+              <dl style="margin-top:0">
+                <dd>
+                  <dl style="margin-top:0">
+                    <dd>
+                      <dl style="margin-top:0">
+                        <dd>
+                          <table class="collapse">
+                            <tbody>
+                              <tr class="intro_ptxt">
+                                <td colspan="2">
+                                  <span toy;translatable="yes">Read the information shown on the area indicated by [a].</span>
+                                </td>
+                              </tr>
+                              <tr class="intro_ptxt">
+                                <td style="width: 20px;"></td>
+                                <td>
+                                  <span toy;translatable="yes">*4:1NZ-FE</span>
+                                </td>
+                              </tr>
+                              <tr class="intro_ptxt">
+                                <td></td>
+                                <td>
+                                  <span toy;translatable="yes">*2:w/o Stop &amp; Start System</span>
+                                  <br>
+                                  <br>
+                                </td>
+                              </tr>
+                              <tr class="intro_ptxt">
+                                <td colspan="2">
+                                  <span toy;translatable="yes">As explained above, the variation information (*4, *2) that has a comma between the symbols indicates the vehicle model that is equipped with the 1NZ-FE engine "or" not equipped with the Stop & Start System.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </dd>
+                      </dl>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[D]: Wire Color</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The color of the wire is indicated.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">Wire Color Codes:</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">For example, if the wire is indicated by two color codes L and Y in the diagram, it means that yellow lines are on the blue sheath.</span>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">Example: L-Y</span>
+                      <table>
+                        <tbody>
+                          <tr>
+                            <td style="height: 55px;text-align: center;">
+                              <img alt="NoImage"  src="images/color_aoki.png">
+                            </td>
+                            <td>
+                              <table class="balloon_details" style="width: 166px;">
+                                <tbody>
+                                  <tr>
+                                    <td>
+                                      <span toy;translatable="yes">L</span>
+                                    </td>
+                                    <td>
+                                      <span toy;translatable="yes">Blue</span>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>
+                                      <span toy;translatable="yes">Y</span>
+                                    </td>
+                                    <td>
+                                      <span toy;translatable="yes">Yellow</span>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">Copper wires</span>
+                      <table class="border1 wire_colors">
+                        <tbody>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">B=Black</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">W=White</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">BR=Brown</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">L=Blue</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">V=Violet</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">SB=Sky Blue</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">R=Red</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">G=Green</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">LG=Light Green</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">P=Pink</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">Y=Yellow</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">GR=Gray</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">O=Orange</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">BE=Beige</span>
+                            </td>
+                            <td>
+                              <span toy;translatable="yes">DG=Dark Gray</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <dl>
+                    <dd>
+                      <span toy;translatable="yes">Aluminum wires</span>
+                      <table class="border1 wire_colors">
+                        <tbody>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">LA=Lavender</span>
+                            </td>
+                            <td>&nbsp;</td>
+                            <td>&nbsp;</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </dd>
+                  </dl>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[E]: Junction Block Connector Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The code refers to the connector that connects to the junction block.</span>
+                  <br>
+                  <span toy;translatable="yes">(For connector shapes, refer to the Relay Location under the Location & Routing section)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <table class="width100 collapse">
+                    <tbody>
+                      <tr>
+                        <td colspan="2">
+                          <span toy;translatable="yes">Junction Block Connector</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><img alt="NoImage"  src="images/J_B.png"></td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes">This symbol leads to the internal circuit of the junction block.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">The number refers to a serial number assigned to one of the connectors that connect to the junction block.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*c</td>
+                                <td>
+                                  <span toy;translatable="yes"> The alphanumeric code stands for the junction block connector.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*d</td>
+                                <td>
+                                  <span toy;translatable="yes"> The number refers to the connector terminal number.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*e</td>
+                                <td>
+                                  <span toy;translatable="yes">The symbol that only shows a number inside stands for a relay block or fuse block.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[F]: Switch</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">Single switches are shown as a normally open switch.</span>
+                  <br>
+                  <span toy;translatable="yes">(For details about the switch on and off conditions, refer to the repair manuals)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[G]: Ground Point Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The ground point code denotes a ground point.</span>
+                  <br>
+                  <span toy;translatable="yes">(For locations, refer to the Location & Routing section)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <table class="width100 collapse">
+                    <tbody>
+                      <tr>
+                        <td colspan="2">
+                          <span toy;translatable="yes">Ground point code</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <img alt="NoImage"  src="images/GP.png">
+                        </td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes"> The first letter of the code indicates the alphabetic ID assigned to the wire harness.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">The other letter refers to the alphabetic ID assigned to the vehicle ground point.</span>
+                                  <br>
+                                  <span toy;translatable="yes">For example, code “MJ” denotes that wire harness M connects to ground point J.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[H]: Wire-to-Wire Connector Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The code indicates the connectors that join two wire harnesses together.</span><br><span toy;translatable="yes">(For connector shapes, refer to the Connector List section)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <table class="width100 collapse">
+                    <tbody>
+                      <tr>
+                        <td colspan="2">
+                          <span toy;translatable="yes">Wire-to-Wire Connector</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <img alt="NoImage"  src="images/W_W.png" >
+                        </td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes">The number refers to the connector terminal number.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">The alphabetic code stands for the mated pair of wire harness connectors. </span>
+                                  <br>
+                                  <span toy;translatable="yes">For example, &quot;FH&quot; denotes the connection between the female connector(*1) of wire harness F and the male connector(*2) of wire harness H.</span>
+                                  <br>
+                                  <span toy;translatable="yes">*1: Connector terminals are female.</span>
+                                  <br>
+                                  <span toy;translatable="yes">*2: Connector terminals are male.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*c</td>
+                                <td>
+                                  <span toy;translatable="yes">The numeric code refers to the serial number assigned to one of the mated pairs of wire harness connectors.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*d</td>
+                                <td>
+                                  <span toy;translatable="yes">The symbol indicates the male terminal connector.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[I]: Terminal Number</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The number indicates the connector terminal number.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[J]: Connector Codes and Component Name</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The name of a system component and the connector codes of the connectors that connect to the system component are shown together.</span>
+                  <br>
+                  <span toy;translatable="yes">(For connector shapes, refer to the Connector List section)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <table class="width100 collapse">
+                    <tbody>
+                      <tr>
+                        <td colspan="2">
+                          <span toy;translatable="yes">Part connector</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><img alt="NoImage"  src="images/P_N.png"></td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes">The number refers to the connector terminal number.</span>
+                                  <br>
+                                  <span toy;translatable="yes">Letter “G” refers to wire harness G.</span>
+                                  <br>
+                                  <span toy;translatable="yes">The exact name of wire harness G can be found in the Location & Routing section.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">The alphabetic code stands for the mated pair of wire harness connectors.</span>
+                                  <br>
+                                  <span toy;translatable="yes">The other code stands for the serial number assigned to one of the connectors of wire harness G.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*c</td>
+                                <td>
+                                  <span toy;translatable="yes">The code refers to the connector that connects to a component.</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*d</td>
+                                <td>
+                                  <span toy;translatable="yes">The alphabetic code shown inside the parentheses is an ID code that distinguishes between the connectors if two or more connectors are connected to the same component.</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <table class="width100">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" style="vertical-align: top;">
+                      <dl style="margin-top:0;">
+                        <dt>
+                          <span class="intro_note-dt">
+                            <span toy;translatable="yes">NOTE:</span>
+                          </span>
+                        </dt>
+                        <dd>
+                          <span class="intro_note-dd">
+                            <span toy;translatable="yes">The Electrical Wiring Diagram show the following wire harnesses for reference purposes only: component wire harnesses that belong to the components, and sub wire harnesses that serve as a bridge between a main wire harness and a component. These wire harnesses may not be included in the wiring diagrams or may be different from those used in the actual vehicles, so refer to the repair manuals when repairing or inspecting those wire harnesses.</span>
+                          </span>
+                        </dd>
+                      </dl>
+                    </td>
+                    <td style="width: 276px;">
+                      <span toy;translatable="yes">Example: Front Right Door</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <img alt="NoImage"  class="intro_float" src="images/buhinkan.png">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <table class="balloon_details">
+                        <tbody>
+                          <tr>
+                            <td>*1</td>
+                            <td>
+                              <span toy;translatable="yes">Sub wire harness</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>*a</td>
+                            <td>
+                              <span toy;translatable="yes">Refer to the repair manual for information on inspection and repair.</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>*b</td>
+                            <td>
+                              <span toy;translatable="yes">Component wire harness</span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </dd>
+          </dl>
+          <p class="intro_b">
+            <span toy;translatable="yes">Location &amp; Routing</span>
+          </p>
+          <dl>
+            <dd>
+              <span toy;translatable="yes">The locations of the wire harnesses, connectors, components and so on are shown, and the diagrams are sorted into vehicle specific areas such as the engine compartment, instrument panel, etc. In addition, the Relay Location sections show the locations of the relays, relay blocks and antennas as well as the internal circuits.</span>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <table class="width100">
+                <tbody>
+                  <tr>
+                    <td style="width: 15px;">
+                      <span toy;translatable="yes">a.</span>
+                    </td>
+                    <td style="width: 899px;">
+                      <span toy;translatable="yes">Location and Routing Diagram</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </dd>
+          </dl>
+          <table>
+            <tbody>
+              <tr>
+                <td style="width: 750px;"><img alt="NoImage"  src="images/2.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[A]: Wire Harness Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The alphabetic ID codes stand for each wire harness, and a wire harness code always comes first when it is combined with another code in order to represent a connector code of the connector that connects to a component, a wire-to-wire connector code or a ground point code.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[B]: Connector Code of the Connector Connecting to the Component </span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The code refers to the connector that connects to the component.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/3.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[C]: Wire-to-Wire Connector Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The code stands for the mated pair of wire harness connectors.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/4.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[D]: Ground Point Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The code stands for a ground point.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <table class="width100">
+                <tbody>
+                  <tr>
+                    <td style="width: 15px;">
+                      <span toy;translatable="yes">b.</span>
+                    </td>
+                    <td style="width: 899px;">
+                      <span toy;translatable="yes">Relay Location</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The locations of relays, relay blocks (R/B), junction blocks (J/B), and fusible links (F/L) are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/5.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <dl>
+            <dd>
+              <table class="width100">
+                <tbody>
+                  <tr>
+                    <td style="width: 15px;">
+                      <span toy;translatable="yes">c.</span>
+                    </td>
+                    <td style="width: 899px;">
+                      <span toy;translatable="yes">J/B (Junction Block), R/B (Relay Block), Inner Circuit, Power Distribution Box, and Short Connector</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connectors, relays and fuses that connect to the junction blocks, as well as the internal circuits of the junction blocks are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/7.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[A]: Connector Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connector code of the wire harness connector is shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[B]: Connector Codes and Terminal Numbers</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connector codes and terminal numbers of the wire harness connectors are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[C]: Connector Shape and Terminal Numbers</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The shape of the wire harness connector is shown.</span>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">The numbers shown on the connector shape refer to the connector terminal numbers.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[D]: Connector Shape and Terminal Numbers</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The shape of the component connector is shown.</span>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">The numbers shown on the connector shape refer to the connector terminal numbers.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[E]: Fuse</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The name and capacity of each fuse are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dt class="intro_b">
+              <span toy;translatable="yes">Fuse List</span>
+            </dt>
+          </dl>
+          <dl>
+            <dd>
+              <span toy;translatable="yes">In this section, information for the locations of the fuses and fusible links and the related systems are organized by vehicle specific area and can be viewed quickly.</span>
+            </dd>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/9.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <dl>
+            <dt class="intro_b">
+              <span toy;translatable="yes">Connector List</span>
+            </dt>
+          </dl>
+          <table class="intro_image">
+            <tbody>
+              <tr>
+                <td><img alt="NoImage"  src="images/10.png"></td>
+              </tr>
+            </tbody>
+          </table>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[A]: Name</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The name of the component to which the connector is connected is shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[B]: Part Number</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The Toyota part number assigned to the connector is shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[C]: Color</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The color of the connector is shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[D]: Code</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connector code of the connector is shown.</span>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">(The connector codes are common to the system circuit diagrams and location and routing diagrams)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[E]: Spec</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">Specification differences such as vehicle models, engine types, etc. are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[F]: Wire Harness Repair</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">Information on the wire harness repair can be accessed.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[G]: Connector Shape and Terminal Numbers</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The connector shape and terminal numbers of the wire harness connector are shown.</span>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">(The terminal numbers are common to the system circuit diagrams)</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[H]: Wire Color</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The wire colors can be checked through the tabular list by selecting the terminal numbers shown on the connector picture.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[I]: Location</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The location and routing diagrams that include the connector are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">[J]: System</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">The system circuit diagrams that include the connector are shown.</span>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <blockquote>
+            <dl>
+              <dt class="intro_b">
+                <span toy;translatable="yes">Guide to Read Connector Terminal Numbers</span>
+              </dt>
+            </dl>
+          </blockquote>
+          <dl>
+            <dd>
+              <dl>
+                <dd>
+                  <span toy;translatable="yes">View the connector mating face with the connector housing lock facing top.</span>
+                </dd>
+                <dd>
+                  <br>
+                  <span toy;translatable="yes">Female Connectors</span>
+                </dd>
+                <dd>
+                  <br>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><img alt="NoImage"  src="images/11.png"></td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <img alt="NoImage"  src="images/V100136.png">
+                                </td>
+                                <td>
+                                  <span toy;translatable="yes">Viewing Direction</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*1</td>
+                                <td>
+                                  <span toy;translatable="yes">Housing Lock</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes">Viewing Direction (Mating Face)</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">Connector Terminal Numbers</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+                <dd>
+                  <br>
+                  <span toy;translatable="yes">Male Connectors</span>
+                </dd>
+                <dd>
+                  <br>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <img alt="NoImage"  src="images/12.png">
+                        </td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>
+                                  <img alt="NoImage"  src="images/V100136.png">
+                                </td>
+                                <td>
+                                  <span toy;translatable="yes">Viewing Direction</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*1</td>
+                                <td>
+                                  <span toy;translatable="yes">Housing Lock</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*a</td>
+                                <td>
+                                  <span toy;translatable="yes">Viewing Direction (Mating Face)</span>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td>*b</td>
+                                <td>
+                                  <span toy;translatable="yes">Connector Terminal Numbers</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+                <dd>
+                  <span class="intro_b">
+                    <span toy;translatable="yes">Exception：</span>
+                  </span>
+                </dd>
+                <dd>
+                  <span toy;translatable="yes">Some connectors need to be viewed with the connector housing lock facing left or right.</span>
+                </dd>
+                <dd>
+                  <br>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><img alt="NoImage"  src="images/13.png"></td>
+                        <td>
+                          <table class="balloon_details">
+                            <tbody>
+                              <tr>
+                                <td>*1</td>
+                                <td>
+                                  <span toy;translatable="yes">Housing Lock</span>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+          <dl>
+            <dd>
+              <dl>
+                <dt>
+                  <span class="intro_note-dt">
+                    <span toy;translatable="yes">NOTE:</span>
+                  </span>
+                </dt>
+                <dd>
+                  <span class="intro_note-dd">
+                    <span toy;translatable="yes">Some of the connector housings are marked with numbers and these markings may be inconsistent with the connector terminal numbers shown on the wiring diagrams.</span>
+                  </span>
+                </dd>
+                <dd>
+                  <span class="intro_note-dd">
+                    <span toy;translatable="yes">In such a case, refer to the terminal numbers shown on the wiring diagrams, not to the connector housing markings, when conducting repair or inspection.</span>
+                  </span>
+                </dd>
+                <dd>
+                  <br>
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><img alt="NoImage"  src="images/14.png"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="balloon_details" style="width: auto;">
+                    <tbody>
+                      <tr>
+                        <td>*1</td>
+                        <td>
+                          <span toy;translatable="yes">Marking</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*a</td>
+                        <td>
+                          <span toy;translatable="yes">Housing markings and connector terminal numbers match.</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*b</td>
+                        <td>
+                          <span toy;translatable="yes">Housing markings and connector terminal numbers do not match.</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*c</td>
+                        <td>
+                          <span toy;translatable="yes">Connector Terminal Numbers</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </dd>
+              </dl>
+            </dd>
+          </dl>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>

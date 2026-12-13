@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<!--
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved.
+ * 
+ * Intro Version : 2.8.0.0.A
+ * Last Update: 2022/10/18
+-->
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<title>Wire Harness Intro</title>
+<style>/* 
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved. 
+ * 
+ * Version : 2.3.0.20200519
+ * Last Update: 2022/10/18
+ */
+td.s1 {
+	color:            #666666;
+	background-color: #dfedf0;
+	font-size:        10pt;
+	font-weight:      bold;
+	padding-left:		18px;
+	border-style:     none;
+	border-color:     #cccccc;
+}
+
+
+ol.ss2 {
+	font-size:       10pt;
+	font-weight:     lighter;
+	list-style-type: lower-alpha;
+	margin-left:     30px;
+}
+
+
+ol.s2 {
+	color:           #5b80a4;
+	font-size:       10pt;
+	list-style-type: lower-alpha;
+}
+
+ol.s3 {
+	color:           #55969d;
+	font-size:       10pt;
+	font-weight:     bold;
+	list-style-type: lower-roman;
+	margin-left:     20px;
+}
+
+dt.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+	margin-left: 5px;
+}
+
+table.float {
+	border:   0px;
+	margin:   0px;
+	float:    right;
+}
+
+font.ptxt{
+	color:       #000000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+
+/* for wh-intro, repair 2012-03-12	*/
+img.intro_float {
+	float:    right;
+}
+.intro_caution {
+	color:       #ff0000;
+	font-size:   10pt;
+}
+.intro_notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+.intro_ptxt{
+	font-size:   10pt;
+	font-weight: lighter;
+}
+ol.intro_c1{
+  color : red;
+  list-style-type : lower-alpha;
+}
+
+span.intro_notice-dt {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_notice-dd {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+  list-style-type : disc;
+}
+
+span.intro_hint-dt {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_hint-dd {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+span.intro_s2_n {
+	color:				#5b80a4;
+	font-size:			10pt;
+	list-style-type:	none;
+}
+
+ol.intro_s4{
+  font-size : 10pt;
+  color : #008000;
+  list-style-type : lower-alpha;
+}
+
+ol.intro_s5 {
+	font-size:			10pt;
+	font-weight:      bold;
+	list-style-type:	upper-alpha;
+}
+
+ol.intro_h1{
+  color : #008000;
+  list-style-type : decimal;
+}
+
+
+/* for wh-intro, repair 2012-07-09	*/
+.intro_b{
+	font-size:   10pt;
+	font-weight:      bold;
+}
+
+/*******************************************/
+.intro_title {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.intro_title + hr {
+	width: 100%;
+}
+
+table.width100, 
+table.balloon_details,
+table.wh_guidelines,
+table.preparatory_items,
+table.terminal_replacement {
+	width: 100%;
+}
+
+table.collapse,
+table.balloon_details,
+table.wh_guidelines {
+	border-collapse: collapse;
+}
+
+table.separate,
+table.terminalTypes,
+table.preparatory_items {
+	border-collapse: separate;
+	border-spacing: 0px;
+}
+
+table.border1             , .border1 th             , .border1 td,
+table.balloon_details     , .balloon_details      th, .balloon_details      td,
+table.preparatory_items   , .preparatory_items    th, .preparatory_items    td,
+table.terminal_replacement, .terminal_replacement th, .terminal_replacement td,
+table.terminalTypes       , .terminalTypes        th, .terminalTypes        td,
+table.wh_guidelines       , .wh_guidelines > tbody > tr > th, .wh_guidelines > tbody > tr > td {
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.terminal_replacement td {
+	height: 36px;
+	font-size: 16px;
+	background-color: #ffffff;
+}
+
+table.terminal_replacement + p {
+	text-align: center;
+}
+table.terminal_replacement + p > img {
+	height: 50px;
+	width: 53px;
+}
+table.balloon_details tr td:first-child,
+table.balloon_details tr td:nth-child(3) {
+	width: 45px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+table.wire_colors td {
+	width: 126px;
+}
+
+table.intro_image td {
+	width: 750px;
+}
+.grossary_table {
+	border-collapse: collapse;
+}
+.grossary_table td[colspan="2"] {
+	text-align: center;
+}
+.grossary_table td > img {
+	height: 122px;
+	width: 159px;
+}
+
+table.wh_guidelines,
+table.preparatory_items {
+	background-color: #ffffff;
+}
+
+table.wh_guidelines > tbody > tr:first-child > td,
+table.preparatory_items tr:first-child td,
+table.preparatory_items tr td:first-child {
+	text-align: center;
+}
+table.wh_guidelines tr:first-child td:nth-child(2) {
+	width: 100px;
+}
+
+table.wh_guidelines > tbody > tr > td:nth-child(4),
+table.wh_guidelines > tbody > tr > td:nth-child(5) {
+	text-align: center;
+}
+table.wh_guidelines tr td:last-child ul {
+	padding-left: 15px;
+}
+table.wh_guidelines     td.noitem,
+table.preparatory_items td.noitem {
+	text-align: center;
+}
+
+table.terminalTypes td {
+	text-align: center;
+}
+
+td.wh_intro_image,
+td.repair_image {
+	width: 276px;
+	vertical-align: top;
+}
+
+td.repair_image > img {
+	width: 276px;
+}
+
+.warning_color {
+	color: #ff0000;
+}
+
+dl.intro_ja {
+	font-size: 10pt;
+}
+
+dl.intro_ja dt {
+	font-weight: bold;
+}
+</style>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title><span toy;translatable="yes">WIRE HARNESS INTRODUCTION</span></title>
+</head>
+
+<body class="intro_ptxt">
+  <br>
+  <table class="width100">
+    <tbody class="intro_ptxt">
+      <tr>
+        <td>
+          <p class="intro_title">
+            <span toy;translatable="yes">WIRE HARNESS INTRODUCTION</span>
+          </p>
+          <br>
+          <table class="width100 collapse border1">
+            <tr>
+              <td class="s1">
+                <span toy;translatable="yes">GENERAL INFORMATION</span>
+              </td>
+            </tr>
+          </table>
+          <br>
+          <p class="intro_ptxt">
+            <span toy;translatable="yes">The general information section provides information on the following items:</span>
+          </p>
+          <ul>
+            <li class="intro_ptxt">
+              <span toy;translatable="yes">How to Inspect for System Inspection</span>
+            </li>
+            <li class="intro_ptxt">
+              <span toy;translatable="yes">Circuit Protection</span>
+            </li>
+          </ul>
+          <dl>
+            <dt>
+              <span class="intro_notice-dt">
+                <span toy;translatable="yes">NOTICE:</span>
+              </span>
+            </dt>
+            <dd style="margin-left: 0;">
+              <span class="intro_notice-dd">
+              <ul style="margin-top: 0;">
+                <li>
+                  <span toy;translatable="yes">When inspecting or repairing the SRS AIRBAG, be sure to carefully read the precautionary instructions and procedure in the Repair Manual for the applicable model.</span>
+                </li>
+                <li>
+                  <span toy;translatable="yes">After any electrical repair is made, always test the circuit by operating the devices in the circuit. This confirms not only that the repair is correct, but also that the cause of the complaint was correctly identified.</span>
+                </li>
+              </ul>
+              </span>
+            </dd>
+          </dl>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;">
+                  <dl style="margin: 0;">
+                    <dt class="intro_b">
+                      <span toy;translatable="yes">Terminal types</span>
+                    </dt>
+                  </dl>
+                  <dl>
+                    <dd>
+                      <p>
+                        <span toy;translatable="yes">Terminal types are identified according to the male tab width, in millimeters.</span>
+                      </p>
+                      <br>
+                    </dd>
+                    <dd>
+                      <span toy;translatable="yes">The main terminal types are as follows:</span>
+                      <br>
+                      <br>
+                      <table class="terminalTypes">
+                        <tbody>
+                          <tr>
+                            <td>
+                              <span toy;translatable="yes">Terminal (mm)</span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>0.64</td>
+                          </tr>
+                          <tr>
+                            <td>1.0 (II, III, IV)</td>
+                          </tr>
+                          <tr>
+                            <td>1.3</td>
+                          </tr>
+                          <tr>
+                            <td>1.5</td>
+                          </tr>
+                          <tr>
+                            <td>1.8 (II)</td>
+                          </tr>
+                          <tr>
+                            <td>2.3 (II)</td>
+                          </tr>
+                          <tr>
+                            <td>2.8</td>
+                          </tr>
+                          <tr>
+                            <td>4.8</td>
+                          </tr>
+                          <tr>
+                            <td>6.3 (II)</td>
+                          </tr>
+                          <tr>
+                            <td>7.7</td>
+                          </tr>
+                          <tr>
+                            <td>8.0</td>
+                          </tr>
+                          <tr>
+                            <td>9.5</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-001.png">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <dl style="margin:0;">
+                    <dt class="intro_b">
+                      <span toy;translatable="yes">What is Wire Harness?</span>
+                      <br>
+                      <br>
+                    </dt>
+                    <dd>
+                      <p>
+                        <span toy;translatable="yes">The wire harness (W/H) is systems of electric wires for automobiles to connect all the electronics parts in automobile electrically and work them. As more electronics parts are introduced in automobiles recently, the electric wires used for the wire harness are increasing in number and the structure is becoming more complicated. As a result of that, there are hundreds of connectors, which is the parts which connects wires mechanically and electrically, in one vehicle. Therefore, numbers of the connector terminal (Terminal) or the connector housing (Housing) are designed to meet many kinds of uses of circuits. Various components have been improved to ensure the product reliability or realize a wider space in the vehicles.</span>
+                      </p>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-002.png">
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Terminal (Female)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Housing (Female)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*3</td>
+                        <td>
+                          <span toy;translatable="yes">Housing (Male)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*4</td>
+                        <td>
+                          <span toy;translatable="yes">Terminal (Male)</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;">
+                  <dl style="margin: 0;">
+                    <dt class="intro_b">
+                      <span toy;translatable="yes">Wire Harness Components</span>
+                      <br>
+                      <br>
+                    </dt>
+                    <dd>
+                      <p>
+                        <span toy;translatable="yes">Wire harness mainly consists of wires, terminals, or housings.</span>
+                        <br>
+                        <span toy;translatable="yes">There are various components are designed for many parts of vehicles, such as one with high heat-resistance, water-resistance, or bending ability, ones have different current capacities, or ones are hardly influenced by electromagnetic noise.</span>
+                      </p>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 60px;" rowspan="7">
+                          <span toy;translatable="yes">Wire</span>
+                          <br>
+                          <span toy;translatable="yes">Harness</span>
+                          <br>
+                          <span toy;translatable="yes">(W/H)</span>
+                        </td>
+                        <td>
+                          <span toy;translatable="yes">Electric Wire</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Terminal</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Housing</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Fuse</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Junction Block (J/B)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Relay Block (R/B)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="display:none;"></td>
+                        <td>
+                          <span toy;translatable="yes">Other</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <dl style="margin: 0;">
+                    <dt class="intro_b">
+                      <span toy;translatable="yes">Electric Wire</span>
+                      <br>
+                      <br>
+                    </dt>
+                    <dd>
+                      <p>
+                        <span toy;translatable="yes">The electric wires used for the wire harness consists of the conductor made from numbers of twisted mild copper or aluminum wire with a diameter of less than 0.5 mm and the insulator surrounding the conductor.</span>
+                        <br>
+                        <span toy;translatable="yes">The insulator is generally made from vinyl chloride and covers the conductor with even thickness. The insulators are color-coded in order to distinguish each wire. The base colors or the stripe patterns are used to make difference between insulators. </span>
+                      </p>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-004.png">
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Insulator</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Copper Wires (Conductor)</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="7">
+                  <dl style="margin: 0;">
+                    <dt class="intro_b">
+                      <span toy;translatable="yes">Terminal and housing</span>
+                      <br>
+                      <br>
+                    </dt>
+                    <dd>
+                      <span toy;translatable="yes">Terminal connects wires and housing insulates connecting parts.</span>
+                      <br>
+                      <span toy;translatable="yes">There are the male terminal and the female terminal. The types of terminals are decided by tab width of male terminal. And the terminal with the rubber plug or the rubber ring is used in the part, such as the engine compartment, which become wet. For the circuit with slight current at EFI system or ABS system, the gold-plated terminal is introduced for ensuring reliabilities.</span>
+                      <br>
+                      <span toy;translatable="yes">As the number of the circuit is increasing recently, there are new types of parts introduced. For example, there is the hybrid type housing, which is a combination of terminals with different tab width, such as the power source terminal or the signal terminal. Also, the connector such as the double lock housing, which is designed with the retainer in addition to the lance to prevent terminal from slipping off, is available. The connectors are produced to realize higher product reliabilities and utilized widely recently. The major characteristics of these new connectors are shown in the table 1.</span>
+                      <br>
+                      <span toy;translatable="yes">There are two types of lances: housing lance, which is inside the housing and terminal lance, which is inside the terminal.</span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-005.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <br>
+                  <img alt="NoImage" src="intro/image/repair/A-006.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Rubber Plug</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Rubber Ring</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image"><br>
+                  <img alt="NoImage" src="intro/image/repair/A-007.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Housing Lance Type</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <br>
+                  <img alt="NoImage" src="intro/image/repair/A-008.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Terminal Lance Type</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100 collapse border1">
+            <tr>
+              <td class="s1">
+                <span toy;translatable="yes">HOW TO PERFORM FOR SYSTEM INSPECTION</span>
+              </td>
+            </tr>
+          </table>
+          <br>
+          <p>
+            <span toy;translatable="yes">This inspection procedure is a simple troubleshooting which should be carried out on the vehicle during system operation and is based on the assumption of system component trouble.</span>
+          </p>
+          <p>
+            <span toy;translatable="yes">Always inspect the trouble taking the following items into consideration:</span>
+          </p>
+          <ul>
+            <li>
+              <span toy;translatable="yes">Ground point fault</span>
+            </li>
+            <li>
+              <span toy;translatable="yes">Open or short circuit of the wire harness</span>
+            </li>
+            <li>
+              <span toy;translatable="yes">Connector or terminal connection fault</span>
+            </li>
+            <li>
+              <span toy;translatable="yes">Fuse or fusible link fault</span>
+            </li>
+          </ul>
+          <dl>
+            <dt>
+              <span class="intro_notice-dt">
+                <span toy;translatable="yes">NOTICE:</span>
+              </span>
+            </dt>
+            <dd style="margin-left: 0;">
+              <span class="intro_notice-dd">
+              <ul style="margin-top:0;">
+                <li>
+                  <span toy;translatable="yes">This is an on-vehicle inspection during system operation.</span><br><span toy;translatable="yes">Therefore, inspect the trouble with due regard for safety.</span>
+                </li>
+                <li>
+                  <span toy;translatable="yes">If connecting the battery directly, be careful not to cause a short circuit, and select the applicable voltage.</span>
+                </li>
+              </ul>
+              </span>
+            </dd>
+          </dl>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">1. Voltage Check</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Establish conditions in which voltage is present at the check point.</span>
+                      <br>
+                      <br>
+                      <span class="intro_example">
+                        <span toy;translatable="yes">Example:</span>
+                      </span>
+                      <table>
+                        <tbody style="vertical-align: top;">
+                          <tr>
+                            <td>
+                              <span class="intro_example">[A]</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">-</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW on</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span class="intro_example">[B]</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">-</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW and SW 1 on</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <span class="intro_example">[C]</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">-</span>
+                            </td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW, SW 1 and Relay on (SW 2 off)</span>
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="2">
+                      <span toy;translatable="yes">Using a voltmeter, connect the negative (-) lead to a good ground point or negative (-) battery terminal and the positive (+) lead to the connector or component terminal. This check can be done with a test bulb instead of a voltmeter.</span>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-009.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Fuse</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">SW1</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*3</td>
+                        <td>
+                          <span toy;translatable="yes">Relay</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*4</td>
+                        <td>
+                          <span toy;translatable="yes">Solenoid</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*5</td>
+                        <td>
+                          <span toy;translatable="yes">SW2</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*6</td>
+                        <td>
+                          <span toy;translatable="yes">Voltmeter</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">To Ignition SW IG Terminal</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">2. Continuity and Resistance Check</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Disconnect the battery terminal or wire so there is no voltage between the check points.</span>
+                    </li>
+                    <li value="2">
+                      <span toy;translatable="yes">Contact the two leads of an ohmmeter to each of the check points.</span>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-010.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Ohmmeter</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">SW</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td style="padding-left:20px;vertical-align: top;">(1)</td>
+                        <td>
+                          <span toy;translatable="yes">If the circuit has diodes, reverse the two leads and check again.</span>
+                          <br>
+                          <span toy;translatable="yes">When touching the negative (-) lead to the diode positive (+) side and the positive (+) lead to the negative (-) side, there should be continuity. When touching the two leads in reverse, there should be no continuity.</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <dl>
+                    <dd>
+                      <span class="intro_hint-dt">
+                        <span toy;translatable="yes">Reference:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_hint-dd">
+                      <ul style="margin-top: 0">
+                        <li>
+                          <span toy;translatable="yes">Specifications may vary depending on the type of tester, so refer to the tester's instruction manual before performing the inspection.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-011.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Ohmmeter</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Diode</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td style="padding-left: 20px;vertical-align: top;">(2)</td>
+                        <td>
+                          <span toy;translatable="yes">Check LED (Light Emitting Diode) in the same manner as that for diodes.</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <dl>
+                    <dd>
+                      <span class="intro_hint-dt">
+                        <span toy;translatable="yes">Reference:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_hint-dd">
+                      <ul style="margin-top:0">
+                        <li>
+                          <span toy;translatable="yes">Use a tester with a power source of 3V or greater to overcome the circuit resistance.</span>
+                        </li>
+                        <li>
+                          <span toy;translatable="yes">If a suitable tester is not available, apply battery voltage and check that the LED lights up.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-012.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Ohmmeter</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Diode</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <ol class="s2" style="margin: 0;">
+                    <li value="3">
+                      <span toy;translatable="yes">Use a volt/ohmmeter with high impedance (10kΩ/V minimum) for troubleshooting of the electrical circuit.</span>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-013.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">Digital Type</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*b</td>
+                        <td>
+                          <span toy;translatable="yes">Analog Type</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">3. Bulb Check</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Remove the bulb.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="2">
+                      <span toy;translatable="yes">There should be continuity between the respective terminals of the bulb together with a certain amount of resistance.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="3">
+                      <span toy;translatable="yes">Apply the two leads of the ohmmeter to each of the terminals.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="4">
+                      <span toy;translatable="yes">Apply battery voltage and check that the bulb light up.</span>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-014.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Ohmmeter</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 25px;">*2</td>
+                        <td>
+                          <span toy;translatable="yes">Bulb</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">4. Finding a Short Circuit</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Remove the blown fuse and eliminate all loads from the fuse.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="2">
+                      <span toy;translatable="yes">Connect a test bulb in place of the fuse.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="3">
+                      <span toy;translatable="yes">Establish conditions in which the test bulb comes on.</span>
+                      <br>
+                      <br>
+                      <span class="intro_example">
+                        <span toy;translatable="yes">Example:</span>
+                      </span>
+                      <table>
+                        <tbody style="vertical-align: top;">
+                          <tr>
+                            <td><span class="intro_example">[A]</span></td>
+                            <td><span class="intro_example">-</span></td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW on</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><span class="intro_example">[B]</span></td>
+                            <td><span class="intro_example">-</span></td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW and SW 1 on</span>
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><span class="intro_example">[C]</span></td>
+                            <td><span class="intro_example">-</span></td>
+                            <td>
+                              <span class="intro_example">
+                                <span toy;translatable="yes">Ignition SW, SW 1 and Relay on (Connect the Relay) and SW 2 off (or disconnect SW 2)</span>
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="4">
+                      <span toy;translatable="yes">Disconnect and reconnect the connectors while watching the test bulb. The short lies between the connector where the test bulb stays lit and the connector where the bulb goes out.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="5">
+                      <span toy;translatable="yes">Find the exact location of the short by lightly shaking the problem wire along the body.</span>
+                    </li>
+                  </ol>
+                  <dl>
+                    <dd>
+                      <span class="intro_caution">
+                        <span toy;translatable="yes">CAUTION:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <ol class="intro_c1" style="margin-top: 0;">
+                        <li value="1">
+                          <span toy;translatable="yes">Do not open the cover or the case of the ECU unless absolutely necessary. (If the IC terminals are touched, the IC may be destroyed by static electricity.)</span>
+                        </li>
+                        <li value="2">
+                          <span toy;translatable="yes">When replacing the internal mechanism (ECU part) of the digital meter, be careful that no part of your body or clothing comes in contact with the terminals of leads from the IC, etc. of the replacement part (spare part).</span>
+                        </li>
+                      </ol>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-015.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 38px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Test Bulb</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*2</td>
+                        <td>
+                          <span toy;translatable="yes">Fuse Case</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*3</td>
+                        <td>
+                          <span toy;translatable="yes">SW1</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*4</td>
+                        <td>
+                          <span toy;translatable="yes">Light</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*5</td>
+                        <td>
+                          <span toy;translatable="yes">Relay</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*6</td>
+                        <td>
+                          <span toy;translatable="yes">SW2</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*7</td>
+                        <td>
+                          <span toy;translatable="yes">Solenoid</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*a</td>
+                        <td>
+                          <span toy;translatable="yes">To Ignition SW IG Terminal</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*b</td>
+                        <td>
+                          <span toy;translatable="yes">Short</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>*c</td>
+                        <td>
+                          <span toy;translatable="yes">Disconnect</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100 collapse border1">
+            <tr>
+              <td class="s1">
+                <span toy;translatable="yes">CIRCUIT PROTECTION</span>
+              </td>
+            </tr>
+          </table>
+          <br>
+          <p>
+            <span toy;translatable="yes">All electrical circuits are protected against excessive loads which might occur because of shorts or overloads in the wiring system. Such protection is provided by a fuse, circuit breaker, or fusible link, A short circuit may cause a fuse to blow or a circuit breaker to open.</span>
+          </p>
+          <br>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">RESET CIRCUIT BREAKER</span>
+                    <br>
+                    <br>
+                  </p>
+                  <p>
+                    <span toy;translatable="yes">1. Remove Circuit Breaker</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Disconnect the negative (-) cable from the battery.</span>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="2">
+                      <span toy;translatable="yes">Remove the circuit breaker.</span>
+                    </li>
+                  </ol>
+                  <p>
+                    <span toy;translatable="yes">2. Reset Circuit Breaker</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <span toy;translatable="yes">Insert the needle into the reset hole and push it.</span>
+                      <br>
+                      <br>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-016.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">Push</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align: top;">
+                  <ol class="s2">
+                    <li value="2">
+                      <span toy;translatable="yes">Using an ohmmeter, check that there is continuity between both terminals of the circuit breaker. If continuity is not as specified, replace the circuit breaker.</span>
+                    </li>
+                  </ol>
+                </td>
+                <td class="wh_intro_image"><br>
+                  <img alt="NoImage" src="intro/image/repair/A-017.png">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <dl style="margin-top:0;">
+                    <dd>
+                      <span class="intro_hint-dt">
+                        <span toy;translatable="yes">Reference:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_hint-dd">
+                      <ul style="margin-top: 0">
+                        <li>
+                          <span toy;translatable="yes">If replacing the circuit breaker, be sure to replace it with a breaker with an equal amperage rating.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-018.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">Equal Amperage Rating</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">3. Install Circuit Breaker</span>
+                  </p>
+                  <ol class="s2">
+                    <li value="1">
+                      <p class="intro_ptxt">
+                        <span toy;translatable="yes">Install the circuit breaker.</span>
+                      </p>
+                    </li>
+                  </ol>
+                  <ol class="s2">
+                    <li value="2">
+                      <p class="intro_ptxt">
+                        <span toy;translatable="yes">Connect the negative (-) cable to the battery.</span>
+                      </p>
+                    </li>
+                  </ol>
+                  <dl>
+                    <dd>
+                      <span class="intro_hint-dt">
+                        <span toy;translatable="yes">Reference:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_hint-dd">
+                      <ul style="margin-top:0">
+                        <li>
+                          <span toy;translatable="yes">If the circuit breaker continues to trip even after replacing, a short circuit is indicated.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-019.png">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <p style="margin: 0;">
+                    <span toy;translatable="yes">REPLACEMENT OF FUSE AND FUSIBLE LINK</span>
+                  </p>
+                  <dl>
+                    <dd>
+                      <span class="intro_hint-dt">
+                        <span toy;translatable="yes">Reference:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_hint-dd">
+                      <ul style="margin-top: 0">
+                        <li>
+                          <span toy;translatable="yes">If replacing the fuse or fusible link, be sure to replace it with a fuse or fusible link with an equal amperage rating.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-020.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">Equal Amperage Rating</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2"></td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-021.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*a</td>
+                        <td>
+                          <span toy;translatable="yes">Equal Amperage Rating</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <br>
+          <table class="width100">
+            <tbody>
+              <tr>
+                <td style="vertical-align: top;" rowspan="2">
+                  <dl style="margin: 0;">
+                    <dd>
+                      <span class="intro_notice-dt">
+                        <span toy;translatable="yes">NOTICE:</span>
+                      </span>
+                    </dd>
+                    <dd>
+                      <span class="intro_notice-dd">
+                      <ul style="margin-top: 0;">
+                        <li>
+                          <span toy;translatable="yes">Turn off all electrical components and the ignition switch before replacing a fuse or fusible link. Do not exceed the fuse or fusible link amperage rating.</span>
+                        <br>
+                        </li>
+                        <li>
+                          <span toy;translatable="yes">Always use a fuse puller for removing and inserting a fuse. Remove and insert straight in and out without twisting. Twisting could force open the terminals too much, resulting in a bad connection.</span>
+                        </li>
+                        <li>
+                          <span toy;translatable="yes">If a fuse or fusible link cuts out even after replacing, a short circuit is indicated.</span>
+                        </li>
+                      </ul>
+                      </span>
+                    </dd>
+                  </dl>
+                </td>
+                <td class="wh_intro_image">
+                  <img alt="NoImage" src="intro/image/repair/A-022.png">
+                </td>
+              </tr>
+              <tr>
+                <td class="wh_intro_image" style="height: 224px;">
+                  <table class="balloon_details">
+                    <tbody>
+                      <tr>
+                        <td style="width: 25px;">*1</td>
+                        <td>
+                          <span toy;translatable="yes">Puller</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>

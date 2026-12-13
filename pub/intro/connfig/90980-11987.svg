@@ -1,0 +1,73 @@
+﻿<?xml version="1.0"?>
+<!-- Generator: Adobe Illustrator 10.0, SVG Export Plug-In . SVG Version: 3.0.0 Build 77)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"[
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+	<!ENTITY st0 "fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st1 "fill:none;stroke:#000000;stroke-width:0.6;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st2 "font-size:6px;">
+	<!ENTITY st3 "font-family:'Arial';">
+	<!ATTLIST svg
+		ewd:ver CDATA #IMPLIED
+		xmlns:ewd CDATA #FIXED "http://shcl.co.jp/ewd"
+		xmlns:a CDATA #FIXED "http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/">
+	<!ATTLIST g
+		ewd:pinNo CDATA #IMPLIED>
+]>
+<svg width="42.077" height="39.244" viewBox="0 0 42.077 39.244" style="overflow:visible;enable-background:new 0 0 42.077 39.244" xml:space="preserve" onload="call_execInitLoadProc_svg('connector')" ewd:ver="2.3.2.17" xmlns="&ns_svg;" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" xmlns:ewd="http://shcl.co.jp/ewd" xmlns:xlink="&ns_xlink;">
+<script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js"/>
+<g id="レイヤー_1">
+	<path style="&st1;" d="M6.166,10.416c0-0.783-0.634-1.417-1.417-1.417"/>
+	<path style="&st1;" d="M37.327,8.999c-0.782,0-1.417,0.634-1.417,1.417"/>
+	<path style="&st0;" d="M0.5,32.512c0,1.095,0.888,1.983,1.983,1.983"/>
+	<path style="&st0;" d="M39.593,34.495c1.095,0,1.983-0.888,1.983-1.983"/>
+	<path style="&st1;" d="M35.911,38.744v-4.249"/>
+	<path style="&st1;" d="M6.166,18.914v12.748h29.745V18.914H6.166"/>
+	<path style="&st1;" d="M16.081,31.662V18.914"/>
+	<path style="&st1;" d="M25.996,31.662V18.914"/>
+	<path style="&st1;" d="M0.5,8.999h4.249"/>
+	<path style="&st1;" d="M16.789,8.999h8.499"/>
+	<path style="&st1;" d="M11.123,17.498H1.916v15.581"/>
+	<path style="&st1;" d="M30.953,17.498h9.207v15.581"/>
+	<path style="&st1;" d="M1.916,33.078H40.16"/>
+	<path style="&st1;" d="M2.483,34.495h37.11"/>
+	<path style="&st1;" d="M6.166,38.744v-4.249"/>
+	<path style="&st0;" d="M41.577,4.75v27.762"/>
+	<path style="&st1;" d="M41.577,8.999h-4.25"/>
+	<path style="&st1;" d="M16.789,6.166v5.666h8.499V6.166"/>
+	<path style="&st1;" d="M18.206,34.495v4.249"/>
+	<path style="&st0;" d="M0.5,32.512V4.75"/>
+	<path style="&st1;" d="M35.911,16.081v-5.666"/>
+	<path style="&st1;" d="M6.166,16.081v-5.666"/>
+	<path style="&st0;" d="M11.123,3.333h19.83"/>
+	<path style="&st1;" d="M11.123,6.166h19.83"/>
+	<path style="&st0;" d="M2.483,34.495v4.249h37.11v-4.249"/>
+	<path style="&st1;" d="M12.54,38.744v-4.249"/>
+	<path style="&st1;" d="M12.54,37.327h5.666"/>
+	<path style="&st0;" d="M9.14,16.081V0.5"/>
+	<path style="&st0;" d="M4.749,0.5H9.14"/>
+	<path style="&st0;" d="M0.5,4.75L4.749,0.5"/>
+	<path style="&st1;" d="M0.5,16.081h8.64"/>
+	<path style="&st0;" d="M9.14,16.081h1.983"/>
+	<path style="&st1;" d="M11.123,17.498v-1.417"/>
+	<path style="&st0;" d="M11.123,16.081V3.333"/>
+	<path style="&st0;" d="M32.936,16.081V0.5h4.391l4.25,4.25"/>
+	<path style="&st0;" d="M30.953,16.081h1.983"/>
+	<path style="&st1;" d="M32.936,16.081h8.641"/>
+	<path style="&st1;" d="M30.953,17.498v-1.417"/>
+	<path style="&st0;" d="M30.953,16.081V3.333"/>
+	<path style="&st1;" d="M29.537,34.495v4.249"/>
+	<path style="&st1;" d="M23.871,38.744v-4.249"/>
+	<path style="&st1;" d="M23.871,37.327h5.666"/>
+	<g ewd:pinNo="1">
+		<text transform="matrix(1 0 0 1 9.6191 27.418)"><tspan x="0" y="0" style="&st3; &st2;">1</tspan></text>
+	</g>
+	<g ewd:pinNo="2">
+		<text transform="matrix(1 0 0 1 19.5342 27.418)"><tspan x="0" y="0" style="&st3; &st2;">2</tspan></text>
+	</g>
+	<g ewd:pinNo="3">
+		<text transform="matrix(1 0 0 1 29.4492 27.418)"><tspan x="0" y="0" style="&st3; &st2;">3</tspan></text>
+	</g>
+</g>
+</svg>

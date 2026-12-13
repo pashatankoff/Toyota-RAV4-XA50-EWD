@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 10.0, SVG Export Plug-In . SVG Version: 3.0.0 Build 77)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"[
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+	<!ENTITY st0 "fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st1 "fill:none;stroke:#000000;stroke-width:0.6;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st2 "font-size:6px;">
+	<!ENTITY st3 "font-family:'Arial';">
+	<!ATTLIST svg
+		xmlns:ewd CDATA #FIXED "http://shcl.co.jp/ewd"
+		xmlns:a CDATA #FIXED "http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/"
+		ewd:ver CDATA #IMPLIED
+	>
+	<!ATTLIST g
+		ewd:pinNo CDATA #IMPLIED >
+]><svg xmlns="&ns_svg;" xmlns:xlink="&ns_xlink;" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" width="48.546" height="45.043" viewBox="0 0 48.546 45.043" style="overflow:visible;enable-background:new 0 0 48.546 45.043" xml:space="preserve" xmlns:ewd="http://shcl.co.jp/ewd" onload="call_execInitLoadProc_svg('connector')" ewd:ver="2.3.2.17"><script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js" />
+	<g id="レイヤー_1">
+		<path style="&st1;" d="M43.797,41.71H4.749" />
+		<path style="&st1;" d="M3.333,40.293V16.081" />
+		<path style="&st1;" d="M45.214,16.081v24.212" />
+		<path style="&st0;" d="M0.5,38.877V1.917" />
+		<path style="&st0;" d="M42.381,44.543H6.166" />
+		<path style="&st0;" d="M48.046,17.498v21.379" />
+		<path style="&st0;" d="M1.916,0.5H8.01" />
+		<path style="&st0;" d="M34.004,0.5h6.083" />
+		<path style="&st1;" d="M17.783,7.583h6.436" />
+		<path style="&st1;" d="M6.166,11.832h35.337" />
+		<path style="&st1;" d="M35.398,39.092V20.77" />
+		<path style="&st1;" d="M20.673,29.931v9.162" />
+		<path style="&st1;" d="M42.596,29.931H5.95" />
+		<path style="&st1;" d="M4.749,14.665c-0.782,0-1.417,0.634-1.417,1.417" />
+		<path style="&st1;" d="M45.214,16.081c0-0.782-0.634-1.417-1.417-1.417" />
+		<path style="&st1;" d="M3.333,40.293c0,0.782,0.634,1.417,1.417,1.417" />
+		<path style="&st1;" d="M43.797,41.71c0.782,0,1.417-0.634,1.417-1.417" />
+		<path style="&st0;" d="M1.916,0.5C1.134,0.5,0.5,1.134,0.5,1.917" />
+		<path style="&st0;" d="M41.503,1.917c0-0.782-0.634-1.417-1.417-1.417" />
+		<path style="&st0;" d="M10.18,1.512C9.621,0.846,8.879,0.5,8.01,0.5" />
+		<path style="&st0;" d="M34.004,0.5c-0.869,0-1.611,0.346-2.169,1.012" />
+		<path style="&st1;" d="M6.166,11.832c-3.129,0-5.666,2.537-5.666,5.666" />
+		<path style="&st0;" d="M48.046,17.498c0-3.129-2.537-5.666-5.666-5.666" />
+		<path style="&st0;" d="M0.5,38.877c0,3.129,2.537,5.666,5.666,5.666" />
+		<path style="&st0;" d="M42.381,44.543c3.129,0,5.666-2.537,5.666-5.666" />
+		<path style="&st0;" d="M31.834,1.512l-5.093,6.071h-2.521V4.75h-6.436v2.833h-2.51L10.18,1.512" />
+		<path style="&st1;" d="M22.803,7.583v2.125H19.2V7.583" />
+		<path style="&st1;" d="M43.797,14.665H28.2l-1.309,1.963v5.889h-1.963v-7.853h-7.853v7.853h-1.963v-5.889l-1.963-1.963H4.749" />
+		<path style="&st0;" d="M42.381,11.832h-0.878V1.917" />
+		<path style="&st1;" d="M13.148,39.092V20.77H5.95v18.323h36.646V20.77H28.2v18.323" />
+		<g ewd:pinNo="1">
+			<text transform="matrix(1 0 0 1 37.2969 27.4673)"><tspan x="0" y="0" style="&st3; &st2;">1</tspan></text>
+		</g>
+		<g ewd:pinNo="2">
+			<text transform="matrix(1 0 0 1 29.959 27.4673)"><tspan x="0" y="0" style="&st3; &st2;">2</tspan></text>
+		</g>
+		<g ewd:pinNo="3">
+			<text transform="matrix(1 0 0 1 7.9443 27.4673)"><tspan x="0" y="0" style="&st3; &st2;">3</tspan></text>
+		</g>
+		<g ewd:pinNo="8">
+			<text transform="matrix(1 0 0 1 7.9443 36.6284)"><tspan x="0" y="0" style="&st3; &st2;">8</tspan></text>
+		</g>
+		<g ewd:pinNo="7">
+			<text transform="matrix(1 0 0 1 15.2822 36.6284)"><tspan x="0" y="0" style="&st3; &st2;">7</tspan></text>
+		</g>
+		<g ewd:pinNo="6">
+			<text transform="matrix(1 0 0 1 22.6206 36.6284)"><tspan x="0" y="0" style="&st3; &st2;">6</tspan></text>
+		</g>
+		<g ewd:pinNo="5">
+			<text transform="matrix(1 0 0 1 29.959 36.6284)"><tspan x="0" y="0" style="&st3; &st2;">5</tspan></text>
+		</g>
+		<g ewd:pinNo="4">
+			<text transform="matrix(1 0 0 1 37.2969 36.6284)"><tspan x="0" y="0" style="&st3; &st2;">4</tspan></text>
+		</g>
+	</g>
+</svg>

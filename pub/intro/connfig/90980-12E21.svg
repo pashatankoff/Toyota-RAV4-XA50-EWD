@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 10.0, SVG Export Plug-In . SVG Version: 3.0.0 Build 77)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"[
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+	<!ENTITY st0 "font-size:5.68px;">
+	<!ENTITY st1 "fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;">
+	<!ENTITY st2 "fill:none;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;">
+	<!ENTITY st3 "fill:#FFFFFF;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;">
+	<!ENTITY st4 "fill:#FFFFFF;">
+	<!ENTITY st5 "fill:#FFFFFF;stroke:#000000;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;">
+	<!ENTITY st6 "font-family:'Arial';">
+  <!ATTLIST svg
+     xmlns:ewd CDATA #FIXED "http://shcl.co.jp/ewd"
+     xmlns:a CDATA #FIXED "http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/"
+     ewd:ver CDATA #IMPLIED >
+  <!ATTLIST g
+     ewd:pinNo CDATA #IMPLIED >
+]>
+<svg xmlns="&ns_svg;" xmlns:xlink="&ns_xlink;" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" width="77.657" height="83.418" viewBox="0 0 77.657 83.418" style="overflow:visible;enable-background:new 0 0 77.657 83.418" xml:space="preserve" xmlns:ewd="http://shcl.co.jp/ewd" onload="call_execInitLoadProc_svg(&apos;connector&apos;)" ewd:ver="2.3.2.17">
+  <script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js" />
+	<g id="Conector">
+		<g id="90980-12E21">
+			<g>
+				<g>
+					<path style="&st1;" d="M52.939,80.083c0,1.565-1.27,2.835-2.834,2.835H27.945c-1.565,0-2.834-1.27-2.834-2.835V74.67&#xD;&#xA;						c0-1.565,1.269-2.835,2.834-2.835h22.161c1.564,0,2.834,1.27,2.834,2.835V80.083z" />
+					<path style="&st1;" d="M48.64,18.508h11.664c7.223,0,13.078,5.857,13.078,13.081v32.804c0,7.224-5.855,13.081-13.078,13.081&#xD;&#xA;						H17.435c-7.224,0-13.08-5.857-13.08-13.081V31.589c0-7.224,5.856-13.081,13.08-13.081h11.288" />
+					<g>
+						<path style="&st4;" d="M13.435,58.082c0,1.565-1.269,2.835-2.834,2.835H3.432c-1.565,0-2.834-1.27-2.834-2.835v-3.58&#xD;&#xA;							c0-1.565,1.269-2.835,2.834-2.835h7.168c1.565,0,2.834,1.27,2.834,2.835V58.082z" />
+						<path style="&st2;" d="M13.435,58.082c0,1.565-1.269,2.835-2.834,2.835H3.432c-1.565,0-2.834-1.27-2.834-2.835v-3.58&#xD;&#xA;							c0-1.565,1.269-2.835,2.834-2.835h7.168c1.565,0,2.834,1.27,2.834,2.835V58.082z" />
+					</g>
+					<g>
+						<path style="&st4;" d="M77.066,58.082c0,1.565-1.27,2.835-2.835,2.835h-7.169c-1.564,0-2.834-1.27-2.834-2.835v-3.58&#xD;&#xA;							c0-1.565,1.27-2.835,2.834-2.835h7.169c1.565,0,2.835,1.27,2.835,2.835V58.082z" />
+						<path style="&st2;" d="M77.066,58.082c0,1.565-1.27,2.835-2.835,2.835h-7.169c-1.564,0-2.834-1.27-2.834-2.835v-3.58&#xD;&#xA;							c0-1.565,1.27-2.835,2.834-2.835h7.169c1.565,0,2.835,1.27,2.835,2.835V58.082z" />
+					</g>
+					<path style="&st3;" d="M4.264,61.155H3.479c-1.646,0-2.979-1.335-2.979-2.979v-3.763c0-1.646,1.334-2.979,2.979-2.979h0.785" />
+					<path style="&st3;" d="M73.416,51.431h0.762c1.646,0,2.979,1.335,2.979,2.979v3.764c0,1.645-1.334,2.979-2.979,2.979h-0.762" />
+					<path style="&st5;" d="M48.64,18.508h8.034c6.438,0,11.656,5.22,11.656,11.658v35.503c0,6.438-5.219,11.659-11.656,11.659&#xD;&#xA;						H21.005c-6.438,0-11.657-5.221-11.657-11.659V30.167c0-6.438,5.219-11.658,11.657-11.658h7.718" />
+					<path style="&st2;" d="M61.977,61.58c0,5.166-4.188,9.354-9.354,9.354H25.13c-5.166,0-9.354-4.188-9.354-9.354V34.088&#xD;&#xA;						c0-5.166,4.188-9.354,9.354-9.354h27.493c5.166,0,9.354,4.188,9.354,9.354V61.58z" />
+					<path style="&st2;" d="M64.285,61.584c0,6.438-5.219,11.659-11.656,11.659H25.092c-6.438,0-11.657-5.221-11.657-11.659V34.082&#xD;&#xA;						c0-6.438,5.219-11.658,11.657-11.658h27.537c6.438,0,11.656,5.22,11.656,11.658V61.584z" />
+					<path style="&st2;" d="M52.61,55.583h-27.5v-27.5h27.5V55.583z" />
+					<path style="&st2;" d="M52.61,41.833h-27.5" />
+					<path style="&st2;" d="M38.86,55.583v-27.25" />
+					<path style="&st1;" d="M19.848,18.167v-7.791c0-1.565,1.269-2.834,2.834-2.834h6.04" />
+					<path style="&st1;" d="M48.64,7.542h6.08c1.565,0,2.835,1.269,2.835,2.834v7.791" />
+					<path style="&st2;" d="M28.722,9.542H48.64" />
+					<path style="&st1;" d="M49.39,4.917V3.334c0-1.565-1.27-2.834-2.835-2.834H30.891c-1.565,0-2.834,1.269-2.834,2.834v1.582&#xD;&#xA;						H49.39z" />
+					<path style="&st1;" d="M28.723,4.917V20.75" />
+					<path style="&st1;" d="M48.64,4.917V20.75" />
+					<path style="&st2;" d="M24.639,7.542v10.967" />
+					<path style="&st2;" d="M24.639,12.167h4.083" />
+					<path style="&st2;" d="M52.723,7.542v10.967" />
+					<path style="&st2;" d="M52.723,12.167H48.64" />
+				</g>
+				<path style="&st2;" d="M45.447,69.258H31.851V55.661h13.596V69.258z" />
+			</g>
+			<g ewd:pinNo="1">
+				<text transform="matrix(0.88 0 0 1 30.1406 37.4448)"><tspan x="0" y="0" style="&st6; &st0;">1</tspan></text>
+				
+				
+				
+				
+			</g>
+		<g ewd:pinNo="2"><text transform="matrix(0.88 0 0 1 44.0039 37.4448)"><tspan x="0" y="0" style="&st6; &st0;">2</tspan></text>
+			</g><g ewd:pinNo="3"><text transform="matrix(0.88 0 0 1 30.1406 50.6313)"><tspan x="0" y="0" style="&st6; &st0;">3</tspan></text>
+			</g><g ewd:pinNo="4"><text transform="matrix(0.88 0 0 1 44.0039 50.6313)"><tspan x="0" y="0" style="&st6; &st0;">4</tspan></text>
+			</g><g ewd:pinNo="5"><text transform="matrix(0.88 0 0 1 36.939 64.4614)"><tspan x="0" y="0" style="&st6; &st0;">5</tspan></text>
+			</g></g>
+	</g>
+	<g id="col">
+	</g>
+</svg>

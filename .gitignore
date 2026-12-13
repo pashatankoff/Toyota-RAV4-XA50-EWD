@@ -1,0 +1,19 @@
+# Секреты - никогда не коммитить
+jar.txt
+*.cookie
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# ОС / редакторы
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Временные файлы разработки
+*.tmp
+*.log
+diag_*.txt

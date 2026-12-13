@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Connector</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#222}
+  #hdr{background:#2c3e50;color:#fff;padding:10px 16px;font-size:15px;font-weight:bold}
+  #wrap{padding:16px}
+  #diagram{background:#fff;border:1px solid #ccc;border-radius:6px;max-width:96%;height:auto;display:block;margin:0 0 14px}
+  #info table{border-collapse:collapse;background:#fff}
+  #info td,#info th{border:1px solid #ccd;padding:5px 12px;font-size:13px}
+  #info th{background:#eef1f4;text-align:left}
+  .sw{display:inline-block;width:13px;height:13px;border:1px solid #999;vertical-align:middle;margin-right:5px;border-radius:2px}
+  .muted{color:#777}
+</style><script src="ewd_data.js"></script>
+<script src="ewd_fetch_shim.js"></script>
+</head>
+<body>
+<div id="hdr">Connector</div>
+<div id="wrap">
+  <img id="diagram" alt="connector diagram">
+  <div id="info">Загрузка…</div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search).get('p') || '';
+  var d = document.getElementById('diagram');
+  d.src = 'connfig/' + p + '.svg';
+  d.onerror = function(){ document.getElementById('info').innerHTML = '<span class="muted">Схема разъёма не найдена: '+p+'</span>'; };
+  fetch('conn_list.json').then(function(r){ return r.json(); }).then(function(list){
+    var it = null;
+    for (var i=0;i<list.length;i++){ if(list[i].partNo===p){ it=list[i]; break; } }
+    document.getElementById('hdr').textContent = (it && it.name ? it.name : 'Connector') + '  [' + p + ']';
+    var h = '<table>';
+    h += '<tr><th>Part No</th><td>'+p+'</td></tr>';
+    if (it) {
+      h += '<tr><th>Name</th><td>'+(it.name||'')+'</td></tr>';
+      h += '<tr><th>Color</th><td><span class="sw" style="background:'+colorSwatch(it.color)+'"></span>'+(it.color||'—')+'</td></tr>';
+      h += '<tr><th>Codes</th><td>'+(it.codes||[]).join(', ')+'</td></tr>';
+    }
+    h += '</table>';
+    document.getElementById('info').innerHTML = h;
+  }).catch(function(){ document.getElementById('info').innerHTML = '<span class="muted">Нет данных разъёма.</span>'; });
+  function colorSwatch(name){
+    var m={white:'#fff',black:'#111',gray:'#888',grey:'#888',blue:'#2a6fd6',red:'#d62a2a',
+           yellow:'#e6c619',green:'#22a02a',brown:'#8a5a2b',orange:'#e67e22',pink:'#e69ac6',
+           beige:'#d8c9a3',violet:'#8a2be2',purple:'#8a2be2',lightblue:'#79c7f0',darkgray:'#555'};
+    return m[(name||'').toLowerCase()] || '#ccc';
+  }
+})();
+</script>
+</body></html>

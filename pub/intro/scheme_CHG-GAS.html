@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHG-GAS (SYS038)</title>
+<style>
+:root{--head:#123250}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6f8;color:#222;display:flex;flex-direction:column}
+header{background:var(--head);color:#fff;padding:8px 16px;font-size:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
+header .b{font-weight:700}
+header .s{font-size:11.5px;color:#9fd0ff}
+.zoom{margin-left:auto;display:flex;gap:6px;align-items:center}
+#ewdInfo{background:#0d2740;border:1px solid #2d6098;border-radius:4px;padding:4px 12px;font-size:12.5px;color:#ffe08a;min-width:120px;min-height:22px}
+.zoom button{background:#1f4a72;color:#fff;border:0;border-radius:4px;padding:5px 11px;font-size:13px;cursor:pointer}
+.zoom button:hover{background:#2d6098}
+.stage{flex:1 1 auto;overflow:auto;background:#fff;padding:16px}
+.canvas{position:relative;margin:0 auto;transform-origin:top left;box-shadow:0 1px 6px rgba(0,0,0,.12);background:#fff}
+.canvas svg{width:100%;height:100%;display:block}
+.canvas svg path,.canvas svg text,.canvas svg rect,.canvas svg circle,.canvas svg ellipse,.canvas svg line,.canvas svg polygon,.canvas svg g{cursor:pointer}
+.bottombar{position:fixed;right:18px;bottom:16px;z-index:40;display:flex;gap:8px;align-items:center}
+#selHint{font-size:11px;color:#5b6b7c;background:#eef3f8;border:1px solid #d5dee8;border-radius:4px;padding:6px 10px}
+#btnDetail{background:#e88517;color:#fff;border:0;border-radius:5px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#btnDetail:hover:not(:disabled){background:#cf7411}
+#btnDetail:disabled{background:#b9c2cc;color:#f2f4f6;cursor:not-allowed;box-shadow:none}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);z-index:60;display:flex;align-items:center;justify-content:center}
+.modal-content{background:#fff;border-radius:8px;width:min(760px,92vw);max-height:84vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+.modal-head{background:#123250;color:#fff;padding:11px 16px;display:flex;align-items:center;font-size:14px;font-weight:600}
+.modal-head .x{margin-left:auto;background:#1f4a72;border:0;color:#fff;border-radius:4px;width:26px;height:26px;font-size:16px;cursor:pointer}
+#detailBody{padding:12px 16px;overflow:auto}
+#detailBody table{border-collapse:collapse;width:100%;font-size:12.5px;margin-bottom:10px}
+#detailBody th,#detailBody td{border:1px solid #d5dee8;padding:5px 8px;text-align:left}
+#detailBody th{background:#eef3f8;color:#123250}
+#detailBody .sw{display:inline-block;width:26px;height:12px;border:1px solid #999;border-radius:2px;vertical-align:middle;margin-right:6px}
+#detailBody .cmp{font-weight:700;color:#123250;font-size:14px;margin:6px 0 6px}
+
+/* ---- widened component detail + connector reference ---- */
+.modal-content{width:min(1320px,96vw);max-height:92vh}
+#detailBody{font-size:13px}
+#detailBody .dHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#detailBody .dTitle{font-size:18px;font-weight:700;color:#123250}
+#detailBody .src{color:#888;font-size:11px;margin-top:2px}
+#detailBody .strip{margin:8px 0 2px}
+#detailBody .chip{display:inline-block;background:#eef3ff;border:1px solid #b9c9ef;border-radius:10px;padding:1px 9px;margin:2px 3px 2px 0;font-size:11px;color:#234}
+#detailBody .connSec{border-top:1px solid #d5dee8;margin-top:12px;padding-top:10px}
+#detailBody .connHead{display:flex;gap:12px;align-items:flex-start}
+#detailBody .connImg{width:120px;max-height:110px;object-fit:contain;cursor:zoom-in;border:1px solid #d5dee8;border-radius:6px;background:#fff;padding:2px;flex:none;transition:width .3s ease,max-height .3s ease,box-shadow .3s ease}
+#detailBody .connImg.big{width:560px;max-width:62vw;max-height:560px;cursor:zoom-out;box-shadow:0 8px 30px rgba(0,0,0,.35);position:relative;z-index:5}
+#detailBody .connMeta{line-height:1.6}
+#detailBody table.pt{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
+#detailBody table.pt th,#detailBody table.pt td{border:1px solid #d5dee8;padding:3px 7px;text-align:left;vertical-align:top}
+#detailBody table.pt th{background:#eef3f8;color:#123250}
+#detailBody table.pt tr:nth-child(even){background:#f7f9fc}
+#detailBody td.pin{font-weight:700;color:#0a4a8a}
+#detailBody td.pin.sub{color:#9ab;font-weight:400}
+#detailBody td.sym{font-weight:700;color:#0a7a3e}
+#detailBody td.en{color:#246}
+#detailBody td.vn{color:#a05a00}
+#detailBody .mono{font-family:Consolas,monospace}
+#detailBody .small{color:#888;font-size:12px;margin:4px 0}
+#detailBody .fstd{font-size:10px;border-radius:6px;padding:0 6px;white-space:nowrap;background:#e2f4e2;color:#176b2c;border:1px solid #a7d8a7}
+#detailBody .fmod{font-size:10px;border-radius:6px;padding:0 6px;white-space:nowrap;background:#fff1da;color:#8a5a00;border:1px solid #e2c48a}
+#detailBody details{margin-top:6px}
+#detailBody summary{cursor:pointer;font-weight:600;color:#123250}
+#detailBody .legend{margin-top:12px;padding:8px 10px;background:#fffbe6;border:1px solid #e6d98a;border-radius:6px;font-size:12px;line-height:1.7}
+#detailBody .btnP{background:#2c5f8a;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;white-space:nowrap}
+#detailBody .btnS{background:#eaf2fa;color:#2c5f8a;border:1px solid #2c5f8a;border-radius:5px;padding:3px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
+#imgLb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:300;cursor:zoom-out}
+#imgLb img{max-width:94vw;max-height:94vh;background:#fff;padding:8px;border-radius:8px}
+#fbModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,25,40,.6);z-index:250;padding:16px}
+#fbModal .fbBox{background:#fff;border-radius:12px;width:min(1150px,95vw);max-height:92vh;overflow:auto;padding:14px}
+#fbModal .fbHead{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+#fbModal .fbWrap{background:#fff;border:1px solid #d5dee8;border-radius:8px;padding:6px}
+#fbModal .fbNote{margin-top:8px;font-size:12px;color:#666}
+</style>
+<script src="ewd_data.js"></script>
+<script src="ewd_fetch_shim.js"></script>
+</head>
+<body>
+<header><span class="b">CHG-GAS (SYS038)</span><span class="s">System Circuit · 6 layers · 23 components</span>
+  <span class="zoom">
+    <span id="ewdInfo">— кликните по элементу —</span>
+    <button onclick="zoom(-1)" title="Zoom out">&#8722;</button>
+    <button onclick="fit()" title="Fit">Fit</button>
+    <button onclick="zoom(1)" title="Zoom in">+</button>
+  </span>
+</header>
+<div class="stage" id="stage"><div class="canvas" id="canvas" style="width:2121.61px;height:721px"><svg viewBox="0 0 2121.61 721" xmlns="http://www.w3.org/2000/svg">
+<g class="layer">
+  <script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js" />
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  <g id="ewd_top">
+    <a ewd:lineID="42" style="cursor:pointer;" ewd:comment="1">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 824.83,243.81 L 824.83, 249.41 L 816.33, 257.91 L 782.33, 257.91 L 782.33, 360.01 L 680.33, 360.01" />
+    </a>
+    <a ewd:lineID="37" style="cursor:pointer;" ewd:comment="2">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 824.93,243.81 L 824.93, 411.01 L 680.33, 411.01 L 671.83, 419.51 L 671.83, 425.21" />
+    </a>
+    <a ewd:lineID="36" style="cursor:pointer;" ewd:comment="4">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 76.53,487.51 L 34.03, 487.51 L 34.03, 405.31 L 76.53, 405.31 L 85.03, 396.81 L 85.03, 388.31" />
+    </a>
+    <a ewd:lineID="22" style="cursor:pointer;" ewd:comment="1,12">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1948.43,269.31 L 1948.43, 266.41 L 1931.43, 240.91 L 1846.43, 240.91 L 1846.43, 90.71" />
+    </a>
+    <a ewd:lineID="20" style="cursor:pointer;" ewd:comment="1,11">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 1948.43,269.31 L 1948.43, 266.41 L 1931.43, 257.91 L 1778.33, 257.91 L 1778.33, 206.91" />
+    </a>
+    <a ewd:lineID="16" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1965.43,501.71 L 1965.43, 674.61 L 2007.93, 674.61 L 2016.43, 683.11 L 2016.43, 691.61" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1965.43,501.71 L 1965.43, 674.61 L 2007.93, 674.61 L 2016.43, 683.11 L 2016.43, 691.61" />
+      <path style="fill:none;stroke:#000000;stroke-miterlimit:10;" d="M 1965.43,501.71 L 1965.43, 674.61 L 2007.93, 674.61 L 2016.43, 683.11 L 2016.43, 691.61" />
+    </a>
+    <a ewd:lineID="15" style="cursor:pointer;" ewd:comment="2,6,82,85">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1276.63,121.91 L 1276.63, 130.41 L 1285.13, 138.91 L 1378.63, 138.91 L 1378.63, 419.51 L 1285.13, 419.51 L 1276.63, 428.01 L 1276.63, 436.51" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1276.63,121.91 L 1276.63, 130.41 L 1285.13, 138.91 L 1378.63, 138.91 L 1378.63, 419.51 L 1285.13, 419.51 L 1276.63, 428.01 L 1276.63, 436.51" />
+    </a>
+    <a ewd:lineID="14" style="cursor:pointer;" ewd:comment="2,6,82,85">
+      <path style="fill:none;stroke:#00B4ED;stroke-width:5;stroke-miterlimit:10;" d="M 1225.53,121.91 L 1225.53, 130.41 L 1234.03, 138.91 L 1251.13, 138.91 L 1251.13, 215.41 L 1361.63, 215.41 L 1361.63, 334.51 L 1251.03, 334.51 L 1251.03, 419.51 L 1234.03, 419.51 L 1225.53, 428.01 L 1225.53, 436.51" />
+    </a>
+    <a ewd:lineID="2" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1106.53,297.61 L 1106.53, 343.01" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1106.53,297.61 L 1106.53, 343.01" />
+    </a>
+    <a ewd:lineID="3" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1106.53,351.51 L 1106.53, 411.01" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1106.53,351.51 L 1106.53, 411.01" />
+    </a>
+    <a ewd:lineID="4" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#EA609E;stroke-width:5;stroke-miterlimit:10;" d="M 1106.53,419.51 L 1106.53, 462.01 L 935.43, 462.01 L 935.43, 411.01" />
+    </a>
+    <a ewd:lineID="5" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 1157.53,297.61 L 1157.53, 343.01" />
+    </a>
+    <a ewd:lineID="6" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 1157.53,351.51 L 1157.53, 411.01" />
+    </a>
+    <a ewd:lineID="7" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#9FA0A0;stroke-width:5;stroke-miterlimit:10;" d="M 1157.53,419.51 L 1157.53, 496.11 L 884.43, 496.11 L 884.43, 411.01" />
+    </a>
+    <a ewd:lineID="8" style="cursor:pointer;" ewd:comment="15,95,96,97">
+      <path style="fill:none;stroke:#00B4ED;stroke-width:5;stroke-miterlimit:10;" d="M 1276.63,436.51 L 1276.63, 297.61" />
+    </a>
+    <a ewd:lineID="9" style="cursor:pointer;" ewd:comment="15,95,96,97">
+      <path style="fill:none;stroke:#009944;stroke-width:5;stroke-miterlimit:10;" d="M 1276.63,226.71 L 1276.63, 121.91" />
+    </a>
+    <a ewd:lineID="10" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1276.63,104.91 L 1276.63, 79.41 L 884.43, 79.41 L 884.43, 187.11" />
+    </a>
+    <a ewd:lineID="11" style="cursor:pointer;" ewd:comment="15,95,96,97">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1225.53,436.51 L 1225.53, 297.61" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1225.53,436.51 L 1225.53, 297.61" />
+    </a>
+    <a ewd:lineID="12" style="cursor:pointer;" ewd:comment="15,95,96,97">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1225.53,226.71 L 1225.53, 121.91" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1225.53,226.71 L 1225.53, 121.91" />
+    </a>
+    <a ewd:lineID="13" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1225.53,104.91 L 1225.53, 96.41 L 935.43, 96.41 L 935.43, 187.11" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1225.53,104.91 L 1225.53, 96.41 L 935.43, 96.41 L 935.43, 187.11" />
+    </a>
+    <a ewd:lineID="17" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 2016.43,501.71 L 2016.43, 691.61" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 2016.43,501.71 L 2016.43, 691.61" />
+      <path style="fill:none;stroke:#000000;stroke-miterlimit:10;" d="M 2016.43,501.71 L 2016.43, 691.61" />
+    </a>
+    <a ewd:lineID="18" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 2016.43,269.31 L 2016.43, 223.91" />
+    </a>
+    <a ewd:lineID="19" style="cursor:pointer;">
+      <path style="fill:none;stroke:#E60012;stroke-width:5;stroke-miterlimit:10;" d="M 2016.43,206.91 L 2016.43, 113.41" />
+    </a>
+    <a ewd:lineID="21" style="cursor:pointer;" ewd:comment="1,11">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1778.33,198.41 L 1778.33, 90.71" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1778.33,198.41 L 1778.33, 90.71" />
+    </a>
+    <a ewd:lineID="23" style="cursor:pointer;" ewd:comment="2">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 1948.43,269.31 L 1948.43, 113.41" />
+    </a>
+    <a ewd:lineID="24" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1650.73,269.31 L 1650.73, 96.41 L 1497.73, 96.41 L 1497.73, 138.91" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1650.73,269.31 L 1650.73, 96.41 L 1497.73, 96.41 L 1497.73, 138.91" />
+    </a>
+    <a ewd:lineID="25" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1497.73,147.41 L 1497.73, 249.41" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1497.73,147.41 L 1497.73, 249.41" />
+    </a>
+    <a ewd:lineID="26" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1497.73,266.41 L 1497.73, 368.51" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1497.73,266.41 L 1497.73, 368.51" />
+    </a>
+    <a ewd:lineID="27" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1497.73,377.01 L 1497.73, 453.51" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1497.73,377.01 L 1497.73, 453.51" />
+    </a>
+    <a ewd:lineID="28" style="cursor:pointer;">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 1497.73,470.51 L 1497.73, 572.61" />
+    </a>
+    <a ewd:lineID="29" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1497.73,589.61 L 1497.73, 657.61 L 1225.53, 657.61 L 1225.53, 470.51" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1497.73,589.61 L 1497.73, 657.61 L 1225.53, 657.61 L 1225.53, 470.51" />
+    </a>
+    <a ewd:lineID="30" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1693.33,269.31 L 1693.33, 79.41 L 1446.63, 79.41 L 1446.63, 138.91" />
+    </a>
+    <a ewd:lineID="31" style="cursor:pointer;">
+      <path style="fill:none;stroke:#8FC31F;stroke-width:5;stroke-miterlimit:10;" d="M 1446.63,147.41 L 1446.63, 249.41" />
+    </a>
+    <a ewd:lineID="32" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1446.63,266.41 L 1446.63, 368.51" />
+    </a>
+    <a ewd:lineID="33" style="cursor:pointer;">
+      <path style="fill:none;stroke:#EA609E;stroke-width:5;stroke-miterlimit:10;" d="M 1446.63,377.01 L 1446.63, 453.51" />
+    </a>
+    <a ewd:lineID="34" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 1446.63,470.51 L 1446.63, 572.61" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 1446.63,470.51 L 1446.63, 572.61" />
+    </a>
+    <a ewd:lineID="35" style="cursor:pointer;">
+      <path style="fill:none;stroke:#8FC31F;stroke-width:5;stroke-miterlimit:10;" d="M 1446.63,589.61 L 1446.63, 640.61 L 1276.63, 640.61 L 1276.63, 470.51" />
+    </a>
+    <a ewd:lineID="38" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 935.43,243.81 L 935.43, 300.51" />
+    </a>
+    <a ewd:lineID="39" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#0068B7;stroke-width:5;stroke-miterlimit:10;" d="M 935.43,309.01 L 935.43, 377.01" />
+    </a>
+    <a ewd:lineID="40" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 884.43,243.81 L 884.43, 300.51" />
+    </a>
+    <a ewd:lineID="41" style="cursor:pointer;" ewd:comment="5">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 884.43,309.01 L 884.43, 377.01" />
+    </a>
+    <a ewd:lineID="43" style="cursor:pointer;" ewd:comment="1">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 671.83,368.51 L 671.83, 425.21" />
+    </a>
+    <a ewd:lineID="44" style="cursor:pointer;" ewd:comment="1">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 671.83,215.41 L 671.83, 283.51" />
+    </a>
+    <a ewd:lineID="45" style="cursor:pointer;" ewd:comment="1">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 671.83,292.01 L 671.83, 351.51" />
+    </a>
+    <a ewd:lineID="46" style="cursor:pointer;" ewd:comment="1">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 671.83,121.91 L 671.83, 181.41" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 671.83,121.91 L 671.83, 181.41" />
+    </a>
+    <a ewd:lineID="47" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 442.23,413.81 L 442.23, 198.41 L 85.13, 198.41 L 85.13, 255.11" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:2.2;stroke-miterlimit:10;" d="M 442.23,413.81 L 442.23, 198.41 L 85.13, 198.41 L 85.13, 255.11" />
+      <path style="fill:none;stroke:#E60012;stroke-miterlimit:10;" d="M 442.23,413.81 L 442.23, 198.41 L 85.13, 198.41 L 85.13, 255.11" />
+    </a>
+    <a ewd:lineID="48" style="cursor:pointer;" ewd:comment="3">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 85.13,388.31 L 85.13, 479.01" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 85.13,388.31 L 85.13, 479.01" />
+    </a>
+    <a ewd:lineID="49" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 85.13,496.01 L 85.13, 535.71" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:3.6;stroke-miterlimit:10;" d="M 85.13,496.01 L 85.13, 535.71" />
+    </a>
+    <a ewd:lineID="50" style="cursor:pointer;">
+      <path style="fill:none;stroke:#000000;stroke-width:5;stroke-miterlimit:10;" d="M 85.13,629.31 L 85.13, 691.61" />
+      <path style="fill:none;stroke:#FFFFFF;stroke-width:2.2;stroke-miterlimit:10;" d="M 85.13,629.31 L 85.13, 691.61" />
+      <path style="fill:none;stroke:#666464;stroke-miterlimit:10;" d="M 85.13,629.31 L 85.13, 691.61" />
+    </a>
+    <a ewd:figtype="jb" ewd:code="1" style="cursor:pointer;" ewd:figID="3">
+      <path style="fill:#CCCCCC;" d="M 65.2,255.12 L 113.24, 255.12 L 113.24, 277.80 L 65.2, 277.80 L 65.2, 255.12" />
+    </a>
+    <a ewd:figtype="jb" ewd:code="1" style="cursor:pointer;" ewd:figID="2">
+      <path style="fill:#CCCCCC;" d="M 65.2,377.01 L 96.38, 377.01 L 96.38, 388.35 L 65.2, 388.35 L 65.2, 377.01" />
+    </a>
+    <a ewd:figtype="jb" ewd:code="4" style="cursor:pointer;" ewd:figID="1">
+      <path style="fill:#CCCCCC;" d="M 1928.59,45.36 L 2067.48, 45.36 L 2067.48, 113.39 L 1928.59, 113.39 L 1928.59, 45.36" />
+    </a>
+    <a ewd:figtype="conn" ewd:code="G103,G168" style="cursor:pointer;" ewd:figID="19">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1098.01,249.45 L 1285.10, 249.45 L 1285.10, 274.96 L 1098.01, 274.96 L 1098.01, 249.45" />
+      <title ewd:textID="25">No. 3 CAN Junction Connector</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G18,G180,G181" style="cursor:pointer;" ewd:figID="18">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1633.76,291.97 L 2033.44, 291.97 L 2033.44, 479.06 L 1633.76, 479.06 L 1633.76, 291.97" />
+      <title ewd:textID="20">Combination Meter Assembly</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G92" style="cursor:pointer;" ewd:figID="17">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 2007.96,206.93 L 2024.97, 206.93 L 2024.97, 223.94 L 2007.96, 223.94 L 2007.96, 206.93" />
+      <title ewd:textID="28">No. 9 Junction Connector</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="A32" style="cursor:pointer;" ewd:figID="16">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1769.79,45.36 L 1786.80, 45.36 L 1786.80, 79.38 L 1769.79, 79.38 L 1769.79, 45.36" />
+      <title ewd:textID="21">Engine Stop and Start ECU</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G62" style="cursor:pointer;" ewd:figID="15">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1837.82,45.36 L 1854.83, 45.36 L 1854.83, 79.38 L 1837.82, 79.38 L 1837.82, 45.36" />
+      <title ewd:textID="21">Engine Stop and Start ECU</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="N52" style="cursor:pointer;" ewd:figID="14">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1438.16,249.45 L 1506.19, 249.45 L 1506.19, 266.46 L 1438.16, 266.46 L 1438.16, 249.45" />
+      <title ewd:textID="27">No. 7 CAN Junction Connector</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G96" style="cursor:pointer;" ewd:figID="13">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1438.16,453.54 L 1506.19, 453.54 L 1506.19, 470.55 L 1438.16, 470.55 L 1438.16, 453.54" />
+      <title ewd:textID="24">No. 1 CAN Junction Connector</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G105" style="cursor:pointer;" ewd:figID="12">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1438.16,572.6 L 1506.19, 572.6 L 1506.19, 589.61 L 1438.16, 589.61 L 1438.16, 572.6" />
+      <title ewd:textID="26">No. 5 CAN Junction Connector</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="G72" style="cursor:pointer;" ewd:figID="11">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 1208.57,436.54 L 1293.61, 436.54 L 1293.61, 470.55 L 1208.57, 470.55 L 1208.57, 436.54" />
+      <title ewd:textID="23">Network Gateway ECU</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="A89,W1,W2" style="cursor:pointer;" ewd:figID="10">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 68.03,547.09 L 102.05, 547.09 L 102.05, 606.62 L 68.03, 606.62 L 68.03, 547.09" />
+      <title ewd:textID="18">Battery</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="C33" style="cursor:pointer;" ewd:figID="9">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 867.38,377.01 L 952.43, 377.01 L 952.43, 411.03 L 867.38, 411.03 L 867.38, 377.01" />
+      <title ewd:textID="29">Transmission Control ECU</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="A24,C40" style="cursor:pointer;" ewd:figID="8">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 807.85,198.42 L 952.43, 198.42 L 952.43, 232.44 L 807.85, 232.44 L 807.85, 198.42" />
+      <title>ECM</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="A48" style="cursor:pointer;" ewd:figID="7">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 654.8,181.42 L 688.82, 181.42 L 688.82, 215.44 L 654.8, 215.44 L 654.8, 181.42" />
+      <title ewd:textID="19">Battery State Sensor Assembly</title>
+    </a>
+    <a ewd:figtype="conn" ewd:code="C46,C64,C65" style="cursor:pointer;" ewd:figID="6">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 170.1,436.54 L 697.34, 436.54 L 697.34, 640.63 L 170.1, 640.63 L 170.1, 436.54" />
+      <title ewd:textID="22">Generator Assembly</title>
+    </a>
+    <a ewd:figtype="rb" ewd:code="FUSE2" style="cursor:pointer;" ewd:figID="5">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 659.05,53.86 L 684.56, 53.86 L 684.56, 96.38 L 659.05, 96.38 L 659.05, 53.86" />
+    </a>
+    <a ewd:figtype="rb" ewd:code="FUSE57,FUSE59" style="cursor:pointer;" ewd:figID="4">
+      <path style="fill:#D3EDFB;stroke:#000000;stroke-width:1.133;" d="M 72.27,304.73 L 97.78, 304.73 L 97.78, 347.25 L 72.27, 347.25 L 72.27, 304.73" />
+    </a>
+    <a ewd:figtype="fuse" ewd:code="FUSE94" style="cursor:pointer;" ewd:figID="43">
+      <path style="fill:none;stroke:#000000;stroke-width:0.5;" d="M 1935.67,45.36 L 1961.18, 45.36 L 1961.18, 87.88 L 1935.67, 87.88 L 1935.67, 45.36" />
+    </a>
+    <a ewd:figtype="fuse" ewd:code="FUSE109" style="cursor:pointer;" ewd:figID="42">
+      <path style="fill:none;stroke:#000000;stroke-width:0.5;" d="M 2003.7,45.36 L 2029.21, 45.36 L 2029.21, 87.88 L 2003.7, 87.88 L 2003.7, 45.36" />
+    </a>
+    <a ewd:figtype="fuse" ewd:code="FUSE2" style="cursor:pointer;" ewd:figID="41">
+      <path style="fill:none;stroke:#000000;stroke-width:0.5;" d="M 659.05,53.86 L 684.56, 53.86 L 684.56, 96.38 L 659.05, 96.38 L 659.05, 53.86" />
+    </a>
+    <a ewd:figtype="fuse" ewd:code="FUSE57" style="cursor:pointer;" ewd:figID="40">
+      <path style="fill:none;stroke:#000000;stroke-width:0.5;" d="M 72.27,304.73 L 97.78, 304.73 L 97.78, 347.25 L 72.27, 347.25 L 72.27, 304.73" />
+    </a>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <a style="cursor:pointer;" ewd:figID="39" ewd:figtype="gp" ewd:code="GD">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 2003.68,691.65 L 2029.19, 691.65 L 2016.44, 708.66 L 2003.68, 691.65" />
+      <text transform="matrix(1 0 0 1 2011.9375 698.5283)" style="font-family:'Arial'; font-size:6px;">GD</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="38" ewd:figtype="w2w" ewd:code="GA3" ewd:pinno="3">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1768.43,198.43 L 1788.27, 198.43 L 1788.27, 206.93 L 1768.43, 206.93 L 1768.43, 198.43" />
+      <text transform="matrix(1 0 0 1 1772.3467 204.7334)" style="font-family:'Arial'; font-size:6px;">GA3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="37" ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="17">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1487.77,138.89 L 1507.61, 138.89 L 1507.61, 147.39 L 1487.77, 147.39 L 1487.77, 138.89" />
+      <text transform="matrix(1 0 0 1 1491.522 145.2012)" style="font-family:'Arial'; font-size:6px;">GN4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="36" ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="18">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1436.75,138.89 L 1456.59, 138.89 L 1456.59, 147.39 L 1436.75, 147.39 L 1436.75, 138.89" />
+      <text transform="matrix(1 0 0 1 1440.4985 145.2012)" style="font-family:'Arial'; font-size:6px;">GN4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="35" ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="7">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1147.61,411.02 L 1167.45, 411.02 L 1167.45, 419.52 L 1147.61, 419.52 L 1147.61, 411.02" />
+      <text transform="matrix(1 0 0 1 1151.6973 417.3271)" style="font-family:'Arial'; font-size:6px;">CA3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="34" ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="20">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1096.59,411.02 L 1116.43, 411.02 L 1116.43, 419.52 L 1096.59, 419.52 L 1096.59, 411.02" />
+      <text transform="matrix(1 0 0 1 1100.6738 417.3271)" style="font-family:'Arial'; font-size:6px;">CA3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="33" ewd:figtype="w2w" ewd:code="AG3" ewd:pinno="4">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1147.61,342.99 L 1167.45, 342.99 L 1167.45, 351.49 L 1147.61, 351.49 L 1147.61, 342.99" />
+      <text transform="matrix(1 0 0 1 1151.5303 349.2959)" style="font-family:'Arial'; font-size:6px;">AG3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="32" ewd:figtype="w2w" ewd:code="AG3" ewd:pinno="5">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1096.59,342.99 L 1116.43, 342.99 L 1116.43, 351.49 L 1096.59, 351.49 L 1096.59, 342.99" />
+      <text transform="matrix(1 0 0 1 1100.5068 349.2959)" style="font-family:'Arial'; font-size:6px;">AG3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="31" ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="15">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1487.77,368.5 L 1507.61, 368.5 L 1507.61, 377.00 L 1487.77, 377.00 L 1487.77, 368.5" />
+      <text transform="matrix(1 0 0 1 1491.522 374.8096)" style="font-family:'Arial'; font-size:6px;">GN4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="30" ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="16">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1436.75,368.5 L 1456.59, 368.5 L 1456.59, 377.00 L 1436.75, 377.00 L 1436.75, 368.5" />
+      <text transform="matrix(1 0 0 1 1440.4985 374.8096)" style="font-family:'Arial'; font-size:6px;">GN4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="29" ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="21">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1215.64,104.88 L 1235.48, 104.88 L 1235.48, 113.38 L 1215.64, 113.38 L 1215.64, 104.88" />
+      <text transform="matrix(1 0 0 1 1219.5605 111.189)" style="font-family:'Arial'; font-size:6px;">AG1</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="28" ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="10">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1266.67,104.88 L 1286.51, 104.88 L 1286.51, 113.38 L 1266.67, 113.38 L 1266.67, 104.88" />
+      <text transform="matrix(1 0 0 1 1270.584 111.189)" style="font-family:'Arial'; font-size:6px;">AG1</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="27" ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="15">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1266.67,113.38 L 1286.51, 113.38 L 1286.51, 121.88 L 1266.67, 121.88 L 1266.67, 113.38" />
+      <text transform="matrix(1 0 0 1 1270.584 119.6929)" style="font-family:'Arial'; font-size:6px;">AG1</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="26" ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="16">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1215.64,113.38 L 1235.48, 113.38 L 1235.48, 121.88 L 1215.64, 121.88 L 1215.64, 113.38" />
+      <text transform="matrix(1 0 0 1 1219.5605 119.6929)" style="font-family:'Arial'; font-size:6px;">AG1</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="25" ewd:figtype="w2w" ewd:code="CA4" ewd:pinno="8">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 925.51,300.47 L 945.35, 300.47 L 945.35, 308.97 L 925.51, 308.97 L 925.51, 300.47" />
+      <text transform="matrix(1 0 0 1 929.5903 306.7808)" style="font-family:'Arial'; font-size:6px;">CA4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="24" ewd:figtype="w2w" ewd:code="CA4" ewd:pinno="1">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 874.48,300.47 L 894.32, 300.47 L 894.32, 308.97 L 874.48, 308.97 L 874.48, 300.47" />
+      <text transform="matrix(1 0 0 1 878.5669 306.7808)" style="font-family:'Arial'; font-size:6px;">CA4</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="23" ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="16">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 661.89,283.47 L 681.73, 283.47 L 681.73, 291.97 L 661.89, 291.97 L 661.89, 283.47" />
+      <text transform="matrix(1 0 0 1 665.9692 289.7744)" style="font-family:'Arial'; font-size:6px;">CA3</text>
+    </a>
+    <a style="cursor:pointer;" ewd:figID="22" ewd:figtype="gp" ewd:code="WA">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 72.28,691.65 L 97.79, 691.65 L 85.04, 708.66 L 72.28, 691.65" />
+      <text transform="matrix(1 0 0 1 80.2871 698.5273)" style="font-family:'Arial'; font-size:5.9px;">WA</text>
+    </a>
+    <a ewd:figtype="sp" ewd:code="SP200" style="cursor:pointer;" ewd:figID="21">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 88.58,479.05 L 81.49, 479.05 L 76.53, 484.01 L 76.53, 491.1 L 81.49, 496.06 L 88.58, 496.06 L 93.54, 491.1 L 93.54, 484.01 L 88.58, 479.05" />
+    </a>
+    <a ewd:figtype="sp" ewd:code="SP20" style="cursor:pointer;" ewd:figID="20">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 675.4,351.5 L 668.32, 351.5 L 663.36, 356.46 L 663.36, 363.54 L 668.32, 368.5 L 675.4, 368.5 L 680.37, 363.54 L 680.37, 356.46 L 675.4, 351.5" />
+    </a>
+  </g>
+</g>
+<g class="layer">
+  
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  
+<g ewd:figtype="jb" ewd:code="1" ewd:figID="2">
+      <text transform="matrix(1 0 0 1 70.4194 384.1969)" style="font-family:'Arial'; font-size:5.9px;">1</text>
+      <text transform="matrix(1 0 0 1 81.4303 384.1969)" style="font-family:'Arial'; font-size:5.9px;">1A</text>
+      <path d="M 85.04,377.01 L 87.87, 374.17 L 87.87, 371.34 L 85.04, 374.17 L 82.2, 371.34 L 82.2, 374.17 L 85.04, 377.01" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 89.29,388.35 C 92.42 388.35 94.96 385.81 94.96 382.68 L 94.96, 382.68 C 94.96 379.55 92.42 377.01 89.29 377.01 L 80.79, 377.01 C 77.66 377.01 75.12 379.55 75.12 382.68 L 75.12, 382.68 C 75.12 385.81 77.66 388.35 80.79 388.35 L 89.29, 388.35" />
+    </g><g ewd:figtype="jb" ewd:code="1" ewd:comment="13,14" ewd:figID="3">
+      <text transform="matrix(1 0 0 1 96.4062 262.3921)" style="font-family:'Arial'; font-size:6px;">(*13)</text>
+      <text transform="matrix(1 0 0 1 96.4062 273.731)" style="font-family:'Arial'; font-size:6px;">(*14)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 89.27,266.47 C 92.39999 266.47 94.93999 263.93 94.93999 260.8 L 94.93999, 260.8 C 94.93999 257.67 92.39999 255.13 89.26999 255.13 L 80.76999, 255.13 C 77.63999 255.13 75.09999 257.67 75.09999 260.8 L 75.09999, 260.8 C 75.09999 263.93 77.63999 266.47 80.76999 266.47 L 89.27, 266.47" />
+      <text transform="matrix(1 0 0 1 81.52 262.4014)" style="font-family:'Arial'; font-size:6px;">1F</text>
+      <text transform="matrix(1 0 0 1 70.3462 262.4014)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <path d="M 85.02,277.8 L 87.86, 280.64 L 87.86, 283.47 L 85.02, 280.64 L 82.19, 283.47 L 82.19, 280.64 L 85.02, 277.8" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 89.27,277.8 C 92.39999 277.8 94.93999 275.26 94.93999 272.13 L 94.93999, 272.13 C 94.93999 269 92.39999 266.46 89.26999 266.46 L 80.76999, 266.46 C 77.63999 266.46 75.09999 269 75.09999 272.13 L 75.09999, 272.13 C 75.09999 275.26 77.63999 277.8 80.76999 277.8 L 89.27, 277.8" />
+      <text transform="matrix(1 0 0 1 81.019 273.7397)" style="font-family:'Arial'; font-size:6px;">1G</text>
+      <text transform="matrix(1 0 0 1 70.3462 273.7397)" style="font-family:'Arial'; font-size:6px;">1</text>
+    </g><g ewd:figtype="rb" ewd:code="FUSE57,FUSE59" ewd:comment="13,14" ewd:figID="4">
+      <text transform="matrix(1 0 0 1 100.6118 316.9678)" style="font-family:'Arial'; font-size:6px;">140A<tspan x="0" dy="6">ALT (*14)</tspan><tspan x="0" dy="6">120A</tspan><tspan x="0" dy="6">ALT (*13)</tspan></text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,277.8 L 85.09, 304.73" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,304.73 L 85.09, 311.82" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,340.17 L 85.09, 347.25" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,347.25 L 85.09, 377.01" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 83.60,338.75 C 83.60 337.97 84.24 337.33 85.02 337.33 C 85.80 337.33 86.44 337.97 86.44 338.75 C 86.44 339.53 85.80 340.17 85.02 340.17 C 84.24 340.17 83.60 339.53 83.60 338.75" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 83.60,313.24 C 83.60 312.46 84.24 311.82 85.02 311.82 C 85.80 311.82 86.44 312.46 86.44 313.24 C 86.44 314.02 85.80 314.66 85.02 314.66 C 84.24 314.66 83.60 314.02 83.60 313.24" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 84.02,314.24 C 84.02 314.24 77.95 318.92 85.02 325.99 C 92.09 333.06 86.02 337.74 86.02 337.74" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 72.27,304.73 L 97.78, 304.73 L 97.78, 347.25 L 72.27, 347.25 L 72.27, 304.73" />
+      <text transform="matrix(1 0 0 1 76.7231 300.6694)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 76.7231 354.5278)" style="font-family:'Arial'; font-size:6px;">1</text>
+    </g><g ewd:figtype="gp" ewd:code="WA" ewd:figID="22">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 76.53,711.5 L 93.54, 711.5" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 79.37,714.33 L 90.71, 714.33" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 82.2,717.17 L 87.87, 717.17" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 83.62,720 L 86.46, 720" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 85.04,708.66 L 85.04, 711.5" />
+    </g><g ewd:figtype="conn" ewd:code="C46,C64,C65" ewd:comment="3,4" ewd:figID="6">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 666.16,430.87 C 666.16 427.74 668.70 425.20 671.83 425.20 C 674.96 425.20 677.50 427.74 677.50 430.87 C 677.50 434.00 674.96 436.54 671.83 436.54 C 668.70 436.54 666.16 434.00 666.16 430.87" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 436.55,430.87 C 436.55 427.74 439.09 425.20 442.22 425.20 C 445.35 425.20 447.89 427.74 447.89 430.87 C 447.89 434.00 445.35 436.54 442.22 436.54 C 439.09 436.54 436.55 434.00 436.55 430.87" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 436.55,419.53 C 436.55 416.40 439.09 413.86 442.22 413.86 C 445.35 413.86 447.89 416.40 447.89 419.53 C 447.89 422.66 445.35 425.20 442.22 425.20 C 439.09 425.20 436.55 422.66 436.55 419.53" />
+      <text transform="matrix(1 0 0 1 449.4331 421.1323)" style="font-family:'Arial'; font-size:6px;">(*3)</text>
+      <text transform="matrix(1 0 0 1 449.4331 432.4712)" style="font-family:'Arial'; font-size:6px;">(*4)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 552.76,487.56 L 688.85, 487.56 L 688.85, 615.12 L 552.76, 615.12 L 552.76, 487.56" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 170.1,436.54 L 697.34, 436.54 L 697.34, 640.63 L 170.1, 640.63 L 170.1, 436.54" />
+      <path d="M 440.80,606.62 C 440.80 605.84 441.44 605.20 442.22 605.20 C 443.00 605.20 443.64 605.84 443.64 606.62 C 443.64 607.40 443.00 608.04 442.22 608.04 C 441.44 608.04 440.80 607.40 440.80 606.62" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 552.76,606.62 L 374.18, 606.62 L 374.18, 598.12 L 389.77, 598.12 C 389.77 595.77 391.67 593.87 394.02 593.87 C 396.37 593.87 398.27 595.77 398.27 598.12 C 398.27 599.38 397.72 600.51 396.85 601.29 L 396.85, 601.29 C 395.98 600.5099 395.44 599.38 395.44 598.12 C 395.44 595.77 397.34 593.87 399.69 593.87 C 402.04 593.87 403.94 595.77 403.94 598.12 C 403.94 599.38 403.39 600.51 402.52 601.29 L 402.52, 601.29 C 401.65 600.5099 401.11 599.38 401.11 598.12 C 401.11 595.77 403.01 593.87 405.36 593.87 C 407.71 593.87 409.61 595.77 409.61 598.12 L 552.75, 598.12" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 442.22,436.51 L 442.22, 649.13" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 440.8,657.64 L 443.63, 657.64" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 439.38,654.8 L 445.05, 654.8" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 436.55,651.97 L 447.89, 651.97" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 433.71,649.13 L 450.72, 649.13" />
+      <path d="M 202.67,581.11 C 202.67 580.33 203.31 579.69 204.09 579.69 C 204.87 579.69 205.51 580.33 205.51 581.11 C 205.51 581.89 204.87 582.53 204.09 582.53 C 203.31 582.53 202.67 581.89 202.67 581.11" />
+      <path d="M 457.80,530.08 C 457.80 529.30 458.44 528.66 459.22 528.66 C 460.00 528.66 460.64 529.30 460.64 530.08 C 460.64 530.86 460.00 531.50 459.22 531.50 C 458.44 531.50 457.80 530.86 457.80 530.08" />
+      <path d="M 457.80,453.54 C 457.80 452.76 458.44 452.12 459.22 452.12 C 460.00 452.12 460.64 452.76 460.64 453.54 C 460.64 454.32 460.00 454.96 459.22 454.96 C 458.44 454.96 457.80 454.32 457.80 453.54" />
+      <path d="M 464.89,552.76 L 453.55, 552.76 L 459.22, 544.26 L 464.89, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 467.73,547.09 L 464.89, 544.26 L 453.55, 544.26 L 450.72, 541.42" />
+      <path d="M 464.89,487.56 L 453.55, 487.56 L 459.22, 479.06 L 464.89, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 467.73,481.89 L 464.89, 479.06 L 453.55, 479.06 L 450.72, 476.22" />
+      <path d="M 440.80,581.11 C 440.80 580.33 441.44 579.69 442.22 579.69 C 443.00 579.69 443.64 580.33 443.64 581.11 C 443.64 581.89 443.00 582.53 442.22 582.53 C 441.44 582.53 440.80 581.89 440.80 581.11" />
+      <path d="M 440.80,453.54 C 440.80 452.76 441.44 452.12 442.22 452.12 C 443.00 452.12 443.64 452.76 443.64 453.54 C 443.64 454.32 443.00 454.96 442.22 454.96 C 441.44 454.96 440.80 454.32 440.80 453.54" />
+      <path d="M 440.80,513.07 C 440.80 512.29 441.44 511.65 442.22 511.65 C 443.00 511.65 443.64 512.29 443.64 513.07 C 443.64 513.85 443.00 514.49 442.22 514.49 C 441.44 514.49 440.80 513.85 440.80 513.07" />
+      <path d="M 447.89,552.76 L 436.55, 552.76 L 442.22, 544.26 L 447.89, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 450.72,547.09 L 447.89, 544.26 L 436.55, 544.26 L 433.71, 541.42" />
+      <path d="M 447.89,487.56 L 436.55, 487.56 L 442.22, 479.06 L 447.89, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 450.72,481.89 L 447.89, 479.06 L 436.55, 479.06 L 433.71, 476.22" />
+      <path d="M 423.79,581.11 C 423.79 580.33 424.43 579.69 425.21 579.69 C 425.99 579.69 426.63 580.33 426.63 581.11 C 426.63 581.89 425.99 582.53 425.21 582.53 C 424.43 582.53 423.79 581.89 423.79 581.11" />
+      <path d="M 423.79,453.54 C 423.79 452.76 424.43 452.12 425.21 452.12 C 425.99 452.12 426.63 452.76 426.63 453.54 C 426.63 454.32 425.99 454.96 425.21 454.96 C 424.43 454.96 423.79 454.32 423.79 453.54" />
+      <path d="M 423.79,496.06 C 423.79 495.28 424.43 494.64 425.21 494.64 C 425.99 494.64 426.63 495.28 426.63 496.06 C 426.63 496.84 425.99 497.48 425.21 497.48 C 424.43 497.48 423.79 496.84 423.79 496.06" />
+      <path d="M 430.88,552.76 L 419.54, 552.76 L 425.21, 544.26 L 430.88, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 433.71,547.09 L 430.88, 544.26 L 419.54, 544.26 L 416.71, 541.42" />
+      <path d="M 430.88,487.56 L 419.54, 487.56 L 425.21, 479.06 L 430.88, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 433.71,481.89 L 430.88, 479.06 L 419.54, 479.06 L 416.71, 476.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 425.21,581.1 L 425.21, 453.54" />
+      <path d="M 219.68,581.11 C 219.68 580.33 220.32 579.69 221.1 579.69 C 221.88 579.69 222.52 580.33 222.52 581.11 C 222.52 581.89 221.88 582.53 221.1 582.53 C 220.32 582.53 219.68 581.89 219.68 581.11" />
+      <path d="M 202.67,453.54 C 202.67 452.76 203.31 452.12 204.09 452.12 C 204.87 452.12 205.51 452.76 205.51 453.54 C 205.51 454.32 204.87 454.96 204.09 454.96 C 203.31 454.96 202.67 454.32 202.67 453.54" />
+      <path d="M 219.68,453.54 C 219.68 452.76 220.32 452.12 221.1 452.12 C 221.88 452.12 222.52 452.76 222.52 453.54 C 222.52 454.32 221.88 454.96 221.1 454.96 C 220.32 454.96 219.68 454.32 219.68 453.54" />
+      <path d="M 219.68,496.06 C 219.68 495.28 220.32 494.64 221.1 494.64 C 221.88 494.64 222.52 495.28 222.52 496.06 C 222.52 496.84 221.88 497.48 221.1 497.48 C 220.32 497.48 219.68 496.84 219.68 496.06" />
+      <path d="M 202.67,513.07 C 202.67 512.29 203.31 511.65 204.09 511.65 C 204.87 511.65 205.51 512.29 205.51 513.07 C 205.51 513.85 204.87 514.49 204.09 514.49 C 203.31 514.49 202.67 513.85 202.67 513.07" />
+      <path d="M 185.67,530.08 C 185.67 529.30 186.31 528.66 187.09 528.66 C 187.87 528.66 188.51 529.30 188.51 530.08 C 188.51 530.86 187.87 531.50 187.09 531.50 C 186.31 531.50 185.67 530.86 185.67 530.08" />
+      <path d="M 226.77,552.76 L 215.43, 552.76 L 221.1, 544.26 L 226.77, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 229.6,547.09 L 226.77, 544.26 L 215.43, 544.26 L 212.59, 541.42" />
+      <path d="M 226.77,487.56 L 215.43, 487.56 L 221.1, 479.06 L 226.77, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 229.6,481.89 L 226.77, 479.06 L 215.43, 479.06 L 212.59, 476.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 221.1,581.1 L 221.1, 453.54" />
+      <path d="M 209.76,552.76 L 198.42, 552.76 L 204.09, 544.26 L 209.76, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 212.6,547.09 L 209.76, 544.26 L 198.42, 544.26 L 195.59, 541.42" />
+      <path d="M 209.76,487.56 L 198.42, 487.56 L 204.09, 479.06 L 209.76, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 212.6,481.89 L 209.76, 479.06 L 198.42, 479.06 L 195.59, 476.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 204.09,581.1 L 204.09, 453.54" />
+      <path d="M 192.76,552.76 L 181.42, 552.76 L 187.09, 544.26 L 192.76, 552.76" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 195.59,547.09 L 192.76, 544.26 L 181.42, 544.26 L 178.58, 541.42" />
+      <path d="M 192.76,487.56 L 181.42, 487.56 L 187.09, 479.06 L 192.76, 487.56" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 195.59,481.89 L 192.76, 479.06 L 181.42, 479.06 L 178.58, 476.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 459.23,453.54 L 459.23, 581.1 L 187.09, 581.1 L 187.09, 453.54 L 561.27, 453.54 L 561.27, 487.56" />
+      <path d="M 287.72,513.07 C 287.72 512.29 288.36 511.65 289.14 511.65 C 289.92 511.65 290.56 512.29 290.56 513.07 C 290.56 513.85 289.92 514.49 289.14 514.49 C 288.36 514.49 287.72 513.85 287.72 513.07" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 289.14,513.07 L 283, 516.61 C 281.83 514.58 279.23 513.88 277.19 515.05 C 275.16 516.22 274.46 518.82 275.63 520.86 C 276.26 521.95 277.3 522.65 278.44 522.9 L 278.44, 522.9 C 278.8 521.79 278.71 520.54 278.08 519.45 C 276.91 517.42 274.3 516.72 272.27 517.89 C 270.24 519.06 269.54 521.66 270.71 523.7 C 271.34 524.79 272.38 525.49 273.52 525.73 L 273.52, 525.73 C 273.88 524.62 273.79 523.37 273.16 522.28 C 271.99 520.25 269.39 519.55 267.35 520.72 C 265.32 521.89 264.62 524.49 265.79 526.53 L 259.65, 530.07 L 255.09, 530.07 L 255.09, 513.06 L 204.1, 513.06" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 289.14,513.07 L 295.28, 516.61 C 294.11 518.64 294.8 521.24 296.84 522.42 C 298.87 523.59 301.47 522.9 302.65 520.86 C 303.28 519.77 303.37 518.52 303.01 517.41 L 303.01, 517.41 C 301.87 517.65 300.83 518.36 300.2 519.45 C 299.03 521.48 299.72 524.08 301.76 525.26 C 303.79 526.43 306.39 525.74 307.57 523.7 C 308.2 522.61 308.29 521.36 307.93 520.25 L 307.93, 520.25 C 306.79 520.49 305.75 521.2 305.12 522.29 C 303.95 524.32 304.64 526.92 306.68 528.1 C 308.71 529.27 311.31 528.58 312.49 526.54 L 318.63, 530.08 L 318.63, 564.1 L 246.65, 564.1 L 246.65, 530.08 L 187.12, 530.08" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 289.14,513.07 L 289.14, 505.98 C 286.79 505.98 284.89 504.08 284.89 501.73 C 284.89 499.38 286.79 497.48 289.14 497.48 C 290.4 497.48 291.53 498.03 292.31 498.89 L 292.31, 498.89 C 291.53 499.76 290.4 500.31 289.14 500.31 C 286.79 500.31 284.89 498.41 284.89 496.06 C 284.89 493.71 286.79 491.81 289.14 491.81 C 290.4 491.81 291.53 492.36 292.31 493.23 L 292.31, 493.23 C 291.53 494.1 290.4 494.65 289.14 494.65 C 286.79 494.65 284.89 492.75 284.89 490.4 C 284.89 488.05 286.79 486.15 289.14 486.15 L 289.14, 479.06 L 255.12, 479.06 L 255.12, 496.07 L 221.11, 496.07" />
+      <path d="M 355.75,513.07 C 355.75 512.29 356.39 511.65 357.17 511.65 C 357.95 511.65 358.59 512.29 358.59 513.07 C 358.59 513.85 357.95 514.49 357.17 514.49 C 356.39 514.49 355.75 513.85 355.75 513.07" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 357.17,513.07 L 363.31, 516.61 C 364.48 514.58 367.08 513.88 369.12 515.05 C 371.15 516.22 371.85 518.82 370.68 520.86 C 370.05 521.95 369.01 522.65 367.87 522.9 L 367.87, 522.9 C 367.51 521.79 367.6 520.54 368.23 519.45 C 369.4 517.42 372.01 516.72 374.04 517.89 C 376.07 519.06 376.77 521.66 375.6 523.7 C 374.97 524.79 373.93 525.49 372.79 525.73 L 372.79, 525.73 C 372.43 524.62 372.52 523.37 373.15 522.28 C 374.32 520.25 376.92 519.55 378.96 520.72 C 380.99 521.89 381.69 524.49 380.52 526.53 L 386.66, 530.07 L 391.22, 530.07 L 391.22, 513.06 L 552.79, 513.06" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 357.17,513.07 L 351.03, 516.61 C 352.2 518.64 351.51 521.24 349.47 522.42 C 347.44 523.59 344.84 522.9 343.66 520.86 C 343.03 519.77 342.94 518.52 343.3 517.41 L 343.3, 517.41 C 344.44 517.65 345.48 518.36 346.11 519.45 C 347.28 521.48 346.59 524.08 344.55 525.26 C 342.52 526.43 339.92 525.74 338.74 523.7 C 338.11 522.61 338.02 521.36 338.38 520.25 L 338.38, 520.25 C 339.52 520.49 340.56 521.2 341.19 522.29 C 342.36 524.32 341.67 526.92 339.63 528.1 C 337.6 529.27 335 528.58 333.82 526.54 L 327.68, 530.08 L 327.68, 564.1 L 399.66, 564.1 L 399.66, 530.08 L 459.19, 530.08" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 357.17,513.07 L 357.17, 505.98 C 359.52 505.98 361.42 504.08 361.42 501.73 C 361.42 499.38 359.52 497.48 357.17 497.48 C 355.91 497.48 354.78 498.03 354 498.89 L 354, 498.89 C 354.78 499.76 355.91 500.31 357.17 500.31 C 359.52 500.31 361.42 498.41 361.42 496.06 C 361.42 493.71 359.52 491.81 357.17 491.81 C 355.91 491.81 354.78 492.36 354 493.23 L 354, 493.23 C 354.78 494.1 355.91 494.65 357.17 494.65 C 359.52 494.65 361.42 492.75 361.42 490.4 C 361.42 488.05 359.52 486.15 357.17 486.15 L 357.17, 479.06 L 391.19, 479.06 L 391.19, 496.07 L 425.2, 496.07" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 671.83,436.54 L 671.83, 487.56" />
+      <text transform="matrix(1 0 0 1 440.2173 421.1333)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 669.8267 432.4722)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 440.0517 432.4722)" style="font-family:'Arial'; font-size:6px;">C</text>
+      <text transform="matrix(1 0 0 1 593.7988 557.1987)" style="font-family:'Arial'; font-size:6px;">CENTRAL CIRCUIT</text>
+      <text transform="matrix(1 0 0 1 431.6543 421.1333)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 673.2466 443.8101)" style="font-family:'Arial'; font-size:6px;">LIN</text>
+      <text transform="matrix(1 0 0 1 443.6367 443.8101)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 661.2631 432.4722)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 431.6543 432.4722)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(1 0 0 1 552.7524 431.7632)" style="font-family:'Arial'; font-size:6px;" ewd:textID="22">Generator Assembly</text>
+        <text transform="matrix(1 0 0 1 552.7524 424.6772)" style="font-family:'Arial'; font-size:6px;">C46(A), C64(B), C65(C)</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(1 0 0 1 170.0761 431.7632)" style="font-family:'Arial'; font-size:6px;" ewd:textID="22">Generator Assembly</text>
+        <text transform="matrix(1 0 0 1 170.0761 424.6772)" style="font-family:'Arial'; font-size:6px;">C46(A), C64(B), C65(C) </text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="A89,W1,W2" ewd:comment="3,4" ewd:figID="10">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 79.37,541.42 C 79.37 538.29 81.91 535.75 85.04 535.75 C 88.17 535.75 90.71 538.29 90.71 541.42 C 90.71 544.55 88.17 547.09 85.04 547.09 C 81.91 547.09 79.37 544.55 79.37 541.42" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 79.37,612.28 C 79.37 609.15 81.91 606.61 85.04 606.61 C 88.17 606.61 90.71 609.15 90.71 612.28 C 90.71 615.41 88.17 617.95 85.04 617.95 C 81.91 617.95 79.37 615.41 79.37 612.28" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 79.37,623.62 C 79.37 620.49 81.91 617.95 85.04 617.95 C 88.17 617.95 90.71 620.49 90.71 623.62 C 90.71 626.75 88.17 629.29 85.04 629.29 C 81.91 629.29 79.37 626.75 79.37 623.62" />
+      <text transform="matrix(1 0 0 1 92.268 613.8882)" style="font-family:'Arial'; font-size:6px;">(*3)</text>
+      <text transform="matrix(1 0 0 1 92.268 625.2271)" style="font-family:'Arial'; font-size:6px;">(*4)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,547.09 L 85.09, 564.09" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 85.09,589.61 L 85.09, 606.61" />
+      <text transform="matrix(1 0 0 1 74.4741 625.2271)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 83.0371 625.2271)" style="font-family:'Arial'; font-size:6px;">E</text>
+      <text transform="matrix(1 0 0 1 74.4741 613.8882)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 82.8716 613.8882)" style="font-family:'Arial'; font-size:6px;">D</text>
+      <text transform="matrix(1 0 0 1 74.6157 543.022)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 83.0376 543.022)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 85.04,581.1 L 85.04, 583.94" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 85.04,575.43 L 85.04, 578.27" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 85.04,569.76 L 85.04, 572.6" />
+      <path style="fill:none;stroke:#000000;stroke-width:2.835;" d="M 79.37,589.61 L 90.71, 589.61" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 76.53,583.94 L 93.54, 583.94" />
+      <path style="fill:none;stroke:#000000;stroke-width:2.835;" d="M 79.37,569.76 L 90.71, 569.76" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 76.53,564.09 L 93.54, 564.09" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 68.03,547.09 L 102.05, 547.09 L 102.05, 606.62 L 68.03, 606.62 L 68.03, 547.09" />
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 110.0312 606.6133)" style="font-family:'Arial'; font-size:6px;">A89(A), W1(D), W2(E)</text>
+        <text transform="matrix(0 -1 1 0 117.1172 606.6133)" style="font-family:'Arial'; font-size:6px;" ewd:textID="18">Battery</text>
+      </g>
+    </g><g ewd:figtype="comment" ewd:code="3" ewd:figID="1023">
+      <text transform="matrix(1 0 0 1 8.5342 39.1636)" style="font-family:'Arial'; font-size:6px;" ewd:textID="8">*3 : w/o Cold Spec w/o Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="4" ewd:figID="1022">
+      <text transform="matrix(1 0 0 1 8.5342 47.6675)" style="font-family:'Arial'; font-size:6px;" ewd:textID="9">*4 : w/ Cold Spec, w/ Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="13" ewd:figID="1021">
+      <text transform="matrix(1 0 0 1 8.5332 56.125)" style="font-family:'Arial'; font-size:6px;" ewd:textID="5">*13 : 100A Generator</text>
+    </g><g ewd:figtype="comment" ewd:code="14" ewd:figID="1020">
+      <text transform="matrix(1 0 0 1 8.5332 64.6289)" style="font-family:'Arial'; font-size:6px;" ewd:textID="6">*14 : 130A / 150A Generator</text>
+    </g><text transform="matrix(0 -1 1 0 80.9746 673.6412)" style="font-family:'Arial'; font-size:6px;">B-DG</text><text transform="matrix(0 -1 1 0 80.9746 524.4053)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 80.9746 447.8701)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 29.9511 447.0396)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 41.29 449.8736)" style="font-family:'Arial'; font-size:6px;">(*4)</text><text transform="matrix(0 -1 1 0 92.3135 449.8736)" style="font-family:'Arial'; font-size:6px;">(*3)</text><text transform="matrix(0 -1 1 0 80.9321 237.2251)" style="font-family:'Arial'; font-size:6px;">B-R</text></g>
+<g class="layer">
+  
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  
+<g ewd:figtype="rb" ewd:code="FUSE2" ewd:figID="5">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 671.81,89.29 L 671.81, 96.38" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 671.81,96.38 L 671.81, 110.55" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 670.39,87.87 C 670.39 87.09 671.03 86.45 671.81 86.45 C 672.59 86.45 673.23 87.09 673.23 87.87 C 673.23 88.65 672.59 89.29 671.81 89.29 C 671.03 89.29 670.39 88.65 670.39 87.87" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 670.39,62.36 C 670.39 61.58 671.03 60.94 671.81 60.94 C 672.59 60.94 673.23 61.58 673.23 62.36 C 673.23 63.14 672.59 63.78 671.81 63.78 C 671.03 63.78 670.39 63.14 670.39 62.36" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 670.8,63.37 C 670.8 63.37 664.73 68.05 671.8 75.12 C 678.87 82.19 672.8 86.87 672.8 86.87" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 659.05,53.86 L 684.56, 53.86 L 684.56, 96.38 L 659.05, 96.38 L 659.05, 53.86" />
+      <text transform="matrix(1 0 0 1 663.5093 103.6548)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 663.9736 49.7954)" style="font-family:'Arial'; font-size:6px;">(BAT)</text>
+      <text transform="matrix(1 0 0 1 687.397 73.1821)" style="font-family:'Arial'; font-size:6px;">7.5A<tspan x="0" dy="6">BATT-S</tspan></text>
+      <path d="M 671.81,110.55 L 674.64, 107.72 L 674.64, 104.88 L 671.81, 107.72 L 668.97, 104.88 L 668.97, 107.72 L 671.81, 110.55" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 676.06,121.89 C 679.19 121.89 681.73 119.35 681.73 116.22 L 681.73, 116.22 C 681.73 113.09 679.19 110.55 676.06 110.55 L 667.56, 110.55 C 664.43 110.55 661.89 113.09 661.89 116.22 L 661.89, 116.22 C 661.89 119.35 664.43 121.89 667.56 121.89 L 676.06, 121.89" />
+      <text transform="matrix(1 0 0 1 670.1387 117.8267)" style="font-family:'Arial'; font-size:6px;">1</text>
+    </g><g ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="16" ewd:figID="23">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 676.06,276.92 L 671.81, 281.17 L 667.55, 276.92 L 667.55, 283.47 L 676.06, 283.47 L 676.06, 276.92" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 676.06,274.08 L 671.81, 278.33 L 667.55, 274.08 L 667.55, 280.63 L 676.06, 280.63 L 676.06, 274.08" />
+      <text transform="matrix(1 0 0 1 653.7934 289.3247)" style="font-family:'Arial'; font-size:6px;">16</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 676.06,276.38 L 671.81, 280.63 L 667.55, 276.38" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 676.06,279.22 L 671.81, 283.47 L 667.55, 279.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 661.89,283.47 L 681.73, 283.47 L 681.73, 291.97 L 661.89, 291.97 L 661.89, 283.47" />
+    </g><g ewd:figtype="conn" ewd:code="A48" ewd:figID="7">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 654.8,181.42 L 688.82, 181.42 L 688.82, 215.44 L 654.8, 215.44 L 654.8, 181.42" />
+      <g ewd:lineID="44">
+        <text id="sub2_5_" transform="matrix(1 0 0 1 667.1386 211.3706)" style="font-family:'Arial'; font-size:6px;">LIN</text>
+        <text id="sub4_5_" transform="matrix(1 0 0 1 663.5093 222.7095)" style="font-family:'Arial'; font-size:6px;">2</text>
+      </g>
+      <g ewd:lineID="46">
+        <text id="sub1_5_" transform="matrix(1 0 0 1 668.0541 188.6939)" style="font-family:'Arial'; font-size:6px;">+B</text>
+        <text id="sub3_5_" transform="matrix(1 0 0 1 663.5093 177.355)" style="font-family:'Arial'; font-size:6px;">1</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 703.8857 215.4336)" style="font-family:'Arial'; font-size:6px;" ewd:textID="19">Battery State Sensor <tspan x="0" dy="6">Assembly</tspan></text>
+        <text transform="matrix(0 -1 1 0 696.7979 215.4336)" style="font-family:'Arial'; font-size:6px;">A48</text>
+      </g>
+    </g><text transform="matrix(0 -1 1 0 667.751 395.6353)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 438.145 390.2969)" style="font-family:'Arial'; font-size:6px;">B-R</text><text transform="matrix(0 -1 1 0 667.7432 150.2334)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 667.7432 251.4507)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 667.7432 319.4829)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 706.6655 418.2524)" style="font-family:'Arial'; font-size:6px;">(*2)</text><text transform="matrix(1 0 0 1 706.6655 367.229)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(0 -1 1 0 679.0859 398.8003)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(0 -1 1 0 679.0859 254.2329)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(0 -1 1 0 679.0859 322.2647)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(0 -1 1 0 679.0859 152.1861)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(1 0 0 1 709.5821 355.8541)" style="font-family:'Arial'; font-size:5.9px;">B</text><text transform="matrix(1 0 0 1 709.5821 406.8776)" style="font-family:'Arial'; font-size:5.9px;">B</text></g>
+<g class="layer">
+  
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  
+<g ewd:figtype="w2w" ewd:code="CA4" ewd:pinno="1" ewd:figID="24">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 888.65,293.92 L 884.4, 298.17 L 880.15, 293.92 L 880.15, 300.47 L 888.65, 300.47 L 888.65, 293.92" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 888.65,291.09 L 884.4, 295.34 L 880.15, 291.09 L 880.15, 297.64 L 888.65, 297.64 L 888.65, 291.09" />
+      <text transform="matrix(1 0 0 1 869.728 306.3311)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 888.65,293.39 L 884.4, 297.64 L 880.15, 293.39" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 888.65,296.22 L 884.4, 300.47 L 880.15, 296.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 874.48,300.47 L 894.32, 300.47 L 894.32, 308.97 L 874.48, 308.97 L 874.48, 300.47" />
+    </g><g ewd:figtype="w2w" ewd:code="CA4" ewd:pinno="8" ewd:figID="25">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 939.68,293.92 L 935.43, 298.17 L 931.17, 293.92 L 931.17, 300.47 L 939.68, 300.47 L 939.68, 293.92" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 939.68,291.09 L 935.43, 295.34 L 931.17, 291.09 L 931.17, 297.64 L 939.68, 297.64 L 939.68, 291.09" />
+      <text transform="matrix(1 0 0 1 920.7513 306.3311)" style="font-family:'Arial'; font-size:6px;">8</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 939.68,293.39 L 935.43, 297.64 L 931.17, 293.39" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 939.68,296.22 L 935.43, 300.47 L 931.17, 296.22" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 925.51,300.47 L 945.35, 300.47 L 945.35, 308.97 L 925.51, 308.97 L 925.51, 300.47" />
+    </g><g ewd:figtype="conn" ewd:code="A24,C40" ewd:figID="8">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 807.85,198.42 L 952.43, 198.42 L 952.43, 232.44 L 807.85, 232.44 L 807.85, 198.42" />
+      <g ewd:lineID="10">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 878.74,192.76 C 878.74 189.63 881.28 187.09 884.41 187.09 C 887.54 187.09 890.08 189.63 890.08 192.76 C 890.08 195.89 887.54 198.43 884.41 198.43 C 881.28 198.43 878.74 195.89 878.74 192.76" />
+        <text id="sub10" transform="matrix(1 0 0 1 875.9081 205.7007)" style="font-family:'Arial'; font-size:6px;">CANH</text>
+        <text id="sub11" transform="matrix(1 0 0 1 882.4086 194.3618)" style="font-family:'Arial'; font-size:6px;">A</text>
+        <text id="sub12" transform="matrix(1 0 0 1 873.8452 194.3618)" style="font-family:'Arial'; font-size:6px;">8</text>
+      </g>
+      <g ewd:lineID="13">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 929.76,192.76 C 929.76 189.63 932.30 187.09 935.43 187.09 C 938.56 187.09 941.10 189.63 941.10 192.76 C 941.10 195.89 938.56 198.43 935.43 198.43 C 932.30 198.43 929.76 195.89 929.76 192.76" />
+        <text id="sub13" transform="matrix(1 0 0 1 927.4297 205.7007)" style="font-family:'Arial'; font-size:6px;">CANL</text>
+        <text id="sub14" transform="matrix(1 0 0 1 933.4321 194.3618)" style="font-family:'Arial'; font-size:6px;">A</text>
+        <text id="sub15" transform="matrix(1 0 0 1 921.5317 194.3618)" style="font-family:'Arial'; font-size:6px;">18</text>
+      </g>
+      <g ewd:lineID="38">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 929.76,238.11 C 929.76 234.98 932.30 232.44 935.43 232.44 C 938.56 232.44 941.10 234.98 941.10 238.11 C 941.10 241.24 938.56 243.78 935.43 243.78 C 932.30 243.78 929.76 241.24 929.76 238.11" />
+        <text id="sub7_2_" transform="matrix(1 0 0 1 933.4302 239.7158)" style="font-family:'Arial'; font-size:6px;">A</text>
+        <text id="sub8_2_" transform="matrix(1 0 0 1 921.5297 239.7158)" style="font-family:'Arial'; font-size:6px;">17</text>
+        <text id="sub9" transform="matrix(1 0 0 1 926.9297 228.3784)" style="font-family:'Arial'; font-size:6px;">CANN</text>
+      </g>
+      <g ewd:lineID="40">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 878.74,238.11 C 878.74 234.98 881.28 232.44 884.41 232.44 C 887.54 232.44 890.08 234.98 890.08 238.11 C 890.08 241.24 887.54 243.78 884.41 243.78 C 881.28 243.78 878.74 241.24 878.74 238.11" />
+        <text id="sub4_4_" transform="matrix(1 0 0 1 882.4067 239.7158)" style="font-family:'Arial'; font-size:6px;">A</text>
+        <text id="sub5_2_" transform="matrix(1 0 0 1 873.8432 239.7158)" style="font-family:'Arial'; font-size:6px;">7</text>
+        <text id="sub6_2_" transform="matrix(1 0 0 1 876.0717 228.3784)" style="font-family:'Arial'; font-size:6px;">CANP</text>
+      </g>
+      <g ewd:lineID="42,37">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 819.21,238.11 C 819.21 234.98 821.75 232.44 824.88 232.44 C 828.01 232.44 830.55 234.98 830.55 238.11 C 830.55 241.24 828.01 243.78 824.88 243.78 C 821.75 243.78 819.21 241.24 819.21 238.11" />
+        <text id="sub1_4_" transform="matrix(1 0 0 1 822.8794 239.7158)" style="font-family:'Arial'; font-size:6px;">B</text>
+        <text id="sub2_4_" transform="matrix(1 0 0 1 810.979 239.7158)" style="font-family:'Arial'; font-size:6px;">62</text>
+        <text id="sub3_4_" transform="matrix(1 0 0 1 820.2114 228.3784)" style="font-family:'Arial'; font-size:6px;">LIN</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 967.5107 232.4414)" style="font-family:'Arial'; font-size:6px;">ECM</text>
+        <text transform="matrix(0 -1 1 0 960.4229 232.4414)" style="font-family:'Arial'; font-size:6px;">A24(A), C40(B)</text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="C33" ewd:figID="9">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 867.38,377.01 L 952.43, 377.01 L 952.43, 411.03 L 867.38, 411.03 L 867.38, 377.01" />
+      <g ewd:lineID="39">
+        <text id="sub1_3_" transform="matrix(1 0 0 1 923.7944 372.9458)" style="font-family:'Arial'; font-size:6px;">17</text>
+        <text id="sub8_1_" transform="matrix(1 0 0 1 928.0991 384.2847)" style="font-family:'Arial'; font-size:6px;">CAN-</text>
+      </g>
+      <g ewd:lineID="4">
+        <text id="sub2_3_" transform="matrix(1 0 0 1 923.7944 418.3003)" style="font-family:'Arial'; font-size:6px;">16</text>
+        <text id="sub6_1_" transform="matrix(1 0 0 1 927.4277 406.9624)" style="font-family:'Arial'; font-size:6px;">CANL</text>
+      </g>
+      <g ewd:lineID="41">
+        <text id="sub3_3_" transform="matrix(1 0 0 1 872.7711 372.9458)" style="font-family:'Arial'; font-size:6px;">18</text>
+        <text id="sub7_1_" transform="matrix(1 0 0 1 876.3227 384.2847)" style="font-family:'Arial'; font-size:6px;">CAN+</text>
+      </g>
+      <g ewd:lineID="7">
+        <text id="sub4_3_" transform="matrix(1 0 0 1 872.7711 418.3003)" style="font-family:'Arial'; font-size:6px;">15</text>
+        <text id="sub5_1_" transform="matrix(1 0 0 1 875.9062 406.9624)" style="font-family:'Arial'; font-size:6px;">CANH</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 967.5107 411.0244)" style="font-family:'Arial'; font-size:6px;" ewd:textID="29">Transmission Control ECU</text>
+        <text transform="matrix(0 -1 1 0 960.4229 411.0244)" style="font-family:'Arial'; font-size:6px;">C33</text>
+      </g>
+    </g><g ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="16" ewd:comment="8" ewd:figID="26">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1229.82,128.44 L 1225.56, 124.19 L 1221.31, 128.44 L 1221.31, 121.89 L 1229.82, 121.89 L 1229.82, 128.44" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1229.82,131.27 L 1225.56, 127.02 L 1221.31, 131.27 L 1221.31, 124.72 L 1229.82, 124.72 L 1229.82, 131.27" />
+      <text transform="matrix(1 0 0 1 1238.3213 119.1948)" style="font-family:'Arial'; font-size:6px;">(*8)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1229.82,128.97 L 1225.56, 124.72 L 1221.31, 128.97" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1229.82,126.14 L 1225.56, 121.89 L 1221.31, 126.14" />
+      <text transform="matrix(1 0 0 1 1207.5518 119.2422)" style="font-family:'Arial'; font-size:6px;">16</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1215.64,113.38 L 1235.48, 113.38 L 1235.48, 121.88 L 1215.64, 121.88 L 1215.64, 113.38" />
+    </g><g ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="21" ewd:comment="7" ewd:figID="29">
+      <text transform="matrix(1 0 0 1 1238.3213 110.6919)" style="font-family:'Arial'; font-size:6px;">(*7)</text>
+      <text transform="matrix(1 0 0 1 1207.5518 110.7383)" style="font-family:'Arial'; font-size:6px;">21</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1215.64,104.88 L 1235.48, 104.88 L 1235.48, 113.38 L 1215.64, 113.38 L 1215.64, 104.88" />
+    </g><g ewd:figtype="conn" ewd:code="G72" ewd:figID="11">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1208.57,436.54 L 1293.61, 436.54 L 1293.61, 470.55 L 1208.57, 470.55 L 1208.57, 436.54" />
+      <g ewd:lineID="14,11">
+        <text id="sub1_2_" transform="matrix(1 0 0 1 1218.061 443.811)" style="font-family:'Arial'; font-size:6px;">CA4L</text>
+        <text id="sub3_2_" transform="matrix(1 0 0 1 1213.9326 432.4731)" style="font-family:'Arial'; font-size:6px;">17</text>
+      </g>
+      <g ewd:lineID="15,8">
+        <text id="sub2_2_" transform="matrix(1 0 0 1 1268.5864 443.811)" style="font-family:'Arial'; font-size:6px;">CA4H</text>
+        <text id="sub4_2_" transform="matrix(1 0 0 1 1264.9561 432.4731)" style="font-family:'Arial'; font-size:6px;">18</text>
+      </g>
+      <g ewd:lineID="29">
+        <text id="sub5" transform="matrix(1 0 0 1 1218.0591 466.4868)" style="font-family:'Arial'; font-size:6px;">CA5L</text>
+        <text id="sub7" transform="matrix(1 0 0 1 1213.9287 477.8267)" style="font-family:'Arial'; font-size:6px;">16</text>
+      </g>
+      <g ewd:lineID="35">
+        <text id="sub6" transform="matrix(1 0 0 1 1268.5845 466.4868)" style="font-family:'Arial'; font-size:6px;">CA5H</text>
+        <text id="sub8" transform="matrix(1 0 0 1 1264.9521 477.8267)" style="font-family:'Arial'; font-size:6px;">15</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1308.6675 470.5518)" style="font-family:'Arial'; font-size:6px;" ewd:textID="23">Network <tspan x="0" dy="6">Gateway ECU</tspan></text>
+        <text transform="matrix(0 -1 1 0 1301.5815 470.5518)" style="font-family:'Arial'; font-size:6px;">G72</text>
+      </g>
+    </g><g ewd:figtype="w2w" ewd:code="AG3" ewd:pinno="5" ewd:figID="32">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1110.76,336.44 L 1106.51, 340.69 L 1102.26, 336.44 L 1102.26, 342.99 L 1110.76, 342.99 L 1110.76, 336.44" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1110.76,333.6 L 1106.51, 337.85 L 1102.26, 333.6 L 1102.26, 340.15 L 1110.76, 340.15 L 1110.76, 333.6" />
+      <text transform="matrix(1 0 0 1 1091.835 348.8462)" style="font-family:'Arial'; font-size:6px;">5</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1110.76,335.9 L 1106.51, 340.15 L 1102.26, 335.9" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1110.76,338.74 L 1106.51, 342.99 L 1102.26, 338.74" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1096.59,342.99 L 1116.43, 342.99 L 1116.43, 351.49 L 1096.59, 351.49 L 1096.59, 342.99" />
+    </g><g ewd:figtype="w2w" ewd:code="AG3" ewd:pinno="4" ewd:figID="33">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1161.79,336.44 L 1157.53, 340.69 L 1153.28, 336.44 L 1153.28, 342.99 L 1161.79, 342.99 L 1161.79, 336.44" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1161.79,333.6 L 1157.54, 337.85 L 1153.28, 333.6 L 1153.28, 340.15 L 1161.79, 340.15 L 1161.79, 333.6" />
+      <text transform="matrix(1 0 0 1 1142.8584 348.8462)" style="font-family:'Arial'; font-size:6px;">4</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1161.79,335.9 L 1157.54, 340.15 L 1153.28, 335.9" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1161.79,338.74 L 1157.53, 342.99 L 1153.28, 338.74" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1147.61,342.99 L 1167.45, 342.99 L 1167.45, 351.49 L 1147.61, 351.49 L 1147.61, 342.99" />
+    </g><g ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="20" ewd:figID="34">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1102.26,404.47 L 1106.51, 408.72 L 1110.76, 404.47 L 1110.76, 411.02 L 1102.26, 411.02 L 1102.26, 404.47" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1102.26,401.63 L 1106.51, 405.88 L 1110.76, 401.63 L 1110.76, 408.18 L 1102.26, 408.18 L 1102.26, 401.63" />
+      <text transform="matrix(1 0 0 1 1088.5 416.8765)" style="font-family:'Arial'; font-size:6px;">20</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1102.26,403.93 L 1106.51, 408.18 L 1110.76, 403.93" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1102.26,406.77 L 1106.51, 411.02 L 1110.76, 406.77" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1096.59,411.02 L 1116.43, 411.02 L 1116.43, 419.52 L 1096.59, 419.52 L 1096.59, 411.02" />
+    </g><g ewd:figtype="w2w" ewd:code="CA3" ewd:pinno="7" ewd:figID="35">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1153.28,401.63 L 1157.53, 405.88 L 1161.79, 401.63 L 1161.79, 408.18 L 1153.28, 408.18 L 1153.28, 401.63" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1153.28,404.47 L 1157.53, 408.72 L 1161.79, 404.47 L 1161.79, 411.02 L 1153.28, 411.02 L 1153.28, 404.47" />
+      <text transform="matrix(1 0 0 1 1142.8602 416.8765)" style="font-family:'Arial'; font-size:6px;">7</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1153.28,406.77 L 1157.53, 411.02 L 1161.79, 406.77" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1153.28,403.93 L 1157.53, 408.18 L 1161.79, 403.93" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1147.61,411.02 L 1167.45, 411.02 L 1167.45, 419.52 L 1147.61, 419.52 L 1147.61, 411.02" />
+    </g><g ewd:figtype="conn" ewd:code="G103,G168" ewd:comment="9,10,82,83,84,85" ewd:figID="19">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1219.93,232.41 C 1219.93 229.28 1222.47 226.74 1225.6 226.74 C 1228.73 226.74 1231.27 229.28 1231.27 232.41 C 1231.27 235.54 1228.73 238.08 1225.6 238.08 C 1222.47 238.08 1219.93 235.54 1219.93 232.41" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1270.95,232.41 C 1270.95 229.28 1273.49 226.74 1276.62 226.74 C 1279.75 226.74 1282.29 229.28 1282.29 232.41 C 1282.29 235.54 1279.75 238.08 1276.62 238.08 C 1273.49 238.08 1270.95 235.54 1270.95 232.41" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1219.93,243.75 C 1219.93 240.62 1222.47 238.08 1225.6 238.08 C 1228.73 238.08 1231.27 240.62 1231.27 243.75 C 1231.27 246.88 1228.73 249.42 1225.6 249.42 C 1222.47 249.42 1219.93 246.88 1219.93 243.75" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1270.95,243.75 C 1270.95 240.62 1273.49 238.08 1276.62 238.08 C 1279.75 238.08 1282.29 240.62 1282.29 243.75 C 1282.29 246.88 1279.75 249.42 1276.62 249.42 C 1273.49 249.42 1270.95 246.88 1270.95 243.75" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1100.84,291.98 C 1100.84 288.85 1103.38 286.31 1106.51 286.31 C 1109.64 286.31 1112.18 288.85 1112.18 291.98 C 1112.18 295.11 1109.64 297.65 1106.51 297.65 C 1103.38 297.65 1100.84 295.11 1100.84 291.98" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1270.92,291.98 C 1270.92 288.85 1273.46 286.31 1276.59 286.31 C 1279.72 286.31 1282.26 288.85 1282.26 291.98 C 1282.26 295.11 1279.72 297.65 1276.59 297.65 C 1273.46 297.65 1270.92 295.11 1270.92 291.98" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1100.84,280.64 C 1100.84 277.51 1103.38 274.97 1106.51 274.97 C 1109.64 274.97 1112.18 277.51 1112.18 280.64 C 1112.18 283.77 1109.64 286.31 1106.51 286.31 C 1103.38 286.31 1100.84 283.77 1100.84 280.64" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1270.92,280.64 C 1270.92 277.51 1273.46 274.97 1276.59 274.97 C 1279.72 274.97 1282.26 277.51 1282.26 280.64 C 1282.26 283.77 1279.72 286.31 1276.59 286.31 C 1273.46 286.31 1270.92 283.77 1270.92 280.64" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1219.89,291.98 C 1219.89 288.85 1222.43 286.31 1225.56 286.31 C 1228.69 286.31 1231.23 288.85 1231.23 291.98 C 1231.23 295.11 1228.69 297.65 1225.56 297.65 C 1222.43 297.65 1219.89 295.11 1219.89 291.98" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1219.89,280.64 C 1219.89 277.51 1222.43 274.97 1225.56 274.97 C 1228.69 274.97 1231.23 277.51 1231.23 280.64 C 1231.23 283.77 1228.69 286.31 1225.56 286.31 C 1222.43 286.31 1219.89 283.77 1219.89 280.64" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1151.86,291.98 C 1151.86 288.85 1154.40 286.31 1157.53 286.31 C 1160.66 286.31 1163.20 288.85 1163.20 291.98 C 1163.20 295.11 1160.66 297.65 1157.53 297.65 C 1154.40 297.65 1151.86 295.11 1151.86 291.98" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1151.86,280.64 C 1151.86 277.51 1154.40 274.97 1157.53 274.97 C 1160.66 274.97 1163.20 277.51 1163.20 280.64 C 1163.20 283.77 1160.66 286.31 1157.53 286.31 C 1154.40 286.31 1151.86 283.77 1151.86 280.64" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1225.56,257.95 L 1106.51, 257.95 L 1106.51, 274.96" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1276.58,266.46 L 1157.54, 266.46 L 1157.54, 274.96" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1276.59,274.96 L 1276.59, 249.45" />
+      <text transform="matrix(1 0 0 1 1285.0889 293.5918)" style="font-family:'Arial'; font-size:6px;">(*9 *82 *85)</text>
+      <text transform="matrix(1 0 0 1 1285.0889 282.2539)" style="font-family:'Arial'; font-size:6px;">(*9 *82 *84, *10, *83)</text>
+      <text transform="matrix(1 0 0 1 1285.1182 234.0293)" style="font-family:'Arial'; font-size:6px;">(*9 *82 *85)</text>
+      <text transform="matrix(1 0 0 1 1285.1182 245.3672)" style="font-family:'Arial'; font-size:6px;">(*9 *82 *84, *10, *83)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1225.57,274.96 L 1225.57, 249.45" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1261.56,280.64 L 1231.23, 280.64" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1210.54,280.64 L 1163.2, 280.64" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1142.51,280.64 L 1112.18, 280.64" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1261.56,291.98 L 1231.23, 291.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1210.54,291.98 L 1163.2, 291.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1142.51,291.98 L 1112.18, 291.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1261.6,232.41 L 1231.27, 232.41" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1261.6,243.75 L 1231.27, 243.75" />
+      <text transform="matrix(1 0 0 1 1146.9668 282.252)" style="font-family:'Arial'; font-size:6px;">9</text>
+      <text transform="matrix(1 0 0 1 1155.5298 282.252)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1146.9668 293.5908)" style="font-family:'Arial'; font-size:6px;">9</text>
+      <text transform="matrix(1 0 0 1 1155.5298 293.5908)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1211.6641 282.252)" style="font-family:'Arial'; font-size:6px;">11</text>
+      <text transform="matrix(1 0 0 1 1223.564 282.252)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1211.6641 293.5908)" style="font-family:'Arial'; font-size:6px;">12</text>
+      <text transform="matrix(1 0 0 1 1223.564 293.5908)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1266.0225 282.252)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 1274.5854 282.252)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1092.5996 282.252)" style="font-family:'Arial'; font-size:6px;">19</text>
+      <text transform="matrix(1 0 0 1 1104.4995 282.252)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1266.0225 293.5908)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 1274.5854 293.5908)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1092.5996 293.5908)" style="font-family:'Arial'; font-size:6px;">20</text>
+      <text transform="matrix(1 0 0 1 1104.4995 293.5908)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1266.0527 245.3652)" style="font-family:'Arial'; font-size:6px;">3</text>
+      <text transform="matrix(1 0 0 1 1274.6157 245.3652)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1211.6875 245.3652)" style="font-family:'Arial'; font-size:6px;">13</text>
+      <text transform="matrix(1 0 0 1 1223.5874 245.3652)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1266.0527 234.0274)" style="font-family:'Arial'; font-size:6px;">3</text>
+      <text transform="matrix(1 0 0 1 1274.6157 234.0274)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1211.6875 234.0274)" style="font-family:'Arial'; font-size:6px;">14</text>
+      <text transform="matrix(1 0 0 1 1223.5874 234.0274)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <path d="M 1224.15,257.95 C 1224.15 257.17 1224.79 256.53 1225.57 256.53 C 1226.35 256.53 1226.99 257.17 1226.99 257.95 C 1226.99 258.73 1226.35 259.37 1225.57 259.37 C 1224.79 259.37 1224.15 258.73 1224.15 257.95" />
+      <path d="M 1275.17,266.46 C 1275.17 265.68 1275.81 265.04 1276.59 265.04 C 1277.37 265.04 1278.01 265.68 1278.01 266.46 C 1278.01 267.24 1277.37 267.88 1276.59 267.88 C 1275.81 267.88 1275.17 267.24 1275.17 266.46" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1098.01,249.45 L 1285.10, 249.45 L 1285.10, 274.96 L 1098.01, 274.96 L 1098.01, 249.45" />
+      <g ewd:figtype="title">
+        <text transform="matrix(1 0 0 1 1098.0137 237.564)" style="font-family:'Arial'; font-size:6px;" ewd:textID="25">No. 3 CAN Junction <tspan x="0" dy="6">Connector</tspan></text>
+        <text transform="matrix(1 0 0 1 1098.0137 230.4771)" style="font-family:'Arial'; font-size:6px;">G103(A), G168(B)</text>
+      </g>
+    </g><g ewd:figtype="comment" ewd:code="1" ewd:figID="1026">
+      <text transform="matrix(1 0 0 1 935.4634 608.9272)" style="font-family:'Arial'; font-size:6px;" ewd:textID="1">*1 : w/ Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="2" ewd:figID="1025">
+      <text transform="matrix(1 0 0 1 935.4634 617.4312)" style="font-family:'Arial'; font-size:6px;" ewd:textID="7">*2 : w/o Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="5" ewd:figID="1024">
+      <text transform="matrix(1 0 0 1 935.4634 625.9351)" style="font-family:'Arial'; font-size:6px;">*5 : M20A-FKS</text>
+    </g><g ewd:figtype="comment" ewd:code="8" ewd:figID="1019">
+      <text transform="matrix(1 0 0 1 1100.875 555.0786)" style="font-family:'Arial'; font-size:6px;">*8 : RHD, LHD A/T, LHD CVT</text>
+    </g><g ewd:figtype="comment" ewd:code="6" ewd:figID="1018">
+      <text transform="matrix(1 0 0 1 1100.875 538.0708)" style="font-family:'Arial'; font-size:6px;">*6 : M/T</text>
+    </g><g ewd:figtype="comment" ewd:code="5" ewd:figID="1017">
+      <text transform="matrix(1 0 0 1 1100.875 529.5659)" style="font-family:'Arial'; font-size:6px;">*5 : M20A-FKS</text>
+    </g><g ewd:figtype="comment" ewd:code="2" ewd:figID="1016">
+      <text transform="matrix(1 0 0 1 1100.875 521.0708)" style="font-family:'Arial'; font-size:6px;" ewd:textID="7">*2 : w/o Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="1" ewd:figID="1015">
+      <text transform="matrix(1 0 0 1 1100.875 512.5659)" style="font-family:'Arial'; font-size:6px;" ewd:textID="1">*1 : w/ Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="7" ewd:figID="1014">
+      <text transform="matrix(1 0 0 1 1100.875 546.5747)" style="font-family:'Arial'; font-size:6px;">*7 : LHD M/T</text>
+    </g><g ewd:figtype="comment" ewd:code="10" ewd:figID="1013">
+      <text transform="matrix(1 0 0 1 1100.875 572.0864)" style="font-family:'Arial'; font-size:6px;" ewd:textID="2">*10 : HV Model</text>
+    </g><g ewd:figtype="comment" ewd:code="9" ewd:figID="1012">
+      <text transform="matrix(1 0 0 1 1100.875 563.5825)" style="font-family:'Arial'; font-size:6px;" ewd:textID="14">*9 : Gasoline Model</text>
+    </g><g ewd:figtype="comment" ewd:code="11" ewd:figID="1011">
+      <text transform="matrix(1 0 0 1 1100.875 580.5747)" style="font-family:'Arial'; font-size:6px;">*11 : LHD</text>
+    </g><g ewd:figtype="comment" ewd:code="15" ewd:figID="1010">
+      <text transform="matrix(1 0 0 1 1100.875 597.5825)" style="font-family:'Arial'; font-size:6px;">*15 : A/T, CVT</text>
+    </g><g ewd:figtype="comment" ewd:code="12" ewd:figID="1009">
+      <text transform="matrix(1 0 0 1 1100.875 589.0786)" style="font-family:'Arial'; font-size:6px;">*12 : RHD</text>
+    </g><g ewd:figtype="comment" ewd:code="83" ewd:figID="1008">
+      <text transform="matrix(1 0 0 1 1100.875 614.5933)" style="font-family:'Arial'; font-size:6px;" ewd:textID="11">*83 : TMR Made</text>
+    </g><g ewd:figtype="comment" ewd:code="82" ewd:figID="1007">
+      <text transform="matrix(1 0 0 1 1100.875 606.0894)" style="font-family:'Arial'; font-size:6px;" ewd:textID="10">*82 : Except TMR Made</text>
+    </g><g ewd:figtype="comment" ewd:code="85" ewd:figID="1006">
+      <text transform="matrix(1 0 0 1 1100.875 631.6011)" style="font-family:'Arial'; font-size:6px;" ewd:textID="13">*85 : Dec. 2021 or later</text>
+    </g><g ewd:figtype="comment" ewd:code="84" ewd:figID="1005">
+      <text transform="matrix(1 0 0 1 1100.875 623.0972)" style="font-family:'Arial'; font-size:6px;" ewd:textID="12">*84 : Prior Dec. 2021 </text>
+    </g><g ewd:figtype="comment" ewd:code="95" ewd:figID="1004">
+      <text transform="matrix(1 0 0 1 1100.7578 640.0972)" style="font-family:'Arial'; font-size:6px;" ewd:textID="15">*95 : M/T Except TMR Made <tspan x="0" dy="6">         w/o Stop and Start System </tspan><tspan x="0" dy="6">         Prior Dec. 2021</tspan></text>
+    </g><g ewd:figtype="comment" ewd:code="96" ewd:figID="1003">
+      <text transform="matrix(1 0 0 1 1100.7578 662.7769)" style="font-family:'Arial'; font-size:6px;" ewd:textID="16">*96 : M/T TMR Made</text>
+    </g><g ewd:figtype="comment" ewd:code="97" ewd:figID="1002">
+      <text transform="matrix(1 0 0 1 1100.7578 671.2817)" style="font-family:'Arial'; font-size:6px;" ewd:textID="17">*97 : M/T w/ Stop and Start System</text>
+    </g><g ewd:figtype="comment" ewd:code="109" ewd:figID="1001">
+      <text transform="matrix(1 0 0 1 1100.7607 679.7612)" style="font-family:'Arial'; font-size:6px;" ewd:textID="3">*109 : Except 12.3 Inch TFT Display Type</text>
+    </g><g ewd:figtype="comment" ewd:code="110" ewd:figID="1000">
+      <text transform="matrix(1 0 0 1 1100.7607 688.2661)" style="font-family:'Arial'; font-size:6px;" ewd:textID="4">*110 : 12.3 Inch TFT Display Type</text>
+    </g><text transform="matrix(0 -1 1 0 1221.4995 320.312)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1221.4995 179.9971)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 1076.5542 492.0015)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(1 0 0 1 1079.0532 457.9858)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(1 0 0 1 1078.2227 92.3164)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 1079.0532 75.3086)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 820.8154 285.4663)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 778.2959 285.4663)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 880.3428 268.459)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 931.3662 268.1265)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 880.3428 344.9941)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 931.3662 344.6616)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1102.4849 320.3125)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1153.5083 319.1494)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1102.4849 379.8409)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1153.5083 378.6778)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1113.8228 322.3159)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 1113.8228 381.8443)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(1 0 0 1 1021.311 469.2759)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(1 0 0 1 1076.1699 469.2759)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 942.708 449.8238)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 1164.8462 322.3159)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 1164.8462 381.8443)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(1 0 0 1 1021.311 503.2915)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(1 0 0 1 1076.1699 503.2915)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 891.6846 449.8238)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 1232.8379 403.2922)" style="font-family:'Arial'; font-size:6px;">(*15, *95, *96, *97)</text><text transform="matrix(0 -1 1 0 1232.8379 202.1817)" style="font-family:'Arial'; font-size:6px;">(*15, *95, *96, *97)</text><text transform="matrix(0 -1 1 0 832.1572 288.2491)" style="font-family:'Arial'; font-size:6px;">(*2)</text><text transform="matrix(0 -1 1 0 942.708 271.2412)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 942.708 347.7769)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 891.6846 271.2412)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 891.6846 347.7769)" style="font-family:'Arial'; font-size:6px;">(*5)</text><text transform="matrix(0 -1 1 0 789.6377 288.2491)" style="font-family:'Arial'; font-size:6px;">(*1)</text><text transform="matrix(0 -1 1 0 880.3428 166.4116)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 931.3662 167.2422)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 880.3428 449.5415)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 931.3662 447.0425)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(1 0 0 1 1024.2277 457.901)" style="font-family:'Arial'; font-size:5.9px;">P</text><text transform="matrix(1 0 0 1 1021.7703 491.9166)" style="font-family:'Arial'; font-size:5.9px;">GR</text><text transform="matrix(1 0 0 1 1024.2277 75.2238)" style="font-family:'Arial'; font-size:5.9px;">B</text><text transform="matrix(1 0 0 1 1023.4109 92.2316)" style="font-family:'Arial'; font-size:5.9px;">W</text><text transform="matrix(0 -1 1 0 1221.4995 379.8379)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1221.4995 515.9024)" style="font-family:'Arial'; font-size:6px;">W</text></g>
+<g class="layer">
+  
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  
+<g ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="15" ewd:comment="8" ewd:figID="27">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1280.84,128.44 L 1276.59, 124.19 L 1272.33, 128.44 L 1272.33, 121.89 L 1280.84, 121.89 L 1280.84, 128.44" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1280.84,131.27 L 1276.59, 127.02 L 1272.33, 131.27 L 1272.33, 124.72 L 1280.84, 124.72 L 1280.84, 131.27" />
+      <text transform="matrix(1 0 0 1 1289.3447 119.1948)" style="font-family:'Arial'; font-size:6px;">(*8)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1280.84,128.97 L 1276.59, 124.72 L 1272.33, 128.97" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1280.84,126.14 L 1276.59, 121.89 L 1272.33, 126.14" />
+      <text transform="matrix(1 0 0 1 1258.5752 119.2422)" style="font-family:'Arial'; font-size:6px;">15</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1266.67,113.38 L 1286.51, 113.38 L 1286.51, 121.88 L 1266.67, 121.88 L 1266.67, 113.38" />
+    </g><g ewd:figtype="w2w" ewd:code="AG1" ewd:pinno="10" ewd:comment="7" ewd:figID="28">
+      <text transform="matrix(1 0 0 1 1289.3447 110.6919)" style="font-family:'Arial'; font-size:6px;">(*7)</text>
+      <text transform="matrix(1 0 0 1 1258.5752 110.7383)" style="font-family:'Arial'; font-size:6px;">10</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1266.67,104.88 L 1286.51, 104.88 L 1286.51, 113.38 L 1266.67, 113.38 L 1266.67, 104.88" />
+    </g><g ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="16" ewd:figID="30">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1450.92,361.95 L 1446.67, 366.2 L 1442.42, 361.95 L 1442.42, 368.5 L 1450.92, 368.5 L 1450.92, 361.95" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1450.92,359.12 L 1446.67, 363.37 L 1442.42, 359.12 L 1442.42, 365.67 L 1450.92, 365.67 L 1450.92, 359.12" />
+      <text transform="matrix(1 0 0 1 1428.6553 374.3599)" style="font-family:'Arial'; font-size:6px;">16</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1450.92,361.42 L 1446.67, 365.67 L 1442.42, 361.42" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1450.92,364.25 L 1446.67, 368.5 L 1442.42, 364.25" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1436.75,368.5 L 1456.59, 368.5 L 1456.59, 377.00 L 1436.75, 377.00 L 1436.75, 368.5" />
+    </g><g ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="15" ewd:figID="31">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1501.94,361.95 L 1497.69, 366.2 L 1493.44, 361.95 L 1493.44, 368.5 L 1501.94, 368.5 L 1501.94, 361.95" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1501.94,359.12 L 1497.69, 363.37 L 1493.44, 359.12 L 1493.44, 365.67 L 1501.94, 365.67 L 1501.94, 359.12" />
+      <text transform="matrix(1 0 0 1 1479.6787 374.3599)" style="font-family:'Arial'; font-size:6px;">15</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1501.94,361.42 L 1497.69, 365.67 L 1493.44, 361.42" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1501.94,364.25 L 1497.69, 368.5 L 1493.44, 364.25" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1487.77,368.5 L 1507.61, 368.5 L 1507.61, 377.00 L 1487.77, 377.00 L 1487.77, 368.5" />
+    </g><g ewd:figtype="conn" ewd:code="G105" ewd:figID="12">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1497.69,572.6 L 1497.69, 589.61" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1446.67,572.6 L 1446.67, 589.61" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.4173;" d="M 1438.16,572.6 L 1506.19, 572.6 L 1506.19, 589.61 L 1438.16, 589.61 L 1438.16, 572.6" />
+      <text transform="matrix(1 0 0 1 1486.624 568.5327)" style="font-family:'Arial'; font-size:6px;">20</text>
+      <text transform="matrix(1 0 0 1 1438.9375 568.5327)" style="font-family:'Arial'; font-size:6px;">9</text>
+      <text transform="matrix(1 0 0 1 1486.624 596.8794)" style="font-family:'Arial'; font-size:6px;">22</text>
+      <text transform="matrix(1 0 0 1 1435.6006 596.8794)" style="font-family:'Arial'; font-size:6px;">11</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1521.2651 589.6055)" style="font-family:'Arial'; font-size:6px;" ewd:textID="26">No. 5 CAN <tspan x="0" dy="6">Junction </tspan><tspan x="0" dy="6">Connector</tspan></text>
+        <text transform="matrix(0 -1 1 0 1514.1792 589.6055)" style="font-family:'Arial'; font-size:6px;">G105</text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="G96" ewd:figID="13">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1497.69,453.54 L 1497.69, 470.55" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1446.67,453.54 L 1446.67, 470.55" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.4173;" d="M 1438.16,453.54 L 1506.19, 453.54 L 1506.19, 470.55 L 1438.16, 470.55 L 1438.16, 453.54" />
+      <text transform="matrix(1 0 0 1 1486.624 449.4771)" style="font-family:'Arial'; font-size:6px;">12</text>
+      <text transform="matrix(1 0 0 1 1486.624 477.8237)" style="font-family:'Arial'; font-size:6px;">14</text>
+      <text transform="matrix(1 0 0 1 1438.9375 449.4771)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 1438.9375 477.8237)" style="font-family:'Arial'; font-size:6px;">3</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1521.2651 470.5498)" style="font-family:'Arial'; font-size:6px;" ewd:textID="24">No. 1 CAN <tspan x="0" dy="6">Junction </tspan><tspan x="0" dy="6">Connector</tspan></text>
+        <text transform="matrix(0 -1 1 0 1514.1792 470.5498)" style="font-family:'Arial'; font-size:6px;">G96</text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="N52" ewd:figID="14">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1497.69,249.45 L 1497.69, 266.45" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1446.67,249.45 L 1446.67, 266.45" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.4173;" d="M 1438.16,249.45 L 1506.19, 249.45 L 1506.19, 266.46 L 1438.16, 266.46 L 1438.16, 249.45" />
+      <text transform="matrix(1 0 0 1 1489.9609 245.3809)" style="font-family:'Arial'; font-size:6px;">8</text>
+      <text transform="matrix(1 0 0 1 1489.9609 273.728)" style="font-family:'Arial'; font-size:6px;">7</text>
+      <text transform="matrix(1 0 0 1 1438.9375 245.3809)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 1438.9375 273.728)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1521.2651 266.4541)" style="font-family:'Arial'; font-size:6px;" ewd:textID="27">No. 7 CAN <tspan x="0" dy="6">Junction </tspan><tspan x="0" dy="6">Connector</tspan></text>
+        <text transform="matrix(0 -1 1 0 1514.1792 266.4541)" style="font-family:'Arial'; font-size:6px;">N52</text>
+      </g>
+    </g><g ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="18" ewd:figID="36">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1450.92,153.95 L 1446.67, 149.7 L 1442.42, 153.95 L 1442.42, 147.4 L 1450.92, 147.4 L 1450.92, 153.95" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1450.92,156.78 L 1446.67, 152.53 L 1442.42, 156.78 L 1442.42, 150.23 L 1450.92, 150.23 L 1450.92, 156.78" />
+      <text transform="matrix(1 0 0 1 1428.6571 144.7505)" style="font-family:'Arial'; font-size:6px;">18</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1450.92,154.48 L 1446.67, 150.23 L 1442.42, 154.48" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1450.92,151.65 L 1446.67, 147.4 L 1442.42, 151.65" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1436.75,138.89 L 1456.59, 138.89 L 1456.59, 147.39 L 1436.75, 147.39 L 1436.75, 138.89" />
+    </g><g ewd:figtype="w2w" ewd:code="GN4" ewd:pinno="17" ewd:figID="37">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1501.94,153.95 L 1497.69, 149.7 L 1493.44, 153.95 L 1493.44, 147.4 L 1501.94, 147.4 L 1501.94, 153.95" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1501.94,156.78 L 1497.69, 152.53 L 1493.44, 156.78 L 1493.44, 150.23 L 1501.94, 150.23 L 1501.94, 156.78" />
+      <text transform="matrix(1 0 0 1 1479.6807 144.7505)" style="font-family:'Arial'; font-size:6px;">17</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1501.94,154.48 L 1497.69, 150.23 L 1493.44, 154.48" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1501.94,151.65 L 1497.69, 147.4 L 1493.44, 151.65" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1487.77,138.89 L 1507.61, 138.89 L 1507.61, 147.39 L 1487.77, 147.39 L 1487.77, 138.89" />
+    </g><g ewd:figtype="conn" ewd:code="G18,G180,G181" ewd:comment="109,110" ewd:figID="18">
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1645.09,286.3 C 1645.09 283.17 1647.63 280.63 1650.76 280.63 C 1653.89 280.63 1656.43 283.17 1656.43 286.3 C 1656.43 289.43 1653.89 291.97 1650.76 291.97 C 1647.63 291.97 1645.09 289.43 1645.09 286.3" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1687.61,286.3 C 1687.61 283.17 1690.15 280.63 1693.28 280.63 C 1696.41 280.63 1698.95 283.17 1698.95 286.3 C 1698.95 289.43 1696.41 291.97 1693.28 291.97 C 1690.15 291.97 1687.61 289.43 1687.61 286.3" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1942.76,286.3 C 1942.76 283.17 1945.30 280.63 1948.43 280.63 C 1951.56 280.63 1954.10 283.17 1954.10 286.3 C 1954.10 289.43 1951.56 291.97 1948.43 291.97 C 1945.30 291.97 1942.76 289.43 1942.76 286.3" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 2010.79,286.3 C 2010.79 283.17 2013.33 280.63 2016.46 280.63 C 2019.59 280.63 2022.13 283.17 2022.13 286.3 C 2022.13 289.43 2019.59 291.97 2016.46 291.97 C 2013.33 291.97 2010.79 289.43 2010.79 286.3" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 2010.76,484.72 C 2010.76 481.59 2013.30 479.05 2016.43 479.05 C 2019.56 479.05 2022.10 481.59 2022.10 484.72 C 2022.10 487.85 2019.56 490.39 2016.43 490.39 C 2013.30 490.39 2010.76 487.85 2010.76 484.72" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1959.74,484.72 C 1959.74 481.59 1962.28 479.05 1965.41 479.05 C 1968.54 479.05 1971.08 481.59 1971.08 484.72 C 1971.08 487.85 1968.54 490.39 1965.41 490.39 C 1962.28 490.39 1959.74 487.85 1959.74 484.72" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1942.76,274.95 C 1942.76 271.82 1945.30 269.28 1948.43 269.28 C 1951.56 269.28 1954.10 271.82 1954.10 274.95 C 1954.10 278.08 1951.56 280.62 1948.43 280.62 C 1945.30 280.62 1942.76 278.08 1942.76 274.95" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 2010.79,274.95 C 2010.79 271.82 2013.33 269.28 2016.46 269.28 C 2019.59 269.28 2022.13 271.82 2022.13 274.95 C 2022.13 278.08 2019.59 280.62 2016.46 280.62 C 2013.33 280.62 2010.79 278.08 2010.79 274.95" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1645.12,274.95 C 1645.12 271.82 1647.66 269.28 1650.79 269.28 C 1653.92 269.28 1656.46 271.82 1656.46 274.95 C 1656.46 278.08 1653.92 280.62 1650.79 280.62 C 1647.66 280.62 1645.12 278.08 1645.12 274.95" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1687.64,274.95 C 1687.64 271.82 1690.18 269.28 1693.31 269.28 C 1696.44 269.28 1698.98 271.82 1698.98 274.95 C 1698.98 278.08 1696.44 280.62 1693.31 280.62 C 1690.18 280.62 1687.64 278.08 1687.64 274.95" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 2010.78,496.08 C 2010.78 492.95 2013.32 490.41 2016.45 490.41 C 2019.58 490.41 2022.12 492.95 2022.12 496.08 C 2022.12 499.21 2019.58 501.75 2016.45 501.75 C 2013.32 501.75 2010.78 499.21 2010.78 496.08" />
+      <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1959.73,496.08 C 1959.73 492.95 1962.27 490.41 1965.4 490.41 C 1968.53 490.41 1971.07 492.95 1971.07 496.08 C 1971.07 499.21 1968.53 501.75 1965.4 501.75 C 1962.27 501.75 1959.73 499.21 1959.73 496.08" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 2002.13,484.75 L 1971.08, 484.75" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 2002.14,496.08 L 1971.07, 496.08" />
+      <text transform="matrix(1 0 0 1 2024.9521 497.6831)" style="font-family:'Arial'; font-size:6px;">(*110)</text>
+      <text transform="matrix(1 0 0 1 2024.9521 486.3452)" style="font-family:'Arial'; font-size:6px;">(*109)</text>
+      <text transform="matrix(1 0 0 1 1701.7344 287.8887)" style="font-family:'Arial'; font-size:6px;">(*109)</text>
+      <text transform="matrix(1 0 0 1 1701.8057 276.5488)" style="font-family:'Arial'; font-size:6px;">(*110)</text>
+      <text transform="matrix(1 0 0 1 2024.8779 287.8867)" style="font-family:'Arial'; font-size:6px;">(*109)</text>
+      <text transform="matrix(1 0 0 1 2024.9561 276.5488)" style="font-family:'Arial'; font-size:6px;">(*110)</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1678.99,274.94 L 1656.46, 274.94" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 1679.01,286.28 L 1656.43, 286.28" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 2002.14,274.94 L 1954.1, 274.94" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;stroke-dasharray:4,2;" d="M 2002.16,286.28 L 1954.1, 286.28" />
+      <text transform="matrix(1 0 0 1 1954.8262 497.6851)" style="font-family:'Arial'; font-size:6px;">1</text>
+      <text transform="matrix(1 0 0 1 1963.2241 497.6851)" style="font-family:'Arial'; font-size:6px;">D</text>
+      <text transform="matrix(1 0 0 1 2005.8828 497.6851)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 2014.2808 497.6851)" style="font-family:'Arial'; font-size:6px;">D</text>
+      <text transform="matrix(1 0 0 1 1679.3975 276.5488)" style="font-family:'Arial'; font-size:6px;">31</text>
+      <text transform="matrix(1 0 0 1 1691.1323 276.5488)" style="font-family:'Arial'; font-size:6px;">C</text>
+      <text transform="matrix(1 0 0 1 1636.877 276.5488)" style="font-family:'Arial'; font-size:6px;">14</text>
+      <text transform="matrix(1 0 0 1 1648.6147 276.5503)" style="font-family:'Arial'; font-size:6px;">C</text>
+      <text transform="matrix(1 0 0 1 2005.8848 276.5488)" style="font-family:'Arial'; font-size:6px;">5</text>
+      <text transform="matrix(1 0 0 1 2014.2827 276.5488)" style="font-family:'Arial'; font-size:6px;">D</text>
+      <text transform="matrix(1 0 0 1 1937.8545 276.5488)" style="font-family:'Arial'; font-size:6px;">6</text>
+      <text transform="matrix(1 0 0 1 1946.2554 276.5503)" style="font-family:'Arial'; font-size:6px;">D</text>
+      <text transform="matrix(1 0 0 1 1951.5078 486.3296)" style="font-family:'Arial'; font-size:6px;">19</text>
+      <text transform="matrix(1 0 0 1 1963.4082 486.3296)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 2002.5313 486.3296)" style="font-family:'Arial'; font-size:6px;">23</text>
+      <text transform="matrix(1 0 0 1 2014.4316 486.3296)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 2002.5605 287.9053)" style="font-family:'Arial'; font-size:6px;">22</text>
+      <text transform="matrix(1 0 0 1 2014.4609 287.9053)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1934.5293 287.9053)" style="font-family:'Arial'; font-size:6px;">38</text>
+      <text transform="matrix(1 0 0 1 1946.4297 287.9053)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1642.26,325.98 L 1701.79, 325.98 L 1701.79, 342.99 L 1642.26, 342.99 L 1642.26, 325.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1693.28,291.97 L 1693.28, 325.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1650.76,291.97 L 1650.76, 325.98" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1633.76,291.97 L 2033.44, 291.97 L 2033.44, 479.06 L 1633.76, 479.06 L 1633.76, 291.97" />
+      <text transform="matrix(1 0 0 1 1961.4092 474.9917)" style="font-family:'Arial'; font-size:6px;">EP</text>
+      <text transform="matrix(1 0 0 1 2012.4326 474.9917)" style="font-family:'Arial'; font-size:6px;">ES</text>
+      <text transform="matrix(1 0 0 1 1943.5127 299.2441)" style="font-family:'Arial'; font-size:6px;">IG+</text>
+      <text transform="matrix(1 0 0 1 2014.4619 299.2441)" style="font-family:'Arial'; font-size:6px;">B</text>
+      <text transform="matrix(1 0 0 1 1661.3545 336.0928)" style="font-family:'Arial'; font-size:6px;">CAN I/F</text>
+      <text transform="matrix(1 0 0 1 1682.7178 287.9038)" style="font-family:'Arial'; font-size:6px;">9</text>
+      <text transform="matrix(1 0 0 1 1691.2811 287.9038)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1636.8613 287.9038)" style="font-family:'Arial'; font-size:6px;">25</text>
+      <text transform="matrix(1 0 0 1 1648.7617 287.9038)" style="font-family:'Arial'; font-size:6px;">A</text>
+      <text transform="matrix(1 0 0 1 1694.6992 299.2427)" style="font-family:'Arial'; font-size:6px;">CANH</text>
+      <text transform="matrix(1 0 0 1 1652.1797 299.2427)" style="font-family:'Arial'; font-size:6px;">CANL</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(1 0 0 1 1633.7539 494.1245)" style="font-family:'Arial'; font-size:6px;" ewd:textID="20">Combination Meter Assembly</text>
+        <text transform="matrix(1 0 0 1 1633.7539 487.0376)" style="font-family:'Arial'; font-size:6px;">G18(A), G180(C), G181(D)</text>
+      </g>
+    </g><text transform="matrix(0 -1 1 0 1272.5229 321.4824)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 1272.5229 179.499)" style="font-family:'Arial'; font-size:6px;">G</text><text transform="matrix(0 -1 1 0 1493.6284 626.4531)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1442.605 627.6235)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 1493.6284 531.7471)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1442.605 532.9102)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1493.6284 413.8555)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1442.605 413.0249)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 1493.6284 218.2627)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1442.605 219.4331)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 1689.2192 225.9361)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 1646.6997 226.7666)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1493.6284 303.3022)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1442.605 302.4717)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 1323.3809 134.8037)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 1322.2104 330.3833)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 1283.8618 403.2922)" style="font-family:'Arial'; font-size:6px;">(*15, *95, *96, *97)</text><text transform="matrix(0 -1 1 0 1283.8618 202.1814)" style="font-family:'Arial'; font-size:6px;">(*15, *95, *96, *97)</text><text transform="matrix(1 0 0 1 1308.4504 341.731)" style="font-family:'Arial'; font-size:6px;">(*2 *6 *82 *85)</text><text transform="matrix(1 0 0 1 1308.4504 146.1402)" style="font-family:'Arial'; font-size:6px;">(*2 *6 *82 *85)</text><text transform="matrix(0 -1 1 0 1272.5229 381.0083)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 1272.5229 517.0728)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(1 0 0 1 1606.2925 75.3052)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 1555.269 75.3052)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 1605.4619 92.313)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 1554.4385 92.313)" style="font-family:'Arial'; font-size:6px;">W</text></g>
+<g class="layer">
+  
+  <defs>
+    <font horiz-adv-x="1229">
+      <font-face font-family="Svg Symbol" units-per-em="2048" panose-1="5 5 1 2 1 7 6 2 5 7" ascent="2059" descent="450" alphabetic="0" />
+      <missing-glyph d="M 103,0 l 0,1280 1024,0 0,-1280 -1024,0 z m 32,32 l 960,0 0,1216 -960,0 0,-1216 z" />
+      
+    </font>
+  </defs>
+  
+<g ewd:figtype="jb" ewd:code="4" ewd:figID="1">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 2016.46,102.05 L 2016.46, 87.88" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 2016.46,87.88 L 2016.46, 80.79" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1948.43,102.05 L 1948.43, 87.88" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 1948.43,87.88 L 1948.43, 80.79" />
+      <path d="M 1948.43,102.05 L 1951.26, 99.21 L 1951.26, 96.38 L 1948.43, 99.21 L 1945.59, 96.38 L 1945.59, 99.21 L 1948.43, 102.05" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 1952.68,113.39 C 1955.81 113.39 1958.35 110.85 1958.35 107.72 L 1958.35, 107.72 C 1958.35 104.59 1955.81 102.05 1952.68 102.05 L 1944.18, 102.05 C 1941.05 102.05 1938.51 104.59 1938.51 107.72 L 1938.51, 107.72 C 1938.51 110.85 1941.05 113.39 1944.18 113.39 L 1952.68, 113.39" />
+      <text transform="matrix(1 0 0 1 1944.5928 109.3237)" style="font-family:'Arial'; font-size:6px;">4D</text>
+      <text transform="matrix(1 0 0 1 1930.416 109.3237)" style="font-family:'Arial'; font-size:6px;">32</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1947.01,79.37 C 1947.01 78.59 1947.65 77.95 1948.43 77.95 C 1949.21 77.95 1949.85 78.59 1949.85 79.37 C 1949.85 80.15 1949.21 80.79 1948.43 80.79 C 1947.65 80.79 1947.01 80.15 1947.01 79.37" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1947.01,53.86 C 1947.01 53.08 1947.65 52.44 1948.43 52.44 C 1949.21 52.44 1949.85 53.08 1949.85 53.86 C 1949.85 54.64 1949.21 55.28 1948.43 55.28 C 1947.65 55.28 1947.01 54.64 1947.01 53.86" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1947.42,54.86 C 1947.42 54.86 1941.35 59.54 1948.42 66.61 C 1955.49 73.68 1949.42 78.36 1949.42 78.36" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1935.67,45.36 L 1961.18, 45.36 L 1961.18, 87.88 L 1935.67, 87.88 L 1935.67, 45.36" />
+      <text transform="matrix(1 0 0 1 1940.1299 95.1514)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 1943.2622 41.292)" style="font-family:'Arial'; font-size:6px;">(IG)</text>
+      <text transform="matrix(1 0 0 1 1964.0176 61.1353)" style="font-family:'Arial'; font-size:6px;">5A<tspan x="0" dy="6">METER- </tspan><tspan x="0" dy="6">IG2</tspan></text>
+      <path d="M 2016.46,102.05 L 2019.29, 99.21 L 2019.29, 96.38 L 2016.46, 99.21 L 2013.62, 96.38 L 2013.62, 99.21 L 2016.46, 102.05" style="stroke-linecap:round;stroke-linejoin:round;" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;" d="M 2020.71,113.39 C 2023.84 113.39 2026.38 110.85 2026.38 107.72 L 2026.38, 107.72 C 2026.38 104.59 2023.84 102.05 2020.71 102.05 L 2012.21, 102.05 C 2009.08 102.05 2006.54 104.59 2006.54 107.72 L 2006.54, 107.72 C 2006.54 110.85 2009.08 113.39 2012.21 113.39 L 2020.71, 113.39" />
+      <text transform="matrix(1 0 0 1 2012.624 109.3237)" style="font-family:'Arial'; font-size:6px;">4D</text>
+      <text transform="matrix(1 0 0 1 1998.4473 109.3237)" style="font-family:'Arial'; font-size:6px;">22</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2015.04,79.37 C 2015.04 78.59 2015.68 77.95 2016.46 77.95 C 2017.24 77.95 2017.88 78.59 2017.88 79.37 C 2017.88 80.15 2017.24 80.79 2016.46 80.79 C 2015.68 80.79 2015.04 80.15 2015.04 79.37" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2015.04,53.86 C 2015.04 53.08 2015.68 52.44 2016.46 52.44 C 2017.24 52.44 2017.88 53.08 2017.88 53.86 C 2017.88 54.64 2017.24 55.28 2016.46 55.28 C 2015.68 55.28 2015.04 54.64 2015.04 53.86" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 2015.46,54.86 C 2015.46 54.86 2009.39 59.54 2016.46 66.61 C 2023.53 73.68 2017.46 78.36 2017.46 78.36" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 2003.7,45.36 L 2029.21, 45.36 L 2029.21, 87.88 L 2003.7, 87.88 L 2003.7, 45.36" />
+      <text transform="matrix(1 0 0 1 2008.1611 95.1514)" style="font-family:'Arial'; font-size:6px;">2</text>
+      <text transform="matrix(1 0 0 1 2008.626 41.292)" style="font-family:'Arial'; font-size:6px;">(BAT)</text>
+      <text transform="matrix(1 0 0 1 2032.0488 61.1353)" style="font-family:'Arial'; font-size:6px;">10A<tspan x="0" dy="6">ECU-DCC  </tspan><tspan x="0" dy="6">NO.2</tspan></text>
+    </g><g ewd:figtype="conn" ewd:code="G62" ewd:figID="15">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1837.82,45.36 L 1854.83, 45.36 L 1854.83, 79.38 L 1837.82, 79.38 L 1837.82, 45.36" />
+      <g ewd:lineID="22">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1840.65,85.04 C 1840.65 81.91 1843.19 79.37 1846.32 79.37 C 1849.45 79.37 1851.99 81.91 1851.99 85.04 C 1851.99 88.17 1849.45 90.71 1846.32 90.71 C 1843.19 90.71 1840.65 88.17 1840.65 85.04" />
+        <text id="sub1_1_" transform="matrix(0 -1 1 0 1847.9302 77.9546)" style="font-family:'Arial'; font-size:6px;">IG12</text>
+        <text id="sub2_1_" transform="matrix(1 0 0 1 1844.1572 86.6465)" style="font-family:'Arial'; font-size:6px;">D</text>
+        <text id="sub3_1_" transform="matrix(1 0 0 1 1832.4229 86.6465)" style="font-family:'Arial'; font-size:6px;">10</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1869.8989 79.3716)" style="font-family:'Arial'; font-size:6px;" ewd:textID="21">Engine Stop <tspan x="0" dy="6">and Start ECU</tspan></text>
+        <text transform="matrix(0 -1 1 0 1862.812 79.3716)" style="font-family:'Arial'; font-size:6px;">G62(D)</text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="A32" ewd:figID="16">
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 1769.79,45.36 L 1786.80, 45.36 L 1786.80, 79.38 L 1769.79, 79.38 L 1769.79, 45.36" />
+      <g ewd:lineID="21">
+        <path style="fill:#FFFFFF;stroke:#000000;stroke-width:0.85;" d="M 1772.62,85.04 C 1772.62 81.91 1775.16 79.37 1778.29 79.37 C 1781.42 79.37 1783.96 81.91 1783.96 85.04 C 1783.96 88.17 1781.42 90.71 1778.29 90.71 C 1775.16 90.71 1772.62 88.17 1772.62 85.04" />
+        <text id="sub1" transform="matrix(0 -1 1 0 1779.8989 77.9546)" style="font-family:'Arial'; font-size:6px;">IG12</text>
+        <text id="sub2" transform="matrix(1 0 0 1 1776.2915 86.6465)" style="font-family:'Arial'; font-size:6px;">A</text>
+        <text id="sub3" transform="matrix(1 0 0 1 1764.3916 86.6465)" style="font-family:'Arial'; font-size:6px;">10</text>
+      </g>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 1801.8677 79.3716)" style="font-family:'Arial'; font-size:6px;" ewd:textID="21">Engine Stop <tspan x="0" dy="6">and Start ECU</tspan></text>
+        <text transform="matrix(0 -1 1 0 1794.7808 79.3716)" style="font-family:'Arial'; font-size:6px;">A32(A)</text>
+      </g>
+    </g><g ewd:figtype="conn" ewd:code="G92" ewd:figID="17">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;stroke-miterlimit:10;" d="M 2016.46,223.94 L 2016.46, 206.93" />
+      <path style="fill:none;stroke:#000000;stroke-width:1.417;" d="M 2007.96,206.93 L 2024.97, 206.93 L 2024.97, 223.94 L 2007.96, 223.94 L 2007.96, 206.93" />
+      <text transform="matrix(1 0 0 1 2004.8281 231.2129)" style="font-family:'Arial'; font-size:6px;">17</text>
+      <text transform="matrix(1 0 0 1 2004.8281 202.8662)" style="font-family:'Arial'; font-size:6px;">22</text>
+      <g ewd:figtype="title">
+        <text transform="matrix(0 -1 1 0 2040.0366 223.938)" style="font-family:'Arial'; font-size:6px;" ewd:textID="28">No. 9 Junction <tspan x="0" dy="6">Connector</tspan></text>
+        <text transform="matrix(0 -1 1 0 2032.9497 223.938)" style="font-family:'Arial'; font-size:6px;">G92</text>
+      </g>
+    </g><g ewd:figtype="w2w" ewd:code="GA3" ewd:pinno="3" ewd:figID="38">
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1782.6,191.87 L 1778.35, 196.13 L 1774.1, 191.87 L 1774.1, 198.43 L 1782.6, 198.43 L 1782.6, 191.87" />
+      <path style="fill:#FFFFFF;stroke:#FFFFFF;stroke-width:0;stroke-linecap:round;stroke-linejoin:round;" d="M 1782.6,189.04 L 1778.35, 193.29 L 1774.1, 189.04 L 1774.1, 195.59 L 1782.6, 195.59 L 1782.6, 189.04" />
+      <text transform="matrix(1 0 0 1 1763.6748 204.2827)" style="font-family:'Arial'; font-size:6px;">3</text>
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1782.6,191.34 L 1778.35, 195.59 L 1774.1, 191.34" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1782.6,194.17 L 1778.35, 198.43 L 1774.1, 194.17" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 1768.43,198.43 L 1788.27, 198.43 L 1788.27, 206.93 L 1768.43, 206.93 L 1768.43, 198.43" />
+    </g><g ewd:figtype="gp" ewd:code="GD" ewd:figID="39">
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2007.93,711.5 L 2024.94, 711.5" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2010.76,714.33 L 2022.1, 714.33" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2013.6,717.17 L 2019.27, 717.17" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2015.02,720 L 2017.85, 720" />
+      <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2016.44,708.66 L 2016.44, 711.5" />
+    </g><text transform="matrix(0 -1 1 0 1944.3667 225.6069)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1842.3198 225.9395)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 1774.2886 225.6069)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1774.2886 150.2349)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2012.3979 259.9551)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 2012.3979 158.0732)" style="font-family:'Arial'; font-size:6px;">R</text><text transform="matrix(0 -1 1 0 2012.3716 527.4073)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 1961.3481 527.4073)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 1785.6284 234.1106)" style="font-family:'Arial'; font-size:6px;">(*1 *11)</text><text transform="matrix(0 -1 1 0 1785.6284 157.575)" style="font-family:'Arial'; font-size:6px;">(*1 *11)</text><text transform="matrix(0 -1 1 0 1853.6597 234.1106)" style="font-family:'Arial'; font-size:6px;">(*1 *12)</text><text transform="matrix(0 -1 1 0 1955.7065 228.7725)" style="font-family:'Arial'; font-size:6px;">(*2)</text><text transform="matrix(0 -1 1 0 2012.3716 663.4727)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 1961.3481 663.4727)" style="font-family:'Arial'; font-size:6px;">W-B</text></g>
+</svg></div></div>
+<div class="bottombar">
+  <span id="selHint">Ctrl/Shift+клик — мультивыбор</span>
+  <button id="btnDetail" disabled onclick="openDetail()">Component Detail</button>
+</div>
+<div class="modal" id="detailModal" style="display:none" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-content">
+    <div class="modal-head"><span id="detailTitle">Component Detail</span><button class="x" onclick="closeDetail()">&times;</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+<script>var CONNECT={"G103": [{"pin": "19", "color": "W", "commtxt": "(*5)", "dest": "AG3", "destpin": "5"}, {"pin": "9", "color": "L", "commtxt": "(*5)", "dest": "AG3", "destpin": "4"}, {"pin": "3", "color": "G", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "10"}, {"pin": "3", "color": "G", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "15"}, {"pin": "13", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "16"}, {"pin": "13", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "21"}], "G168": [{"pin": "20", "color": "W", "commtxt": "(*5)", "dest": "AG3", "destpin": "5"}, {"pin": "9", "color": "L", "commtxt": "(*5)", "dest": "AG3", "destpin": "4"}, {"pin": "3", "color": "G", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "10"}, {"pin": "3", "color": "G", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "15"}, {"pin": "14", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "16"}, {"pin": "14", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "AG1", "destpin": "21"}], "AG3": [{"pin": "5", "color": "W", "commtxt": "(*5)", "dest": "CA3", "destpin": "20"}, {"pin": "4", "color": "L", "commtxt": "(*5)", "dest": "CA3", "destpin": "7"}], "CA3": [{"pin": "20", "color": "P", "commtxt": "(*5)", "dest": "C33", "destpin": "16"}, {"pin": "7", "color": "GR", "commtxt": "(*5)", "dest": "C33", "destpin": "15"}, {"pin": "16", "color": "B", "commtxt": "(*1)", "dest": "SP20", "destpin": ""}], "G72": [{"pin": "18", "color": "SB", "commtxt": "(*15, *95, *96, *97)", "dest": "G103", "destpin": "1"}, {"pin": "18", "color": "SB", "commtxt": "(*15, *95, *96, *97)", "dest": "G168", "destpin": "1"}, {"pin": "17", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "G103", "destpin": "11"}, {"pin": "17", "color": "W", "commtxt": "(*15, *95, *96, *97)", "dest": "G168", "destpin": "12"}], "AG1": [{"pin": "10", "color": "B", "commtxt": "", "dest": "A24", "destpin": "8"}, {"pin": "15", "color": "B", "commtxt": "", "dest": "A24", "destpin": "8"}, {"pin": "16", "color": "W", "commtxt": "", "dest": "A24", "destpin": "18"}, {"pin": "21", "color": "W", "commtxt": "", "dest": "A24", "destpin": "18"}, {"pin": "16", "color": "SB", "commtxt": "(*2 *6 *82 *85)", "dest": "G72", "destpin": "17"}, {"pin": "21", "color": "SB", "commtxt": "(*2 *6 *82 *85)", "dest": "G72", "destpin": "17"}, {"pin": "10", "color": "W", "commtxt": "(*2 *6 *82 *85)", "dest": "G72", "destpin": "18"}, {"pin": "15", "color": "W", "commtxt": "(*2 *6 *82 *85)", "dest": "G72", "destpin": "18"}, {"pin": "?", "color": "", "commtxt": "", "dest": "AG1", "destpin": ""}, {"pin": "?", "color": "", "commtxt": "", "dest": "AG1", "destpin": ""}], "G181": [{"pin": "1", "color": "W-B", "commtxt": "", "dest": "GD", "destpin": ""}, {"pin": "2", "color": "W-B", "commtxt": "", "dest": "GD", "destpin": ""}, {"pin": "5", "color": "B", "commtxt": "", "dest": "G92", "destpin": "17"}, {"pin": "6", "color": "L", "commtxt": "(*1 *11)", "dest": "GA3", "destpin": "3"}, {"pin": "6", "color": "B", "commtxt": "(*1 *12)", "dest": "G62", "destpin": "10"}, {"pin": "6", "color": "L", "commtxt": "(*2)", "dest": "4D", "destpin": "32"}], "G18": [{"pin": "19", "color": "W-B", "commtxt": "", "dest": "GD", "destpin": ""}, {"pin": "23", "color": "W-B", "commtxt": "", "dest": "GD", "destpin": ""}, {"pin": "22", "color": "B", "commtxt": "", "dest": "G92", "destpin": "17"}, {"pin": "38", "color": "L", "commtxt": "(*1 *11)", "dest": "GA3", "destpin": "3"}, {"pin": "38", "color": "B", "commtxt": "(*1 *12)", "dest": "G62", "destpin": "10"}, {"pin": "38", "color": "L", "commtxt": "(*2)", "dest": "4D", "destpin": "32"}, {"pin": "25", "color": "W", "commtxt": "", "dest": "GN4", "destpin": "17"}, {"pin": "9", "color": "B", "commtxt": "", "dest": "GN4", "destpin": "18"}], "G92": [{"pin": "22", "color": "R", "commtxt": "", "dest": "4D", "destpin": "22"}], "GA3": [{"pin": "3", "color": "W", "commtxt": "(*1 *11)", "dest": "A32", "destpin": "10"}], "G180": [{"pin": "14", "color": "W", "commtxt": "", "dest": "GN4", "destpin": "17"}, {"pin": "31", "color": "B", "commtxt": "", "dest": "GN4", "destpin": "18"}], "GN4": [{"pin": "17", "color": "W", "commtxt": "", "dest": "N52", "destpin": "8"}, {"pin": "15", "color": "W", "commtxt": "", "dest": "G96", "destpin": "12"}, {"pin": "18", "color": "LG", "commtxt": "", "dest": "N52", "destpin": "2"}, {"pin": "16", "color": "P", "commtxt": "", "dest": "G96", "destpin": "1"}], "N52": [{"pin": "7", "color": "W", "commtxt": "", "dest": "GN4", "destpin": "15"}, {"pin": "1", "color": "B", "commtxt": "", "dest": "GN4", "destpin": "16"}], "G96": [{"pin": "14", "color": "L", "commtxt": "", "dest": "G105", "destpin": "20"}, {"pin": "3", "color": "W", "commtxt": "", "dest": "G105", "destpin": "9"}], "G105": [{"pin": "22", "color": "W", "commtxt": "", "dest": "G72", "destpin": "16"}, {"pin": "11", "color": "LG", "commtxt": "", "dest": "G72", "destpin": "15"}], "SP200": [{"pin": "?", "color": "B", "commtxt": "(*4)", "dest": "1A", "destpin": "1"}, {"pin": "?", "color": "W", "commtxt": "", "dest": "A89", "destpin": "1"}], "C40": [{"pin": "62", "color": "B", "commtxt": "(*2)", "dest": "C46", "destpin": "2"}, {"pin": "62", "color": "B", "commtxt": "(*1)", "dest": "SP20", "destpin": ""}], "A24": [{"pin": "17", "color": "L", "commtxt": "(*5)", "dest": "CA4", "destpin": "8"}, {"pin": "7", "color": "B", "commtxt": "(*5)", "dest": "CA4", "destpin": "1"}], "CA4": [{"pin": "8", "color": "L", "commtxt": "(*5)", "dest": "C33", "destpin": "17"}, {"pin": "1", "color": "B", "commtxt": "(*5)", "dest": "C33", "destpin": "18"}], "SP20": [{"pin": "?", "color": "B", "commtxt": "(*1)", "dest": "C46", "destpin": "2"}], "A48": [{"pin": "2", "color": "B", "commtxt": "(*1)", "dest": "CA3", "destpin": "16"}], "FUSE2": [{"pin": "?", "color": "W", "commtxt": "(*1)", "dest": "A48", "destpin": "1"}], "C64": [{"pin": "1", "color": "B-R", "commtxt": "", "dest": "1F", "destpin": "1"}, {"pin": "1", "color": "B-R", "commtxt": "", "dest": "1G", "destpin": "1"}], "C65": [{"pin": "1", "color": "B-R", "commtxt": "", "dest": "1F", "destpin": "1"}, {"pin": "1", "color": "B-R", "commtxt": "", "dest": "1G", "destpin": "1"}], "1A": [{"pin": "1", "color": "W", "commtxt": "(*3)", "dest": "SP200", "destpin": ""}], "W1": [{"pin": "1", "color": "B-DG", "commtxt": "", "dest": "WA", "destpin": ""}], "W2": [{"pin": "1", "color": "B-DG", "commtxt": "", "dest": "WA", "destpin": ""}], "1": [{"pin": "?", "color": "", "commtxt": "", "dest": "FUSE57,FUSE59", "destpin": ""}, {"pin": "?", "color": "", "commtxt": "", "dest": "FUSE57,FUSE59", "destpin": ""}]};</script>
+<script>
+var _base=1;
+function fit(){ var c=document.getElementById('canvas'); var s=document.getElementById('stage');
+  var availW=s.clientWidth-32, availH=s.clientHeight-32;
+  var k=Math.min(availW/c.offsetWidth, availH/c.offsetHeight); _base=k; _fitK=k; _tx=0; _ty=0; _tx=0; _ty=0;
+  c.style.transform='translate(0px,0px) scale('+k+')';
+  c.style.marginBottom=(c.offsetHeight*k-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*k-c.offsetWidth)+'px';
+}
+function zoom(dir){ var c=document.getElementById('canvas'); _base*= dir>0?1.25:0.8;
+  var mn=(typeof _fitK==='number'?_fitK:0.15);
+  _base=Math.max(mn,Math.min(6,_base));
+  if(_base<=mn+1e-9){ _tx=0; _ty=0; }
+  c.style.transform='translate('+_tx+'px,'+_ty+'px) scale('+_base+')';
+  c.style.marginBottom=(c.offsetHeight*_base-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*_base-c.offsetWidth)+'px';
+}
+window.addEventListener('load',fit);
+window.addEventListener('resize',fit);
+// ---- wheel zoom (to cursor) + drag pan ----
+var _tx=0,_ty=0;
+function _applyT(){ var c=document.getElementById('canvas');
+  if(!c) return;
+  c.style.transformOrigin='top left';
+  c.style.transform='translate('+_tx+'px,'+_ty+'px) scale('+_base+')';
+  c.style.marginBottom=(c.offsetHeight*_base-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*_base-c.offsetWidth)+'px';
+}
+(function(){
+  var stage=document.getElementById('stage'); if(!stage) return;
+  stage.style.cursor='grab';
+  stage.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, old=_base;
+    _base*= e.deltaY<0?1.12:1/1.12;
+    var mn=(typeof _fitK==='number'?_fitK:0.15);
+    _base=Math.max(mn,Math.min(6,_base));
+    if(_base<=mn+1e-9){ _tx=0; _ty=0; }
+    _tx=mx-(mx-_tx)*(_base/old); _ty=my-(my-_ty)*(_base/old);
+    _applyT();
+  },{passive:false});
+  var drag=null,moved=0,suppress=false;
+  stage.addEventListener('mousedown',function(e){
+    if(e.button!==0) return;
+    drag={x:e.clientX,y:e.clientY,tx:_tx,ty:_ty}; moved=0;
+    stage.style.cursor='grabbing'; e.preventDefault();
+  });
+  window.addEventListener('mousemove',function(e){
+    if(!drag) return;
+    moved=Math.max(moved,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
+    _tx=drag.tx+(e.clientX-drag.x); _ty=drag.ty+(e.clientY-drag.y);
+    _applyT();
+  });
+  window.addEventListener('mouseup',function(){
+    if(!drag) return;
+    drag=null; stage.style.cursor='grab';
+    suppress=moved>4;
+    setTimeout(function(){suppress=false;},80);
+  });
+  stage.addEventListener('click',function(e){
+    if(suppress){ e.stopPropagation(); e.preventDefault(); }
+  },true);
+})();
+
+
+// ---- selection / multi-select (matches original EWD highlight) ----
+(function(){
+  var HL_PATH='#FF6666', HL_TEXT='#FF0000', HL_WIRE='#FF0000';
+  var SHAPES=['path','rect','circle','ellipse','line','polyline','polygon','text'];
+  var selected=[]; // [{attr,key,name,shapes:[]}]
+
+  function collect(el,res){
+    if(el.tagName && SHAPES.indexOf(el.tagName.toLowerCase())>=0) res.push(el);
+    if(el.querySelectorAll) el.querySelectorAll(SHAPES.join(',')).forEach(function(s){res.push(s);});
+    return res;
+  }
+  function owners(attr,key){
+    var res=[];
+    document.querySelectorAll('#canvas *').forEach(function(el){
+      if(el.getAttribute && el.getAttribute(attr)===key) res.push(el);
+    });
+    return res;
+  }
+  function attrOf(el){
+    while(el && el.getAttribute){
+      if(el.hasAttribute('ewd:code')) return ['ewd:code', el.getAttribute('ewd:code')];
+      // NOTE: the HTML parser lowercases attribute names, so the SVG's ewd:lineID is stored
+      // as ewd:lineid. Probe both so cable lines are selectable.
+      var lid = el.getAttribute('ewd:lineid') || el.getAttribute('ewd:lineID');
+      if(lid!==null && lid!=='' && lid!==undefined) return ['ewd:lineid', lid];
+      el=el.parentNode;
+    }
+    return null;
+  }
+  function titleOf(el){
+    var p=el;
+    while(p){ if(p.querySelector){ var t=p.querySelector('title'); if(t&&t.textContent) return t.textContent; } p=p.parentNode; }
+    return '';
+  }
+  function paint(el,isWire){
+    if(el.hasAttribute('ewd:oldColor')) return;
+    el.setAttribute('ewd:oldColor', el.style.fill||'');
+    el.setAttribute('ewd:oldStroke', el.style.stroke||'');
+    var tag=el.tagName.toLowerCase();
+    if(tag==='text'){ el.style.fill=HL_TEXT; }   // Ei8.Etd
+    else if(isWire){ el.style.stroke=HL_WIRE; }  // wires
+    else { el.style.fill=HL_PATH; }              // Ei8.Etc
+  }
+  function unpaint(el){
+    if(el.hasAttribute('ewd:oldColor')){ el.style.fill=el.getAttribute('ewd:oldColor'); el.removeAttribute('ewd:oldColor'); }
+    if(el.hasAttribute('ewd:oldStroke')){ el.style.stroke=el.getAttribute('ewd:oldStroke'); el.removeAttribute('ewd:oldStroke'); }
+  }
+  function shapesFor(attr,key){
+    var shapes=[], seen=[];
+    owners(attr,key).forEach(function(o){ collect(o,shapes); });
+    return shapes.filter(function(s){ if(seen.indexOf(s)>=0) return false; seen.push(s); return true; });
+  }
+  function idxOf(attr,key){ for(var i=0;i<selected.length;i++){ if(selected[i].attr===attr&&selected[i].key===key) return i; } return -1; }
+  function add(attr,key,name){
+    if(idxOf(attr,key)>=0) return;
+    var shapes=shapesFor(attr,key);
+    shapes.forEach(function(s){ paint(s, attr==='ewd:lineid'); });
+    selected.push({attr:attr,key:key,name:name||'',shapes:shapes});
+  }
+  function removeAt(i){ var it=selected[i]; if(!it) return; it.shapes.forEach(unpaint); selected.splice(i,1); }
+  function clearAll(){ while(selected.length){ removeAt(selected.length-1); } }
+  function detailCodesFor(key){
+    var candidates=[key];
+    String(key).split(',').forEach(function(s){ s=s.trim(); if(s&&candidates.indexOf(s)<0) candidates.push(s); });
+    var out=[];
+    candidates.forEach(function(c){ if(window.CONNECT&&window.CONNECT[c]) out.push(c); });
+    return out.length?out:[key];
+  }
+  // ---- flash selected elements (matches original EWD blink) ----
+  var blinkTimer=null, blinkPhase=true;
+  function blinkTick(){
+    blinkPhase=!blinkPhase;
+    for(var i=0;i<selected.length;i++){
+      var it=selected[i], isWire=(it.attr==='ewd:lineid');
+      for(var j=0;j<it.shapes.length;j++){
+        var s=it.shapes[j], tag=s.tagName.toLowerCase();
+        if(blinkPhase){                       // show highlight
+          if(tag==='text') s.style.fill=HL_TEXT;
+          else if(isWire) s.style.stroke=HL_WIRE;
+          else s.style.fill=HL_PATH;
+        } else {                              // show original colour
+          if(s.hasAttribute('ewd:oldColor')) s.style.fill=s.getAttribute('ewd:oldColor')||'';
+          if(s.hasAttribute('ewd:oldStroke')) s.style.stroke=s.getAttribute('ewd:oldStroke')||'';
+        }
+      }
+    }
+  }
+  function syncBlink(){
+    if(selected.length && !blinkTimer){ blinkTimer=setInterval(blinkTick, 430); }
+    else if(!selected.length && blinkTimer){ clearInterval(blinkTimer); blinkTimer=null; blinkPhase=true; }
+  }
+  function updateInfo(){
+    syncBlink();
+    var info=document.getElementById('ewdInfo'), bd=document.getElementById('btnDetail');
+    if(!selected.length){ if(info) info.textContent='— кликните по элементу (Ctrl/Shift+клик — мультивыбор) —'; if(bd) bd.disabled=true; window._sel=null; return; }
+    if(bd) bd.disabled=false;
+    if(selected.length===1){
+      var it=selected[0];
+      if(info) info.textContent=(it.name||it.key)+'  ['+it.key+']';
+    } else {
+      if(info) info.textContent='выбрано элементов: '+selected.length;
+    }
+    var last=selected[selected.length-1];
+    window._sel={
+      name:last.name, display:last.key, codes:detailCodesFor(last.key),
+      items:selected.map(function(it){ return {name:it.name, key:it.key, codes:detailCodesFor(it.key)}; })
+    };
+  }
+  // Selection must NOT move the view — just highlight (per request).
+  function scrollFirst(){ /* intentionally no auto-scroll/center */ }
+  function selectSingle(attr,key,name){ clearAll(); add(attr,key,name); updateInfo(); }
+  function toggle(attr,key,name){
+    var i=idxOf(attr,key);
+    if(i>=0) removeAt(i); else add(attr,key,name);
+    updateInfo();
+    if(i<0) scrollFirst();
+  }
+  // public: highlight a (possibly composite) code — used by the parent tree. Single item.
+  window.highlightCode=function(codeList, name){
+    clearAll();
+    if(!codeList){ updateInfo(); return; }
+    var raw=String(codeList).trim();
+    var candidates=[raw];
+    raw.split(',').forEach(function(s){ s=s.trim(); if(s&&candidates.indexOf(s)<0) candidates.push(s); });
+    var shapes=[], seen=[];
+    candidates.forEach(function(code){ owners('ewd:code',code).forEach(function(o){ collect(o,shapes); }); });
+    var uniq=shapes.filter(function(s){ if(seen.indexOf(s)>=0) return false; seen.push(s); return true; });
+    uniq.forEach(function(s){ paint(s,false); });
+    var nm=name||'';
+    if(!nm){ var o0=owners('ewd:code',candidates[0])[0]; if(o0) nm=titleOf(o0); }
+    selected.push({attr:'ewd:code',key:raw,name:nm||raw,shapes:uniq});
+    updateInfo(); scrollFirst();
+  };
+  window.clearHighlight=function(){ clearAll(); updateInfo(); };
+  function onClick(e){
+    var hit=attrOf(e.target);
+    var multi=e.ctrlKey||e.metaKey||e.shiftKey;
+    if(!hit){ if(!multi){ clearAll(); updateInfo(); } return; }
+    e.preventDefault();
+    var name=titleOf(e.target);
+    if(multi) toggle(hit[0],hit[1],name);
+    else selectSingle(hit[0],hit[1],name);
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var c=document.getElementById('canvas');
+    if(c) c.addEventListener('click',onClick);
+  });
+})();
+
+// ---- Component Detail button (matches original EWD "Component Detail") ----
+function wireColor(code){
+  var m={L:'#3366ff',B:'#222222',R:'#e02020',G:'#20b020',Y:'#e0c020',O:'#f08020',P:'#d060e0',W:'#ffffff',
+         BR:'#8a5a2b',GR:'#9098a0',SB:'#79c7f0',LG:'#7fe07f',V:'#8030d0',R2:'#e02020'};
+  code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');
+  return m[code]||'#d8dee4';
+}
+window.CONNMAP={}; window.SIGDEC={}; window.PINSIG={}; window.SIGDICT={}; window.BLOCKSIG={}; window.FITIDX={}; window.PINDETAIL={};
+function __ld(u,k){ try{ fetch(u).then(function(r){return r.json()}).then(function(m){window[k]=m||{};}).catch(function(){}); }catch(e){} }
+__ld('conn_map.json?v=5','CONNMAP');
+__ld('signal_decoder.json?v=5','SIGDEC');
+__ld('pin_signals.json?v=5','PINSIG');
+__ld('signal_dict.json?v=5','SIGDICT');
+__ld('block_signals.json?v=5','BLOCKSIG');
+__ld('fitbody_index.json?v=5','FITIDX');
+__ld('pin_detail.json?v=5','PINDETAIL');
+function closeDetail(){ var m=document.getElementById('detailModal'); if(m) m.style.display='none'; }
+function loadPinDetail(){ if(window.PINDETAIL&&window.PINDETAIL.__ok) return Promise.resolve(window.PINDETAIL);
+  if(!window.__posLoad){ window.__posLoad=fetch('pos_index.json?v=2').then(function(r){return r.json()}).then(function(m){window.POSIDX=m||{};}).catch(function(){window.POSIDX=window.POSIDX||{};}); }
+  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=5').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
+function eH(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function zoomImg(src){ var lb=document.getElementById('imgLb'); if(!lb){ lb=document.createElement('div'); lb.id='imgLb'; lb.onclick=function(){lb.style.display='none';}; lb.innerHTML='<img alt="">'; document.body.appendChild(lb); } var im=lb.querySelector('img'); im.src=src; lb.style.display='flex'; }
+function openFitBody(name,page,code){
+  var mo=document.getElementById('fbModal');
+  if(!mo){ mo=document.createElement('div'); mo.id='fbModal'; document.body.appendChild(mo); }
+  mo.innerHTML='<div class="fbBox"><div class="fbHead"><b>Расположение (Position of Parts) — '+eH(name)+'</b><button class="btnS" onclick="document.getElementById(\'fbModal\').style.display=\'none\'">✕ Закрыть</button></div><div class="fbNote">Загрузка '+eH(page)+'…</div></div>';
+  mo.style.display='flex';
+  fetchPageText(page).then(function(t){
+    var m=t.match(/<svg[\s\S]*<\/svg>/i);
+    var box=mo.querySelector('.fbBox');
+    if(!m){ box.innerHTML+='<div class="fbNote">Схема не найдена.</div>'; return; }
+    box.innerHTML='<div class="fbHead"><b>Расположение (Position of Parts) — '+eH(name)+'</b><small class="mono">'+eH(page)+'</small><button class="btnS" onclick="document.getElementById(\'fbModal\').style.display=\'none\'">✕ Закрыть</button></div><div class="fbWrap">'+m[0]+'</div><div class="fbNote"></div>';
+    var svg=box.querySelector('.fbWrap svg');
+    var note=box.querySelector('.fbNote');
+    if(!svg){ note.textContent='SVG не найден.'; return; }
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.width='100%'; svg.style.height='auto'; svg.style.maxHeight='78vh';
+    (function(){
+      var wrap=box.querySelector('.fbWrap'); if(!wrap) return;
+      wrap.style.transformOrigin='top left'; wrap.style.cursor='grab';
+      var s=1,tx=0,ty=0;
+      function ap(){ wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+      wrap.addEventListener('wheel',function(e){
+        e.preventDefault();
+        var r=wrap.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, old=s;
+        s*= e.deltaY<0?1.12:1/1.12;
+        s=Math.max(1,Math.min(6,s));
+        if(s<=1+1e-9){ tx=0; ty=0; ap(); return; }
+        tx=mx-(mx-tx)*(s/old); ty=my-(my-ty)*(s/old);
+        ap();
+      },{passive:false});
+      var drag=null,mv=0,sup=false;
+      var move=function(e){
+        if(!drag) return;
+        mv=Math.max(mv,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
+        tx=drag.tx+(e.clientX-drag.x); ty=drag.ty+(e.clientY-drag.y); ap();
+      };
+      var up=function(){
+        if(!drag) return;
+        drag=null; wrap.style.cursor='grab';
+        sup=mv>4; setTimeout(function(){sup=false;},80);
+        window.removeEventListener('mousemove',move); window.removeEventListener('mouseup',up);
+      };
+      wrap.addEventListener('mousedown',function(e){
+        if(e.button!==0) return;
+        drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty}; mv=0;
+        wrap.style.cursor='grabbing'; e.preventDefault();
+        window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+      });
+      wrap.addEventListener('click',function(e){ if(sup){ e.stopPropagation(); e.preventDefault(); } },true);
+    })();
+    var nm=(name||'').toLowerCase(); var found=[];
+    var as=svg.querySelectorAll('a');
+    for(var i=0;i<as.length;i++){
+      var a=as[i];
+      var ac=(a.getAttribute('ewd:code')||'').toLowerCase();
+      var tl=a.querySelector('title');
+      var tt=(tl?(tl.textContent||''):'').trim().toLowerCase();
+      var match=false;
+      if(code){ match=(ac===String(code).toLowerCase()); }
+      else { match=!!(tt&&nm&&tt.indexOf(nm)>=0); }
+      if(match){ found.push(a); a.style.filter='drop-shadow(0 0 3px #f00) drop-shadow(0 0 6px #f00)'; }
+    }
+    if(found.length){
+      if(code){ note.innerHTML='Подсвечен разъём '+eH(code)+' — кружок с его кодом на схеме.'; }
+      else { note.innerHTML='Подсвечены разъёмы блока «'+eH(name)+'». Совпадений: '+found.length+'.'; }
+    } else {
+      var texts=svg.querySelectorAll('text'), tf=0;
+      for(var ti=0;ti<texts.length;ti++){
+        var tx=(texts[ti].textContent||'').trim().toLowerCase();
+        if(nm&&tx===nm){ texts[ti].style.fill='#f00'; texts[ti].style.fontWeight='bold'; tf++; }
+      }
+      if(tf){ note.innerHTML='Подсвечена метка «'+eH(name)+'» на схеме расположения.'; }
+      else { note.innerHTML='Маркер для «'+eH(name)+'»'+(code?' (разъём '+eH(code)+')':'')+' не найден — показана вся страница.'; }
+    }
+  }).catch(function(e){ var n=mo.querySelector('.fbNote'); if(n) n.textContent='Ошибка загрузки: '+e; });
+}
+var WCOL={B:'#000000',W:'#FFFFFF',R:'#E60012',G:'#009944',L:'#0068B7',Y:'#FFEA00',P:'#EA609E',V:'#6B1685',PU:'#6B1685',O:'#F39800',N:'#94252A',BR:'#94252A',GR:'#9FA0A0',GY:'#9FA0A0',LG:'#8FC31F',SB:'#00B4ED',BG:'#F2C989',BE:'#F2C989',LA:'#8187C2',DG:'#666464',SL:'#708090'};
+var WRU={B:'чёрный',W:'белый',R:'красный',G:'зелёный',L:'синий',Y:'жёлтый',P:'розовый',V:'фиолетовый',PU:'пурпурный',O:'оранжевый',N:'коричневый',BR:'коричневый',GR:'серый',GY:'серый',LG:'светло-зелёный',SB:'голубой',BG:'бежевый',BE:'бежевый',LA:'лавандовый',DG:'тёмно-серый',SL:'сланцевый'};
+var WRUI={B:'чёрной',W:'белой',R:'красной',G:'зелёной',L:'синей',Y:'жёлтой',P:'розовой',V:'фиолетовой',PU:'пурпурной',O:'оранжевой',N:'коричневой',BR:'коричневой',GR:'серой',GY:'серой',LG:'светло-зелёной',SB:'голубой',BG:'бежевой',BE:'бежевой',LA:'лавандовой',DG:'тёмно-серой',SL:'сланцевой'};
+function wireChip(code){
+  var s=String(code), p=s.split('-'), base=(p[0]||'').toUpperCase(), stripe=(p[1]||'').toUpperCase();
+  var cb=WCOL[base], cs=stripe?WCOL[stripe]:null;
+  if(!cb) return eH(s);
+  var bg='display:inline-block;width:22px;height:11px;border:1px solid #666;border-radius:2px;vertical-align:-1px;margin-right:5px;';
+  if(stripe&&cs) bg+='background:linear-gradient(135deg,'+cb+' 0 38%,'+cs+' 38% 62%,'+cb+' 62% 100%);';
+  else bg+='background:'+cb+';';
+  var tip=(WRU[base]||base)+(stripe?(' с '+(WRUI[stripe]||stripe)+' полосой'):'');
+  return '<span class="wchip" style="'+bg+'" title="'+tip+'"></span>';
+}
+function posPages(cd,nm){
+  var P=window.POSIDX||{}, out=[];
+  var cs=(P.codes||{})[cd]||[];
+  if(cs.length) out=out.concat(cs);
+  if(!out.length){
+    var key=String(nm||'').trim().toLowerCase();
+    out=(P.names||{})[key]||[];
+  }
+  out=out.filter(function(v,i,a){return a.indexOf(v)===i;});
+  function rank(f){ return /fitBodyL|locEngineL|locInpaneL/.test(f)?0:1; }
+  out.sort(function(a,b){ return rank(a)-rank(b); });
+  return out.slice(0,2);
+}
+function posLabel(fn){
+  var m=String(fn).match(/fitBody[LR]?-?([PWG]\d*)/i);
+  if(m) return m[1];
+  return String(fn).replace(/^scheme_/,'').replace(/\.html$/,'');
+}
+function openDetail(){
+  var sel=window._sel; if(!sel) return;
+  var items=sel.items||[{name:sel.name, key:sel.display, codes:sel.codes}];
+  loadPinDetail().then(function(){
+    var PD=window.PINDETAIL||{}, SIGD=window.SIGDICT||{}, FI=window.FITIDX||{}, BS=window.BLOCKSIG||{};
+    var out='';
+    var sig=items.map(function(it){return String(it.key||it.name||'');}).join('|');
+    if(window.__lastSig!==sig){ window.__lastSig=sig; window.__showAll=false; }
+    items.forEach(function(it){
+      var name=it.name||it.key||'';
+      var raw=(it.codes||[]).slice();
+      var codes=raw.slice();
+      for(var xi=0;xi<codes.length;xi++){
+        var xl=(window.CONNMAP||{})[codes[xi]]||[];
+        if(xl.length&&xl[0].name){
+          for(var xk in (window.CONNMAP||{})){
+            var xL=window.CONNMAP[xk]||[];
+            if(xL.length&&xL[0].name===xl[0].name&&codes.indexOf(xk)<0) codes.push(xk);
+          }
+        }
+      }
+      var allCodes=codes.slice();
+      codes=window.__showAll?allCodes:raw;
+      var fi=FI[String(name).toLowerCase()];
+      if(!fi){ for(var fk=0;fk<codes.length&&!fi;fk++){ var fl=(window.CONNMAP||{})[codes[fk]]||[]; if(fl.length&&fl[0].name) fi=FI[String(fl[0].name).toLowerCase()]; } }
+      var pgs=posPages('',String(name).toLowerCase());
+      if(!pgs.length){ for(var pk=0;pk<codes.length&&!pgs.length;pk++){ var pl=(window.CONNMAP||{})[codes[pk]]||[]; if(pl.length&&pl[0].name) pgs=posPages('',String(pl[0].name).toLowerCase()); } }
+      if(!pgs.length){ for(var pk2=0;pk2<codes.length&&!pgs.length;pk2++){ var pz=posPages(codes[pk2],''); if(pz.length) pgs=pz; } }
+      if(fi&&fi.length){ pgs=pgs.concat(fi.map(function(p){ return /^scheme_/.test(p)?p:('scheme_fitBodyL-'+p+'.html'); })); pgs=pgs.filter(function(v,i,a){return a.indexOf(v)===i;}); function rk2(f){ return /fitBodyL|locEngineL|locInpaneL/.test(f)?0:1; } pgs.sort(function(a,b){ return rk2(a)-rk2(b); }); pgs=pgs.slice(0,2); }
+      var pg=(fi&&fi.length)?fi[0]:((fi&&fi.page)||'');
+      out+='<div class="dHead"><div><div class="dTitle">'+eH(name)+(it.key&&it.key!==name?' <span class="mono">['+eH(it.key)+']</span>':'')+'</div><div class="src">Источник: '+eH(location.pathname.split('/').pop())+'</div></div>';
+      pgs.slice(0,2).forEach(function(pg1){ out+='<button class="btnP" onclick="openFitBody(this.getAttribute(\'data-n\'),this.getAttribute(\'data-p\'),this.getAttribute(\'data-c\'))" data-n="'+eH(name)+'" data-p="'+eH(pg1)+'" data-c="'+eH((raw[0]||''))+'">📍 Где находится — '+eH(posLabel(pg1))+'</button>'; });
+      out+='</div>';
+      if(allCodes.length>raw.length){
+        var extra=allCodes.filter(function(c){return raw.indexOf(c)<0;});
+        if(window.__showAll){ out+='<div class="small"><button class="btnS" onclick="window.__showAll=false;openDetail();">⬅ Только выбранный ('+eH(raw.join(', '))+')</button></div>'; }
+        else { out+='<div class="small"><button class="btnS" onclick="window.__showAll=true;openDetail();">➕ Показать все разъёмы блока ('+eH(extra.join(', '))+')</button></div>'; }
+      }
+      var strip='';
+      codes.forEach(function(cd){ var pd=PD[cd]; if(pd&&pd.pins) strip+='<span class="chip">'+eH(cd)+' ('+Object.keys(pd.pins).length+')</span>'; });
+      if(strip) out+='<div class="strip"><b>Пины:</b> '+strip+'</div>';
+      var any=false;
+      codes.forEach(function(cd){
+        var lst=(window.CONNMAP||{})[cd]||[];
+        var cm=(lst&&lst.length)?lst[0]:null;
+        var pd=PD[cd];
+        if(!pd&&!cm) return;
+        any=true;
+        out+='<div class="connSec"><div class="connHead">';
+        var img=(cm&&cm.img)||((cm&&cm.partNo)?'connfig/'+cm.partNo+'.svg':'');
+        if(img) out+='<img class="connImg" src="'+img+'" onclick="this.classList.toggle(\'big\')" title="Нажмите, чтобы увеличить или уменьшить">';
+        out+='<div class="connMeta"><b>Connector '+eH(cd)+'</b>'+(cm&&cm.name?' — '+eH(cm.name)+(cm.partNo?' ['+eH(cm.partNo)+']':'')+(cm.color?' · '+eH(cm.color):''):'');
+        var cpgs=posPages(cd,(cm&&cm.name)||name); if(!cpgs.length) cpgs=pgs;
+        cpgs.slice(0,2).forEach(function(pg1){ out+=' <button class="btnS" onclick="openFitBody(this.getAttribute(\'data-n\'),this.getAttribute(\'data-p\'),this.getAttribute(\'data-c\'))" data-n="'+eH((cm&&cm.name)||name)+'" data-p="'+eH(pg1)+'" data-c="'+eH(cd)+'">📍 Где находится ('+eH(posLabel(pg1))+')</button>'; });
+        out+='</div></div>';
+        if(pd&&pd.pins&&Object.keys(pd.pins).length){
+          out+='<details open><summary>Распиновка '+eH(cd)+' — пины, провода, сигналы (EN / RU)</summary>';
+          out+='<table class="pt"><tr><th>Пин</th><th>Провод</th><th>Цвет</th><th>Позиция</th><th>Сигнал</th><th>English</th><th>Описание (рус.)</th><th>Флаг</th><th>Вариант</th></tr>';
+          Object.keys(pd.pins).sort(function(a,b){return ((parseInt(a,10)||999)-(parseInt(b,10)||999))||String(a).localeCompare(String(b));}).forEach(function(pin){
+            pd.pins[pin].forEach(function(r,ri){
+              out+='<tr>'+(ri===0?'<td class="pin">'+eH(pin)+'</td>':'<td class="pin sub">〃</td>')+
+              '<td class="mono">'+(r.color?eH(r.color):'—')+'</td><td>'+(r.color?wireChip(r.color):'—')+'</td><td class="mono">'+(r.pos?eH(r.pos):'—')+'</td>'+
+              '<td class="sym">'+(r.sym?eH(r.sym):'—')+'</td>'+
+              '<td class="en">'+eH(r.en||'')+'</td><td>'+eH(r.ru||'')+'</td>'+
+              '<td>'+(r.flag==='стандарт'?'<span class="fstd">стандарт</span>':(r.flag?'<span class="fmod">'+eH(r.flag)+'</span>':''))+'</td>'+
+              '<td class="vn">'+eH(r.note||'')+'</td></tr>';
+            });
+          });
+          out+='</table></details>';
+        } else {
+          out+='<div class="small">Нет данных по пинам для этого разъёма.</div>';
+        }
+        out+='</div>';
+      });
+      if(!any){
+        var bs=BS[name]; var sigs=(bs&&bs.signals)||[];
+        if(sigs.length){
+          out+='<div class="connSec"><table class="pt"><tr><th>Сигнал</th><th>English</th><th>Описание (рус.)</th><th>Флаг</th></tr>';
+          sigs.forEach(function(s){ var d0=SIGD[s]||{};
+            out+='<tr><td class="sym">'+eH(s)+'</td><td class="en">'+eH(d0.en||'')+'</td><td>'+eH(d0.ru||'')+'</td><td>'+(d0.flag==='стандарт'?'<span class="fstd">стандарт</span>':(d0.flag?'<span class="fmod">'+eH(d0.flag)+'</span>':''))+'</td></tr>';
+          });
+          out+='</table></div>';
+        } else {
+          out+='<div class="small">Нет данных.</div>';
+        }
+      }
+    });
+    var notes=[];
+    var ts=document.querySelectorAll('svg text');
+    for(var i=0;i<ts.length;i++){ var s=(ts[i].textContent||'').trim(); if(/^\*\d+\s*:/.test(s)&&notes.indexOf(s)<0) notes.push(s); }
+    if(notes.length) out+='<div class="legend"><b>Пояснения со схемы (обозначения вариантов):</b><br>'+notes.map(eH).join(' &nbsp;·&nbsp; ')+'</div>';
+    document.getElementById('detailBody').innerHTML=out;
+    document.getElementById('detailTitle').textContent='Component Detail — '+items.map(function(x){return x.name||x.key||'';}).join(', ');
+    document.getElementById('detailModal').style.display='flex';
+  });
+}
+
+</script>
+</body>
+</html>

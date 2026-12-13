@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<!--
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved.
+ * 
+ * Intro Version : 2.8.0.0.A
+ * Last Update: 2022/10/18
+-->
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<title>Repair Guidelines</title>
+<style>/* 
+ * Copyright (c) 2012 SHINTEC HOZUMI Co.,LTD.
+ * All Rights Reserved. 
+ * 
+ * Version : 2.3.0.20200519
+ * Last Update: 2022/10/18
+ */
+td.s1 {
+	color:            #666666;
+	background-color: #dfedf0;
+	font-size:        10pt;
+	font-weight:      bold;
+	padding-left:		18px;
+	border-style:     none;
+	border-color:     #cccccc;
+}
+
+
+ol.ss2 {
+	font-size:       10pt;
+	font-weight:     lighter;
+	list-style-type: lower-alpha;
+	margin-left:     30px;
+}
+
+
+ol.s2 {
+	color:           #5b80a4;
+	font-size:       10pt;
+	list-style-type: lower-alpha;
+}
+
+ol.s3 {
+	color:           #55969d;
+	font-size:       10pt;
+	font-weight:     bold;
+	list-style-type: lower-roman;
+	margin-left:     20px;
+}
+
+dt.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.caution {
+	color:       #ff0000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+	margin-left: 10px;
+}
+
+dt.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+dd.example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+	margin-left: 5px;
+}
+
+table.float {
+	border:   0px;
+	margin:   0px;
+	float:    right;
+}
+
+font.ptxt{
+	color:       #000000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+
+/* for wh-intro, repair 2012-03-12	*/
+img.intro_float {
+	float:    right;
+}
+.intro_caution {
+	color:       #ff0000;
+	font-size:   10pt;
+}
+.intro_notice {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_example {
+	color:       #1b6384;
+	font-size:   10pt;
+	font-weight: bold;
+}
+.intro_hint {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+.intro_ptxt{
+	font-size:   10pt;
+	font-weight: lighter;
+}
+ol.intro_c1{
+  color : red;
+  list-style-type : lower-alpha;
+}
+
+span.intro_notice-dt {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_notice-dd {
+	color:       #e88517;
+	font-size:   10pt;
+	font-weight: lighter;
+  list-style-type : disc;
+}
+
+span.intro_hint-dt {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: bold;
+}
+
+span.intro_hint-dd {
+	color:       #008000;
+	font-size:   10pt;
+	font-weight: lighter;
+}
+
+span.intro_s2_n {
+	color:				#5b80a4;
+	font-size:			10pt;
+	list-style-type:	none;
+}
+
+ol.intro_s4{
+  font-size : 10pt;
+  color : #008000;
+  list-style-type : lower-alpha;
+}
+
+ol.intro_s5 {
+	font-size:			10pt;
+	font-weight:      bold;
+	list-style-type:	upper-alpha;
+}
+
+ol.intro_h1{
+  color : #008000;
+  list-style-type : decimal;
+}
+
+
+/* for wh-intro, repair 2012-07-09	*/
+.intro_b{
+	font-size:   10pt;
+	font-weight:      bold;
+}
+
+/*******************************************/
+.intro_title {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.intro_title + hr {
+	width: 100%;
+}
+
+table.width100, 
+table.balloon_details,
+table.wh_guidelines,
+table.preparatory_items,
+table.terminal_replacement {
+	width: 100%;
+}
+
+table.collapse,
+table.balloon_details,
+table.wh_guidelines {
+	border-collapse: collapse;
+}
+
+table.separate,
+table.terminalTypes,
+table.preparatory_items {
+	border-collapse: separate;
+	border-spacing: 0px;
+}
+
+table.border1             , .border1 th             , .border1 td,
+table.balloon_details     , .balloon_details      th, .balloon_details      td,
+table.preparatory_items   , .preparatory_items    th, .preparatory_items    td,
+table.terminal_replacement, .terminal_replacement th, .terminal_replacement td,
+table.terminalTypes       , .terminalTypes        th, .terminalTypes        td,
+table.wh_guidelines       , .wh_guidelines > tbody > tr > th, .wh_guidelines > tbody > tr > td {
+	border-width: 1px;
+	border-style: solid; 
+}
+
+.terminal_replacement td {
+	height: 36px;
+	font-size: 16px;
+	background-color: #ffffff;
+}
+
+table.terminal_replacement + p {
+	text-align: center;
+}
+table.terminal_replacement + p > img {
+	height: 50px;
+	width: 53px;
+}
+table.balloon_details tr td:first-child,
+table.balloon_details tr td:nth-child(3) {
+	width: 45px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+table.wire_colors td {
+	width: 126px;
+}
+
+table.intro_image td {
+	width: 750px;
+}
+.grossary_table {
+	border-collapse: collapse;
+}
+.grossary_table td[colspan="2"] {
+	text-align: center;
+}
+.grossary_table td > img {
+	height: 122px;
+	width: 159px;
+}
+
+table.wh_guidelines,
+table.preparatory_items {
+	background-color: #ffffff;
+}
+
+table.wh_guidelines > tbody > tr:first-child > td,
+table.preparatory_items tr:first-child td,
+table.preparatory_items tr td:first-child {
+	text-align: center;
+}
+table.wh_guidelines tr:first-child td:nth-child(2) {
+	width: 100px;
+}
+
+table.wh_guidelines > tbody > tr > td:nth-child(4),
+table.wh_guidelines > tbody > tr > td:nth-child(5) {
+	text-align: center;
+}
+table.wh_guidelines tr td:last-child ul {
+	padding-left: 15px;
+}
+table.wh_guidelines     td.noitem,
+table.preparatory_items td.noitem {
+	text-align: center;
+}
+
+table.terminalTypes td {
+	text-align: center;
+}
+
+td.wh_intro_image,
+td.repair_image {
+	width: 276px;
+	vertical-align: top;
+}
+
+td.repair_image > img {
+	width: 276px;
+}
+
+.warning_color {
+	color: #ff0000;
+}
+
+dl.intro_ja {
+	font-size: 10pt;
+}
+
+dl.intro_ja dt {
+	font-weight: bold;
+}
+</style>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title><span toy;translatable="yes">WIRE HARNESS REPAIR GUIDELINES</span></title>
+</head>
+
+<body>
+    <br>
+    <p class="intro_title">
+        <span toy;translatable="yes">WIRE HARNESS REPAIR GUIDELINES</span>
+    </p>
+    <br>
+    <table class="width100 border1 collapse">
+        <tr>
+            <td class="s1">
+                <span toy;translatable="yes">Overview</span>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <p class="intro_b">
+        <span toy;translatable="yes">1.Overview using a repair wire and connector</span>
+    </p>
+    <br>
+    <p class="intro_ptxt">
+        <span toy;translatable="yes">Make sure to identify the damaged locations and cause, then decide on the repair method before repairing or replacing the wire harness assembly.</span>
+    </p>
+    <dl>
+        <dd>
+            <dl>
+                <dt class="intro_b warning_color">
+                    <span toy;translatable="yes">Warning:</span>
+                </dt>
+                <dd class="intro_ptxt warning_color">
+                    <span toy;translatable="yes">Attempting repairs without determining the location of the damage can result in serious accidents.</span>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <p class="intro_b">
+        <span toy;translatable="yes">2.Sections that cannot be repaired using a repair wire and connector</span>
+    </p>
+    <br>
+    <p class="intro_ptxt">
+        <span toy;translatable="yes">Because work quality cannot be guaranteed, repairs are not possible if the damaged location falls under the following.</span>
+    </p>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Orange wiring marked &quot;High Voltage&quot; (hybrid systems, etc.)</span>
+            <br>
+            <br>
+        </li>
+        <li>
+            <span toy;translatable="yes">High-voltage wiring that exceeds 8 sq (alternators, etc.)</span>
+            <br>
+            <br>
+        </li>
+        <li>
+            <span toy;translatable="yes">Because it is difficult to identify the damaged location when repairing wiring due to vehicle flooding or fire, replace the wire harness assembly instead of making repairs. </span>
+            <table>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:bold">
+                            <span toy;translatable="yes">Vehicle flooding:</span>
+                        </td>
+                        <td style="font-weight:bold">
+                            <span toy;translatable="yes">Quality cannot be guaranteed due to the possibility of corrosion and rust</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold">
+                            <span toy;translatable="yes">Vehicle fires:</span>
+                        </td>
+                        <td style="font-weight:bold">
+                            <span toy;translatable="yes">Heat damage due to fire reduces the wiring performance (flexibility and conductivity rate)</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </li>
+    </ul>
+    <p class="intro_b">
+        <span toy;translatable="yes">3.Guidelines for determining the repair method according to damage type</span>
+    </p>
+    <br>
+    <p class="intro_ptxt">
+        <span toy;translatable="yes">Determine the repair method according to the following &quot;Damage Type List&quot;</span>
+    </p>
+    <table class="wh_guidelines">
+        <tbody>
+            <tr>
+                <td>
+                    <span toy;translatable="yes">Damage type</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Damaged component</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Description</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Wire harness assembly replacement</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Repair wire or connector replacement</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Reason for recommended repairs</span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Broken wiring</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-001.png">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Partial wire</span>
+                </td>
+                <td class="noitem">-</td>
+                <td>○</td>
+                <td>○</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality </span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Deformed terminal</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-002.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Deformed tip</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Terminal</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Terminal is deformed, cannot guarantee pressure</span>
+                </td>
+                <td>○</td>
+                <td>○</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality</span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Connector damage</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-003.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Connector lock is damaged</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Connector</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Connector lock is damaged, connector cannot be secured</span>
+                </td>
+                <td>○</td>
+                <td>○</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality</span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Deformed connector and terminal</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-004.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Traces of foreign object insertion, corners removed</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">・Connector</span>
+                    <br>
+                    <span toy;translatable="yes">・Terminal</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Terminal is deformed, cannot guarantee pressure between terminals</span>
+                </td>
+                <td>○</td>
+                <td>○</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li style="margin-bottom:0px">
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality </span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Hole plug cracked</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-005.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Crack in hole plug</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Hole plug</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Crack in hole plug, cannot maintain waterproofing</span>
+                </td>
+                <td>○</td>
+                <td>○</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended. </span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality </span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Corroded wiring</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-006.png">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">All wiring</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Higher than expected current in wiring, cannot guarantee normal wiring functionality</span>
+                </td>
+                <td>○</td>
+                <td>×</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended. </span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality </span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Discolored terminal</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-007.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Short circuit resulted in discolored terminal</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">・Terminal</span>
+                    <br>
+                    <span toy;translatable="yes">・All wiring</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Higher than expected current in wiring, all wiring damaged in relation to discolored terminals</span>
+                </td>
+                <td>○</td>
+                <td>×</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality</span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><span toy;translatable="yes">Corroded terminals</span>(1)</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-008.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Terminals corroded, resulting in verdigris</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td rowspan="2">
+                    <span toy;translatable="yes">・Terminal</span>
+                    <br>
+                    <span toy;translatable="yes">・All wiring</span>
+                </td>
+                <td rowspan="2">
+                    <span toy;translatable="yes">All wiring damaged due to corroded terminals, unable to guarantee normal wiring functionality</span>
+                </td>
+                <td rowspan="2">○</td>
+                <td rowspan="2">×</td>
+                <td rowspan="2">
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended.</span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality</span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><span toy;translatable="yes">Corroded terminals</span>(2)</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-009.png">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Plating peeling due to corrosion</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Short circuit between wiring</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <img alt="NoImage"  src="intro/image/repair/B-010.png">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td>
+                    <span toy;translatable="yes">All wiring</span>
+                </td>
+                <td>
+                    <span toy;translatable="yes">Short circuit between wiring, higher than expected current in wiring, cannot guarantee normal wiring functionality</span>
+                </td>
+                <td>○</td>
+                <td>×</td>
+                <td>
+                    <span toy;translatable="yes">Replacing the harness assembly is recommended. </span>
+                    <ul>
+                        <li>
+                            <span toy;translatable="yes">If it is not possible to complete the procedure according to instructions, it could be impossible to guarantee quality </span>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="intro_ptxt">○<span class="intro_b">:</span><span toy;translatable="yes">Repair possible X</span><span class="intro_b">:</span><span toy;translatable="yes">Repair impossible</span></p>
+    <br>
+    <p>
+        <span toy;translatable="yes">Other cases</span>
+    </p>
+    <table class="width100">
+        <tbody>
+            <tr>
+                <td style="vertical-align: top;">
+                    <ul style="margin-top:0;">
+                        <li>
+                            <span toy;translatable="yes">If both connectors need to be replaced in an airbag that uses dual-type connectors, it is recommended that replace them with the wire assy.</span>
+                        </li>
+                    </ul>
+                    <dl>
+                        <dd>
+                            <dl>
+                                <dt>
+                                    <span class="intro_notice-dt">
+                                        <span toy;translatable="yes">Notice:</span>
+                                    </span>
+                                </dt>
+                                <dd style="margin-left:0">
+                                    <span class="intro_notice-dd">
+                                      <ul style="margin-top:0">
+                                        <li>
+                                          <span toy;translatable="yes">If the wires are incorrectly connected, the airbag system will not function correctly.</span>
+                                        </li>
+                                      </ul>
+                                    </span>
+                                </dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </td>
+                <td style="text-align: right;">
+                    <img alt="NoImage"  src="intro/image/repair/B-014.png">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <p class="intro_b">
+        <span toy;translatable="yes">4.Requirements for repairs using repair wire and connector</span>
+    </p>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Preparatory items required for wiring repair must be available.</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0">
+                      <li>
+                        <span toy;translatable="yes">Components may be damaged if repaired without the appropriate preparatory items.</span>
+                      </li>
+                    </ul>
+                  </span>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Must be possible to obtain the components required for repairs.</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0;">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0; margin-bottom:0">
+                      <li>
+                        <span toy;translatable="yes">Work quality may not be guaranteed if repaired without the appropriate preparatory items.</span>
+                      </li>
+                    </ul>
+                  </span>
+                </dd>
+                <dd class="intro_ptxt;">
+                    <table style="padding-left:2em">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span toy;translatable="yes">Required components</span>
+                                    <span class="intro_b">:</span>
+                                </td>
+                                <td>
+                                    <span toy;translatable="yes">Connector with built-in repair wire, connector, repair wire, sleeve, heat shrink sleeve</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <br>
+    <p class="intro_b">
+        <span toy;translatable="yes">5.Precautions for repairs using a repair wire and connector</span>
+    </p>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Avoid wiring repairs on curved sections.(Do not repair)</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0;">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0">
+                      <li>
+                        <span toy;translatable="yes">If a sleeve or heat shrink sleeve is curved, quality cannot be guaranteed because material properties make it impossible to bend freely.(Impossible to restore wiring to its original location)</span>
+                      </li>
+                      <li>
+                        <span toy;translatable="yes">Curved sections result in folded wiring, which can cause damage, resulting in secondary malfunctions. </span>
+                      </li>
+                    </ul>
+                  </span>   
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">It must be possible to restore the protective material or clamps on the repaired sections of the wire and secure the repair wire to the harness.</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0">
+                      <li>
+                        <span toy;translatable="yes">If it is not possible to restore the protective material or clamp, interference or vibration could cause the harness to break.</span>
+                      </li>
+                    </ul>
+                  </span>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Do not repair shielded wiring.</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0">
+                      <li>
+                        <span toy;translatable="yes">After repairs, shielded wiring performance cannot be guaranteed.</span>
+                      </li>
+                    </ul>
+                  </span>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <ul class="intro_ptxt">
+        <li>
+            <span toy;translatable="yes">Repairing CAN and other communications wiring is not recommended.</span>
+        </li>
+    </ul>
+    <dl>
+        <dd>
+            <dl>
+                <dt>
+                    <span class="intro_notice-dt">
+                        <span toy;translatable="yes">Notice:</span>
+                    </span>
+                </dt>
+                <dd style="margin-left:0">
+                  <span class="intro_notice-dd">
+                    <ul style="margin-top:0">
+                      <li>
+                          <span toy;translatable="yes">Changes to resistance due to repairs can make it impossible to send and receive normal signals.</span>
+                      </li>
+                    </ul>
+                  </span>
+                </dd>
+            </dl>
+        </dd>
+    </dl>
+    <table class="width100">
+        <tbody class="intro_ptxt">
+            <tr>
+                <td style="vertical-align: top;">
+                    <ul style="margin-top:0;">
+                        <li>
+                            <span toy;translatable="yes">Make sure there is more than 30 mm of wiring above and below the cut wire to be repaired. (Illustration A)</span>
+                        </li>
+                    </ul>
+                    <dl>
+                        <dd>
+                            <dl>
+                                <dt>
+                                    <span class="intro_notice-dt">
+                                        <span toy;translatable="yes">Notice:</span>
+                                    </span>
+                                </dt>
+                                <dd style="margin-left:0">
+                                  <span class="intro_notice-dd">
+                                    <ul style="margin-top:0">
+                                        <li>
+                                          <span toy;translatable="yes">This is to ensure heat shrink sleeve waterproofing and insulation properties.</span>
+                                        </li>
+                                    </ul>
+                                  </span>
+                                </dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </td>
+                <td style="text-align: right;">
+                    <img alt="NoImage"  src="intro/image/repair/B-011.png">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="width100">
+        <tbody class="intro_ptxt">
+            <tr>
+                <td style="vertical-align: top;">
+                    <ul style="margin-top:0;">
+                        <li>
+                            <span toy;translatable="yes">When repairing multiple spots on the same connector, ensure that neighboring wiring does not overlap the repair locations.</span>
+                        </li>
+                    </ul>
+                    <dl>
+                        <dd>
+                            <dl>
+                                <dt>
+                                    <span class="intro_notice-dt">
+                                        <span toy;translatable="yes">Notice:</span>
+                                    </span>
+                                </dt>
+                                <dd style="margin-left:0">
+                                  <span class="intro_notice-dd">
+                                    <ul style="margin-top:0">
+                                      <li>
+                                        <span toy;translatable="yes">When not changing the length of the wiring, it may not be possible to restore protective materials or clamps due to overlapping repair locations.</span>
+                                      </li>
+                                    </ul>
+                                  </span>
+                                </dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </td>
+                <td style="text-align: right;">
+                    <img alt="NoImage"  src="intro/image/repair/B-012.png">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="width100">
+        <tbody class="intro_ptxt">
+            <tr>
+                <td style="vertical-align: top;">
+                    <ul style="margin-top:0;">
+                        <li>
+                            <span toy;translatable="yes">When repairing wiring, cut the existing wiring and repair wire with to the same length. </span>
+                        </li>
+                    </ul>
+                    <dl>
+                        <dd>
+                            <dl>
+                                <dt>
+                                    <span class="intro_notice-dt">
+                                        <span toy;translatable="yes">Notice:</span>
+                                    </span>
+                                </dt>
+                                <dd style="margin-left:0">
+                                  <span class="intro_notice-dd">
+                                    <ul style="margin-top:0">
+                                      <li>
+                                          <span toy;translatable="yes">A harness that is too long may break due to vibration, resulting in a short circuit.</span>
+                                          <br>
+                                          <span toy;translatable="yes">Tension on the connector side resulting from vibration can deform the connector, causing insufficient pressure and malfunctions.</span>
+                                      </li>
+                                    </ul>
+                                  </span>
+                                </dd>
+                            </dl>
+                        </dd>
+                    </dl>
+                </td>
+                <td style="text-align: right;">
+                    <img alt="NoImage"  src="intro/image/repair/B-013.png">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

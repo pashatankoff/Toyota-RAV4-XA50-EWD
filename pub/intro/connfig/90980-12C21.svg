@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd"[
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_svg "http://www.w3.org/2000/svg">
+	<!ENTITY ns_xlink "http://www.w3.org/1999/xlink">
+	<!ENTITY st0 "fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st1 "fill:none;stroke:#000000;stroke-width:0.6;stroke-linecap:round;stroke-linejoin:round;">
+	<!ENTITY st2 "font-size:6px;">
+	<!ENTITY st3 "font-family:'Arial';">
+	<!ATTLIST svg
+		ewd:ver CDATA #IMPLIED
+		xmlns:ewd CDATA #FIXED "http://shcl.co.jp/ewd"
+		xmlns:a CDATA #FIXED "http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/">
+	<!ATTLIST g
+		ewd:pinNo CDATA #IMPLIED>
+]><!-- Generator: Adobe Illustrator 10.0, SVG Export Plug-In . SVG Version: 3.0.0 Build 77)  -->
+
+<svg height="94.868" onload="call_execInitLoadProc_svg('connector')" style="overflow:visible;enable-background:new 0 0 92.882 94.868" viewBox="0 0 92.882 94.868" width="92.882" xml:space="preserve" ewd:ver="2.3.2.17" xmlns="&ns_svg;" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/" xmlns:ewd="http://shcl.co.jp/ewd" xmlns:xlink="&ns_xlink;">
+<script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js"/>
+<g id="レイヤー_1">
+	<path d="M73.674,44.072c0,9.506-7.965,17.212-17.791,17.212H37.456c-9.826,0-17.792-7.706-17.792-17.212V33.995    c0-9.506,7.965-17.212,17.792-17.212h18.427c9.826,0,17.791,7.706,17.791,17.212V44.072z" style="&st1;"/>
+	<path d="M71.43,41.568c0,9.868-7.718,17.867-17.239,17.867H39.545c-9.521,0-17.24-7.999-17.24-17.867v-5.467    c0-9.867,7.719-17.867,17.24-17.867H54.19c9.521,0,17.239,8,17.239,17.867V41.568z" style="&st1;"/>
+	<path d="M67.203,50.06H26.399V27.083h40.804V50.06z" style="&st1;"/>
+	<path d="M46.801,50.06V27.083" style="&st1;"/>
+	<path d="M43.566,53.89v5.546" style="&st1;"/>
+	<path d="M50.169,54.021v5.414" style="&st1;"/>
+	<path d="M43.566,56.795h6.603" style="&st1;"/>
+	<path d="M43.566,55.21h6.603" style="&st1;"/>
+	<path d="M43.83,18.235v5.694" style="&st1;"/>
+	<path d="M50.212,23.929v-5.694" style="&st1;"/>
+	<path d="M43.83,20.397h6.382" style="&st1;"/>
+	<path d="M43.83,22.288h6.382" style="&st1;"/>
+	<path d="M27.313,58.213c-9.896-0.377-17.807-8.83-17.807-19.202c0-10.396,7.948-18.863,17.876-19.204" style="&st1;"/>
+	<path d="M65.955,19.806c9.944,0.323,17.909,8.798,17.909,19.205c0,10.381-7.925,18.84-17.834,19.204" style="&st1;"/>
+	<path d="M3.964,68.898v-8.864h26.824" style="&st1;"/>
+	<path d="M89.257,68.898v25.47H3.964v-25.47" style="&st0;"/>
+	<path d="M62.551,60.034h26.706v8.864" style="&st1;"/>
+	<path d="M65.826,58.347h24.153v1.688h-0.723" style="&st1;"/>
+	<path d="M3.964,60.034H3.121v-1.688h24.392" style="&st1;"/>
+	<path d="M86.361,2.1h6.021v66.798h-3.125" style="&st0;"/>
+	<path d="M14.873,2.1h71.489" style="&st1;"/>
+	<path d="M0.5,2.1h8.493" style="&st1;"/>
+	<path d="M3.964,68.898H0.5V2.1" style="&st0;"/>
+	<path d="M0.5,7.029h91.882" style="&st1;"/>
+	<path d="M0.5,2.1V0.5h84.261l1.601,1.6" style="&st0;"/>
+	<path d="M8.993,0.5v6.529" style="&st1;"/>
+	<path d="M14.873,0.5v6.529" style="&st1;"/>
+	<path d="M22.4,2.1v4.929" style="&st1;"/>
+	<path d="M36.042,16.838v-6.761h21.952v6.827" style="&st1;"/>
+	<path d="M36.042,16.838h-3.92" style="&st1;"/>
+	<path d="M32.122,16.838v-6.761" style="&st1;"/>
+	<path d="M32.122,11.802H14.403" style="&st1;"/>
+	<path d="M14.403,10.077v4.701" style="&st1;"/>
+	<path d="M17.147,11.802v11.654" style="&st1;"/>
+	<path d="M9.505,39.011v19.336" style="&st1;"/>
+	<path d="M5.231,29.965c0-6.592,3.718-12.315,9.171-15.188" style="&st1;"/>
+	<path d="M5.231,29.965v28.382" style="&st1;"/>
+	<path d="M9.508,50.249c-1.996-1.221-3.529-3.123-4.276-5.383" style="&st1;"/>
+	<path d="M7.472,36.352v-3.866h3.129" style="&st1;"/>
+	<path d="M9.506,44.761H7.472v-4.06" style="&st1;"/>
+	<path d="M5.231,37.769c0-0.782,0.635-1.417,1.417-1.417h3.034" style="&st1;"/>
+	<path d="M9.577,40.701H6.648c-0.783,0-1.417-0.635-1.417-1.417" style="&st1;"/>
+	<path d="M61.25,16.838v-6.761" style="&st1;"/>
+	<path d="M61.25,11.802h17.719" style="&st1;"/>
+	<path d="M78.969,10.077v4.701" style="&st1;"/>
+	<path d="M76.225,11.802v11.654" style="&st1;"/>
+	<path d="M83.865,39.011v19.336" style="&st1;"/>
+	<path d="M88.141,29.965c0-6.592-3.719-12.315-9.172-15.188" style="&st1;"/>
+	<path d="M88.141,29.965v28.382" style="&st1;"/>
+	<path d="M83.863,50.249c1.996-1.221,3.529-3.123,4.276-5.383" style="&st1;"/>
+	<path d="M85.899,36.352v-3.866h-3.129" style="&st1;"/>
+	<path d="M83.865,44.761h2.034v-4.06" style="&st1;"/>
+	<path d="M88.141,37.769c0-0.782-0.635-1.417-1.418-1.417h-3.033" style="&st1;"/>
+	<path d="M83.795,40.701h2.928c0.783,0,1.418-0.635,1.418-1.417" style="&st1;"/>
+	<g ewd:pinNo="1">
+		<text transform="matrix(1 0 0 1 35.1538 41.0566)"><tspan style="&st3; &st2;" x="0" y="0">1</tspan></text>
+	</g>
+	<g ewd:pinNo="2">
+		<text transform="matrix(1 0 0 1 55.251 40.7344)"><tspan style="&st3; &st2;" x="0" y="0">2</tspan></text>
+	</g>
+</g>
+</svg>

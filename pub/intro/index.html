@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toyota RAV4 EWD (EM3620) — local mirror · INTRO01</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#fafafa;color:#222}
+header{background:#123250;color:#fff;padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+a.nav{color:#9fd0ff;text-decoration:none;border:1px solid #2a4a75;padding:4px 9px;border-radius:4px;font-size:12px}
+a.nav:hover{background:#1c3a5c;color:#fff}
+a.nav.active{background:#fff;color:#123250;font-weight:bold}
+iframe{width:100%;height:calc(100vh - 56px);border:0;background:#fff}
+.badge{font-size:11px;color:#8fc0ec}
+</style>
+</head>
+<body>
+<header>
+  <h1>TOYOTA RAV4 / RAV4 Hybrid — EWD (EM3620)</h1>
+  <div class="tabs"><a class="nav" href="intro.html"">&nbsp;Introduction&nbsp;</a><a class="nav" href="glossary.html"">&nbsp;Glossary of Terms&nbsp;</a><a class="nav" href="wh_intro.html"">&nbsp;Wire Harness Intro&nbsp;</a><a class="nav" href="guide.html"">&nbsp;Repair Guidelines&nbsp;</a><a class="nav" href="repair.html"">&nbsp;Repair Procedures&nbsp;</a></div>
+  <span class="badge">local mirror · Introduction (INTRO01)</span>
+</header>
+<iframe id="frame" src="intro.html"></iframe>
+<script>
+var links=[].slice.call(document.querySelectorAll('a.nav'));
+links.forEach(function(a){
+  if(a.href.split('/').pop().split('#')[0]==location.search.split('p=')[1]){a.classList.add('active');}
+});
+</script>
+</body>
+</html>
