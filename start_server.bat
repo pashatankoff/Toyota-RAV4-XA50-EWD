@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Toyota RAV4 EWD - local server
+title Toyota-RAV4-XA50 EWD - local server
 cd /d "%~dp0pub\intro"
 
 where py >nul 2>nul
@@ -17,7 +17,7 @@ if %errorlevel% neq 0 (
 )
 
 echo ============================================================
-echo  Toyota RAV4 EWD (EM3620) - локальный сервер
+echo  Toyota-RAV4-XA50 EWD (Electrical Wiring Diagram) - локальный сервер
 echo  Сайт:  http://127.0.0.1:8731/ewd.html
 echo  Остановка: закройте окно "EWD Server"
 echo ============================================================
