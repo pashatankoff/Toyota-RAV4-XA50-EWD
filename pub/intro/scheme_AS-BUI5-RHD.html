@@ -3,26 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audio System (Built-in Type Amplifier) (NEAR AND MIDDLE EAST, AFRICA) (RHD) (SYSSYS258)</title>
+<title>Audio System (Built-in Type Amplifier) (NEAR AND MIDDLE EAST, AFRICA) (RHD) (SYS258)</title>
 <style>
 :root{--head:#123250}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6f8;color:#222}
-header{background:var(--head);color:#fff;padding:9px 16px;font-size:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6f8;color:#222;display:flex;flex-direction:column}
+header{background:var(--head);color:#fff;padding:8px 16px;font-size:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
 header .b{font-weight:700}
 header .s{font-size:11.5px;color:#9fd0ff}
-.scroll{overflow:auto;background:#fff;padding:14px;display:flex;gap:14px;align-items:flex-start;height:calc(100vh - 56px)}
-.strip{flex:0 0 auto;margin:0;border:1px solid #d5dee8;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.strip figcaption{font-size:11px;color:#5a6b7a;padding:5px 8px;background:#f0f4f8;border-bottom:1px solid #d5dee8}
-.strip svg{display:block;height:calc(100vh - 120px);width:auto;max-width:none}
+.zoom{margin-left:auto;display:flex;gap:6px;align-items:center}
+#ewdInfo{background:#0d2740;border:1px solid #2d6098;border-radius:4px;padding:4px 12px;font-size:12.5px;color:#ffe08a;min-width:120px;min-height:22px}
+.zoom button{background:#1f4a72;color:#fff;border:0;border-radius:4px;padding:5px 11px;font-size:13px;cursor:pointer}
+.zoom button:hover{background:#2d6098}
+.stage{flex:1 1 auto;overflow:auto;background:#fff;padding:16px}
+.canvas{position:relative;margin:0 auto;transform-origin:top left;box-shadow:0 1px 6px rgba(0,0,0,.12);background:#fff}
+.canvas svg{width:100%;height:100%;display:block}
+.canvas svg path,.canvas svg text,.canvas svg rect,.canvas svg circle,.canvas svg ellipse,.canvas svg line,.canvas svg polygon,.canvas svg g{cursor:pointer}
+.bottombar{position:fixed;right:18px;bottom:16px;z-index:40;display:flex;gap:8px;align-items:center}
+#selHint{font-size:11px;color:#5b6b7c;background:#eef3f8;border:1px solid #d5dee8;border-radius:4px;padding:6px 10px}
+#btnDetail{background:#e88517;color:#fff;border:0;border-radius:5px;padding:9px 18px;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#btnDetail:hover:not(:disabled){background:#cf7411}
+#btnDetail:disabled{background:#b9c2cc;color:#f2f4f6;cursor:not-allowed;box-shadow:none}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);z-index:60;display:flex;align-items:center;justify-content:center}
+.modal-content{background:#fff;border-radius:8px;width:min(760px,92vw);max-height:84vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+.modal-head{background:#123250;color:#fff;padding:11px 16px;display:flex;align-items:center;font-size:14px;font-weight:600}
+.modal-head .x{margin-left:auto;background:#1f4a72;border:0;color:#fff;border-radius:4px;width:26px;height:26px;font-size:16px;cursor:pointer}
+#detailBody{padding:12px 16px;overflow:auto}
+#detailBody table{border-collapse:collapse;width:100%;font-size:12.5px;margin-bottom:10px}
+#detailBody th,#detailBody td{border:1px solid #d5dee8;padding:5px 8px;text-align:left}
+#detailBody th{background:#eef3f8;color:#123250}
+#detailBody .sw{display:inline-block;width:26px;height:12px;border:1px solid #999;border-radius:2px;vertical-align:middle;margin-right:6px}
+#detailBody .cmp{font-weight:700;color:#123250;font-size:14px;margin:6px 0 6px}
+
+/* ---- widened component detail + connector reference ---- */
+.modal-content{width:min(1320px,96vw);max-height:92vh}
+#detailBody{font-size:13px}
+#detailBody .dHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#detailBody .dTitle{font-size:18px;font-weight:700;color:#123250}
+#detailBody .src{color:#888;font-size:11px;margin-top:2px}
+#detailBody .strip{margin:8px 0 2px}
+#detailBody .chip{display:inline-block;background:#eef3ff;border:1px solid #b9c9ef;border-radius:10px;padding:1px 9px;margin:2px 3px 2px 0;font-size:11px;color:#234}
+#detailBody .connSec{border-top:1px solid #d5dee8;margin-top:12px;padding-top:10px}
+#detailBody .connHead{display:flex;gap:12px;align-items:flex-start}
+#detailBody .connImg{width:120px;max-height:110px;object-fit:contain;cursor:zoom-in;border:1px solid #d5dee8;border-radius:6px;background:#fff;padding:2px;flex:none;transition:width .3s ease,max-height .3s ease,box-shadow .3s ease}
+#detailBody .connImg.big{width:560px;max-width:62vw;max-height:560px;cursor:zoom-out;box-shadow:0 8px 30px rgba(0,0,0,.35);position:relative;z-index:5}
+#detailBody .connMeta{line-height:1.6}
+#detailBody table.pt{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
+#detailBody table.pt th,#detailBody table.pt td{border:1px solid #d5dee8;padding:3px 7px;text-align:left;vertical-align:top}
+#detailBody table.pt th{background:#eef3f8;color:#123250}
+#detailBody table.pt tr:nth-child(even){background:#f7f9fc}
+#detailBody td.pin{font-weight:700;color:#0a4a8a}
+#detailBody td.pin.sub{color:#9ab;font-weight:400}
+#detailBody td.sym{font-weight:700;color:#0a7a3e}
+#detailBody td.en{color:#246}
+#detailBody td.vn{color:#a05a00}
+#detailBody .mono{font-family:Consolas,monospace}
+#detailBody .small{color:#888;font-size:12px;margin:4px 0}
+#detailBody .fstd{font-size:10px;border-radius:6px;padding:0 6px;white-space:nowrap;background:#e2f4e2;color:#176b2c;border:1px solid #a7d8a7}
+#detailBody .fmod{font-size:10px;border-radius:6px;padding:0 6px;white-space:nowrap;background:#fff1da;color:#8a5a00;border:1px solid #e2c48a}
+#detailBody details{margin-top:6px}
+#detailBody summary{cursor:pointer;font-weight:600;color:#123250}
+#detailBody .legend{margin-top:12px;padding:8px 10px;background:#fffbe6;border:1px solid #e6d98a;border-radius:6px;font-size:12px;line-height:1.7}
+#detailBody .btnP{background:#2c5f8a;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:12px;cursor:pointer;white-space:nowrap}
+#detailBody .btnS{background:#eaf2fa;color:#2c5f8a;border:1px solid #2c5f8a;border-radius:5px;padding:3px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
+#imgLb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);z-index:300;cursor:zoom-out}
+#imgLb img{max-width:94vw;max-height:94vh;background:#fff;padding:8px;border-radius:8px}
+#fbModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,25,40,.6);z-index:250;padding:16px}
+#fbModal .fbBox{background:#fff;border-radius:12px;width:min(1150px,95vw);max-height:92vh;overflow:auto;padding:14px}
+#fbModal .fbHead{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+#fbModal .fbWrap{background:#fff;border:1px solid #d5dee8;border-radius:8px;padding:6px}
+#fbModal .fbNote{margin-top:8px;font-size:12px;color:#666}
 </style>
+<script src="ewd_data.js?v=2"></script>
+<script src="ewd_fetch_shim.js?v=3"></script>
 </head>
 <body>
-<header><span class="b">Audio System (Built-in Type Amplifier) (NEAR AND MIDDLE EAST, AFRICA) (RHD) (SYSSYS258)</span><span class="s">System Circuit · AV · fig AS-BUI5-RHD · 13/13 divisions</span></header>
-<div class="scroll"><figure class="strip"><figcaption>AS-BUI5-RHD_00</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+<header><span class="b">Audio System (Built-in Type Amplifier) (NEAR AND MIDDLE EAST, AFRICA) (RHD) (SYS258)</span><span class="s">System Circuit · 13 layers · 72 components</span>
+  <span class="zoom">
+    <span id="ewdInfo">— кликните по элементу —</span>
+    <button onclick="zoom(-1)" title="Zoom out">&#8722;</button>
+    <button onclick="fit()" title="Fit">Fit</button>
+    <button onclick="zoom(1)" title="Zoom in">+</button>
+  </span>
+</header>
+<div class="stage" id="stage"><div class="canvas" id="canvas" style="width:5587.15px;height:721px"><svg viewBox="0 0 5587.15 721" xmlns="http://www.w3.org/2000/svg">
+<g class="layer">
   <script type="text/javascript" xlink:href="../../../../../system/js/ewd/fig/svgfig.js" />
   <defs>
     <font horiz-adv-x="1229">
@@ -1233,12 +1299,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
     
     
   </g>
-</svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_01</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+</g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -1297,12 +1359,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
         <text transform="matrix(0 -1 1 0 66.4761 189.9229)" style="font-family:'Arial'; font-size:6px;">G91</text>
         <text transform="matrix(0 -1 1 0 73.563 189.9229)" style="font-family:'Arial'; font-size:6px;" ewd:textID="28">No. 8 Junction<tspan x="0" dy="6">Connector</tspan></text>
       </g>
-    </g><text transform="matrix(0 -1 1 0 45.9399 145.5269)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 45.9399 222.2276)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 45.9399 320.271)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 130.979 142.8594)" style="font-family:'Arial'; font-size:6px;">LG</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_02</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 45.9399 145.5269)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 45.9399 222.2276)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 45.9399 320.271)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 130.979 142.8594)" style="font-family:'Arial'; font-size:6px;">LG</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -1645,12 +1703,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
         <text transform="matrix(1 0 0 1 3346.5864 32.0459)" style="font-family:'Arial'; font-size:6px;" ewd:textID="32">Radio Receiver Assembly</text>
         <text transform="matrix(1 0 0 1 3346.5864 24.959)" style="font-family:'Arial'; font-size:6px;">G65(B), G178(J), G67(N), G66(O)</text>
       </g>
-    </g><text transform="matrix(0 -1 1 0 479.6416 680.4375)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 590.1929 680.4375)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 717.7524 110.6758)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 717.7671 178.7319)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 309.562 125.8433)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 394.6021 107.6758)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 479.6416 110.6758)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 590.2085 178.7319)" style="font-family:'Arial'; font-size:6px;">W-B</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_03</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 479.6416 680.4375)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 590.1929 680.4375)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 717.7524 110.6758)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 717.7671 178.7319)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 309.562 125.8433)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 394.6021 107.6758)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 479.6416 110.6758)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 590.2085 178.7319)" style="font-family:'Arial'; font-size:6px;">W-B</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -1662,12 +1716,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
   
 <g ewd:figtype="comment" ewd:code="#" ewd:figID="1004">
       <text transform="matrix(1 0 0 1 1248.4902 413.0396)" style="font-family:'Arial'; font-size:6px;" ewd:textID="1"># : There is no wire color information</text>
-    </g><text transform="matrix(0 -1 1 0 836.8081 107.6758)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 938.8569 108.8462)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 836.8228 175.7319)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 938.8716 176.9024)" style="font-family:'Arial'; font-size:6px;">LG</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_04</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 836.8081 107.6758)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 938.8569 108.8462)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 836.8228 175.7319)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 938.8716 176.9024)" style="font-family:'Arial'; font-size:6px;">LG</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -1759,12 +1809,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <g ewd:figtype="comment">
         <text id="shtext14" transform="matrix(0 -1 1 0 1336.5347 127.0247)" style="font-family:'Arial'; font-size:6px;" ewd:textID="2">(Shielded)</text>
       </g>
-    </g></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_05</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -1955,12 +2001,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <text id="sub6_11_" transform="matrix(1 0 0 1 1842.3315 585.5366)" style="font-family:'Arial'; font-size:6px;">(*16)</text>
     </g><g ewd:figtype="commref" ewd:code="" ewd:comment="15" ewd:figID="2002">
       <text id="sub7_9_" transform="matrix(1 0 0 1 1842.3315 574.2144)" style="font-family:'Arial'; font-size:6px;">(*15)</text>
-    </g><text transform="matrix(0 -1 1 0 1974.332 302.4248)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 2059.3711 208.5493)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 2059.3711 302.4248)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 1829.7598 116.1919)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1889.2871 116.1919)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2185.9346 111.8643)" style="font-family:'Arial'; font-size:6px;">LA-G</text><text transform="matrix(0 -1 1 0 2228.4541 111.1992)" style="font-family:'Arial'; font-size:6px;">LA-L</text><text transform="matrix(0 -1 1 0 2185.9346 213.5786)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2228.4541 216.0776)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2185.9346 300.6187)" style="font-family:'Arial'; font-size:6px;">LA-BE</text><text transform="matrix(0 -1 1 0 2228.4541 298.7832)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2185.9346 500.542)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 2228.4541 498.8735)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2228.4541 419.6733)" style="font-family:'Arial'; font-size:6px;">LA-BE</text><text transform="matrix(0 -1 1 0 2185.9346 419.6445)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 1829.7598 209.7354)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1829.7598 307.9448)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 1829.7598 405.3228)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1829.7598 524.3774)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1974.3262 208.9048)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 1974.3262 115.0288)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1841.0986 211.7378)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 305.2788)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 407.3252)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 526.3799)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1985.665 211.7378)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1985.6719 305.2578)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 2070.71 211.7148)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 2070.71 305.2578)" style="font-family:'Arial'; font-size:6px;">(*8)</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_06</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 1974.332 302.4248)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 2059.3711 208.5493)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 2059.3711 302.4248)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 1829.7598 116.1919)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1889.2871 116.1919)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2185.9346 111.8643)" style="font-family:'Arial'; font-size:6px;">LA-G</text><text transform="matrix(0 -1 1 0 2228.4541 111.1992)" style="font-family:'Arial'; font-size:6px;">LA-L</text><text transform="matrix(0 -1 1 0 2185.9346 213.5786)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2228.4541 216.0776)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2185.9346 300.6187)" style="font-family:'Arial'; font-size:6px;">LA-BE</text><text transform="matrix(0 -1 1 0 2228.4541 298.7832)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2185.9346 500.542)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 2228.4541 498.8735)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2228.4541 419.6733)" style="font-family:'Arial'; font-size:6px;">LA-BE</text><text transform="matrix(0 -1 1 0 2185.9346 419.6445)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 1829.7598 209.7354)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1829.7598 307.9448)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 1829.7598 405.3228)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1829.7598 524.3774)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 1974.3262 208.9048)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 1974.3262 115.0288)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 1841.0986 211.7378)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 305.2788)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 407.3252)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1841.0986 526.3799)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1985.665 211.7378)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 1985.6719 305.2578)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 2070.71 211.7148)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 2070.71 305.2578)" style="font-family:'Arial'; font-size:6px;">(*8)</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2104,12 +2146,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2398.32,454.96 L 2394.07, 459.21 L 2389.82, 454.96" />
       <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2398.32,457.79 L 2394.07, 462.05 L 2389.82, 457.79" />
       <path style="fill:none;stroke:#000000;stroke-width:0.85;" d="M 2384.15,462.05 L 2403.99, 462.05 L 2403.99, 470.55 L 2384.15, 470.55 L 2384.15, 462.05" />
-    </g><text transform="matrix(0 -1 1 0 2526.0908 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2568.6104 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-Y</text><text transform="matrix(0 -1 1 0 2526.0908 214.4092)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2568.6104 215.5796)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 2526.0908 301.1167)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2568.6104 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2687.665 128.7051)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2730.1846 129.3701)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2687.665 213.7442)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2730.1846 215.5796)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 2687.665 301.1167)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2730.1846 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2347.5088 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2390.0283 112.3623)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2347.5088 500.542)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 2390.0283 498.8735)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2347.5088 419.8389)" style="font-family:'Arial'; font-size:6px;">LA-BR</text><text transform="matrix(0 -1 1 0 2390.0283 417.6724)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2347.5088 298.6177)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2390.0283 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_07</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 2526.0908 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2568.6104 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-Y</text><text transform="matrix(0 -1 1 0 2526.0908 214.4092)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2568.6104 215.5796)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 2526.0908 301.1167)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2568.6104 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2687.665 128.7051)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2730.1846 129.3701)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2687.665 213.7442)" style="font-family:'Arial'; font-size:6px;">LA-R</text><text transform="matrix(0 -1 1 0 2730.1846 215.5796)" style="font-family:'Arial'; font-size:6px;">LA-LG</text><text transform="matrix(0 -1 1 0 2687.665 301.1167)" style="font-family:'Arial'; font-size:6px;">LA-GR</text><text transform="matrix(0 -1 1 0 2730.1846 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2347.5088 111.5317)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2390.0283 112.3623)" style="font-family:'Arial'; font-size:6px;">LA-W</text><text transform="matrix(0 -1 1 0 2347.5088 500.542)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 2390.0283 498.8735)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 2347.5088 419.8389)" style="font-family:'Arial'; font-size:6px;">LA-BR</text><text transform="matrix(0 -1 1 0 2390.0283 417.6724)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2347.5088 298.6177)" style="font-family:'Arial'; font-size:6px;">LA-B</text><text transform="matrix(0 -1 1 0 2390.0283 299.4482)" style="font-family:'Arial'; font-size:6px;">LA-W</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2151,12 +2189,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
         <text transform="matrix(0 -1 1 0 3107.8838 308.9775)" style="font-family:'Arial'; font-size:6px;">G94</text>
         <text transform="matrix(0 -1 1 0 3114.9707 308.9775)" style="font-family:'Arial'; font-size:6px;" ewd:textID="16">No. 11 Junction Connector</text>
       </g>
-    </g><text transform="matrix(0 -1 1 0 2900.2578 126.3643)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 3087.3438 125.8662)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 2976.7969 191.5493)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 3087.3438 244.9214)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 2900.2803 262.4248)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 3087.3477 361.6279)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3140.751 645.0708)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3191.7759 645.061)" style="font-family:'Arial'; font-size:6px;">L</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_08</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 2900.2578 126.3643)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 3087.3438 125.8662)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 2976.7969 191.5493)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 3087.3438 244.9214)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 2900.2803 262.4248)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 3087.3477 361.6279)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3140.751 645.0708)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3191.7759 645.061)" style="font-family:'Arial'; font-size:6px;">L</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2320,12 +2354,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <g ewd:figtype="comment">
         <text id="shtext10" transform="matrix(0 -1 1 0 3591.9141 424.6731)" style="font-family:'Arial'; font-size:6px;" ewd:textID="2">(Shielded)</text>
       </g>
-    </g></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_09</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2527,12 +2557,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <text transform="matrix(1 0 0 1 4021.2144 543.7651)" style="font-family:'Arial'; font-size:6px;" ewd:textID="3">*7 : Gasoline Model</text>
     </g><g ewd:figtype="comment" ewd:code="8" ewd:figID="1002">
       <text transform="matrix(1 0 0 1 4021.2144 552.269)" style="font-family:'Arial'; font-size:6px;" ewd:textID="4">*8 : HV Model</text>
-    </g><text transform="matrix(0 -1 1 0 4039.7959 117.3677)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4099.3232 116.1973)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3633 106.8633)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4226.8828 107.6939)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 3852.71 106.8633)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 3895.2119 107.6768)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3447 219.9351)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 4226.8633 218.2666)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3486 296.4702)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 4226.8682 294.8018)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4039.792 319.4302)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4099.3193 320.2607)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4039.792 231.8906)" style="font-family:'Arial'; font-size:6px;">G</text><text transform="matrix(0 -1 1 0 4099.3193 232.3887)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 3982.6064 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3931.582 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_10</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 4039.7959 117.3677)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4099.3232 116.1973)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3633 106.8633)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4226.8828 107.6939)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 3852.71 106.8633)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 3895.2119 107.6768)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3447 219.9351)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 4226.8633 218.2666)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4184.3486 296.4702)" style="font-family:'Arial'; font-size:6px;">GR</text><text transform="matrix(0 -1 1 0 4226.8682 294.8018)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4039.792 319.4302)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4099.3193 320.2607)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4039.792 231.8906)" style="font-family:'Arial'; font-size:6px;">G</text><text transform="matrix(0 -1 1 0 4099.3193 232.3887)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 3982.6064 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 3931.582 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2725,12 +2751,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
       <text transform="matrix(1 0 0 1 4710.186 47.6108)" style="font-family:'Arial'; font-size:6px;" ewd:textID="3">*7 : Gasoline Model</text>
     </g><g ewd:figtype="comment" ewd:code="8" ewd:figID="1000">
       <text transform="matrix(1 0 0 1 4710.186 56.1148)" style="font-family:'Arial'; font-size:6px;" ewd:textID="4">*8 : HV Model</text>
-    </g><text transform="matrix(0 -1 1 0 4294.8984 106.8862)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4337.418 106.8862)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4388.4541 100.3604)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 4430.9736 99.1899)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4355 218.2666)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4430.9541 217.1035)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4388.4355 319.4829)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4430.9541 320.3135)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 421.479)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4430.9746 422.3096)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 517.0239)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 4430.9746 515.8535)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4601.2061 175.082)" style="font-family:'Arial'; font-size:6px;">R</text><text transform="matrix(0 -1 1 0 4635.2217 175.7471)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4516.167 401.6909)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4550.1826 402.5215)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4516.167 447.0444)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4550.1826 447.875)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4660.7334 403.6919)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4601.2168 508.522)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4635.2324 507.3516)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4694.7598 175.6963)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4694.7627 412.978)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4694.7627 293.9189)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4694.7627 506.522)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4745.7861 507.3525)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4745.7725 412.6943)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4706.1006 296.752)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4561.5366 449.8247)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4561.5366 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4527.52 449.8247)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4527.52 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4672.0874 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4706.1006 509.355)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4706.1006 415.8111)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(1 0 0 1 4458.8633 687.5903)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4458.5308 636.5669)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4457.7002 619.5591)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 608.5659)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4430.9746 609.3965)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4512.8882 687.5806)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4512.5557 636.5571)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4511.7251 619.5493)" style="font-family:'Arial'; font-size:6px;">W</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_11</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 4294.8984 106.8862)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4337.418 106.8862)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4388.4541 100.3604)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 4430.9736 99.1899)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4355 218.2666)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4430.9541 217.1035)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4388.4355 319.4829)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4430.9541 320.3135)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 421.479)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4430.9746 422.3096)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 517.0239)" style="font-family:'Arial'; font-size:6px;">LG</text><text transform="matrix(0 -1 1 0 4430.9746 515.8535)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4601.2061 175.082)" style="font-family:'Arial'; font-size:6px;">R</text><text transform="matrix(0 -1 1 0 4635.2217 175.7471)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4516.167 401.6909)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4550.1826 402.5215)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4516.167 447.0444)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4550.1826 447.875)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4660.7334 403.6919)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4601.2168 508.522)" style="font-family:'Arial'; font-size:6px;">SB</text><text transform="matrix(0 -1 1 0 4635.2324 507.3516)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4694.7598 175.6963)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4694.7627 412.978)" style="font-family:'Arial'; font-size:6px;">P</text><text transform="matrix(0 -1 1 0 4694.7627 293.9189)" style="font-family:'Arial'; font-size:6px;">V</text><text transform="matrix(0 -1 1 0 4694.7627 506.522)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4745.7861 507.3525)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4745.7725 412.6943)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4706.1006 296.752)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4561.5366 449.8247)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4561.5366 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4527.52 449.8247)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4527.52 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4672.0874 404.4702)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4706.1006 509.355)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4706.1006 415.8111)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(1 0 0 1 4458.8633 687.5903)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4458.5308 636.5669)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4457.7002 619.5591)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4388.4551 608.5659)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 4430.9746 609.3965)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4512.8882 687.5806)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4512.5557 636.5571)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4511.7251 619.5493)" style="font-family:'Arial'; font-size:6px;">W</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2843,12 +2865,8 @@ header .s{font-size:11.5px;color:#9fd0ff}
         <text transform="matrix(1 0 0 1 5353.6587 487.0356)" style="font-family:'Arial'; font-size:6px;">G18(A)</text>
         <text transform="matrix(1 0 0 1 5353.6587 494.1216)" style="font-family:'Arial'; font-size:6px;" ewd:textID="7">Combination Meter Assembly</text>
       </g>
-    </g><text transform="matrix(0 -1 1 0 5105.7734 515.1733)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 5063.2539 514.8408)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 5148.293 516.0039)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5241.8359 251.1177)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4839.3271 395.9702)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4873.3428 396.8008)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4839.3271 506.522)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4873.3428 507.3525)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4850.6704 398.8003)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4850.666 509.355)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4884.686 398.8032)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4884.6816 509.355)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4757.124 509.355)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4757.125 415.8111)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(1 0 0 1 5040.0957 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4989.0713 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 5039.7632 636.5688)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4988.7388 636.5688)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 5038.9326 619.561)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4987.9082 619.561)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 5038.9326 143.3423)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4987.9082 143.3423)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5063.2529 260.7847)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5241.8359 140.5669)" style="font-family:'Arial'; font-size:6px;">L</text></svg>
-</figure>
-<figure class="strip"><figcaption>AS-BUI5-RHD_12</figcaption>
-<!-- Generator: Adobe Illustrator 18.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-
-<svg version="1.0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 5587.15 721" xml:space="preserve" width="5587.15" height="721" xmlns:ewd="http://shcl.co.jp/ewd" ewd:ver="2.3.2.17">
+    </g><text transform="matrix(0 -1 1 0 5105.7734 515.1733)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 5063.2539 514.8408)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 5148.293 516.0039)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5241.8359 251.1177)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(0 -1 1 0 4839.3271 395.9702)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4873.3428 396.8008)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4839.3271 506.522)" style="font-family:'Arial'; font-size:6px;">Y</text><text transform="matrix(0 -1 1 0 4873.3428 507.3525)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 4850.6704 398.8003)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4850.666 509.355)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4884.686 398.8032)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4884.6816 509.355)" style="font-family:'Arial'; font-size:6px;">(*8)</text><text transform="matrix(0 -1 1 0 4757.124 509.355)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(0 -1 1 0 4757.125 415.8111)" style="font-family:'Arial'; font-size:6px;">(*7)</text><text transform="matrix(1 0 0 1 5040.0957 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 4989.0713 687.5923)" style="font-family:'Arial'; font-size:6px;">L</text><text transform="matrix(1 0 0 1 5039.7632 636.5688)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 4988.7388 636.5688)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(1 0 0 1 5038.9326 619.561)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4987.9082 619.561)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 5038.9326 143.3423)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(1 0 0 1 4987.9082 143.3423)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5063.2529 260.7847)" style="font-family:'Arial'; font-size:6px;">W</text><text transform="matrix(0 -1 1 0 5241.8359 140.5669)" style="font-family:'Arial'; font-size:6px;">L</text></g>
+<g class="layer">
   
   <defs>
     <font horiz-adv-x="1229">
@@ -2873,53 +2891,459 @@ header .s{font-size:11.5px;color:#9fd0ff}
         <text transform="matrix(0 -1 1 0 5330.415 198.4268)" style="font-family:'Arial'; font-size:6px;">G92</text>
         <text transform="matrix(0 -1 1 0 5337.502 198.4268)" style="font-family:'Arial'; font-size:6px;" ewd:textID="29">No. 9 Junction <tspan x="0" dy="6">Connector</tspan></text>
       </g>
-    </g><text transform="matrix(0 -1 1 0 5301.3633 519.0039)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 5309.8662 251.4502)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 5309.8662 141.0649)" style="font-family:'Arial'; font-size:6px;">R</text><text transform="matrix(0 -1 1 0 5301.3828 680.4736)" style="font-family:'Arial'; font-size:6px;">W-B</text></svg>
-</figure></div>
-<style>.scroll{cursor:grab}</style>
+    </g><text transform="matrix(0 -1 1 0 5301.3633 519.0039)" style="font-family:'Arial'; font-size:6px;">W-B</text><text transform="matrix(0 -1 1 0 5309.8662 251.4502)" style="font-family:'Arial'; font-size:6px;">B</text><text transform="matrix(0 -1 1 0 5309.8662 141.0649)" style="font-family:'Arial'; font-size:6px;">R</text><text transform="matrix(0 -1 1 0 5301.3828 680.4736)" style="font-family:'Arial'; font-size:6px;">W-B</text></g>
+</svg></div></div>
+<div class="bottombar">
+  <span id="selHint">Ctrl/Shift+клик — мультивыбор</span>
+  <button id="btnDetail" disabled onclick="openDetail()">Component Detail</button>
+</div>
+<div class="modal" id="detailModal" style="display:none" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-content">
+    <div class="modal-head"><span id="detailTitle">Component Detail</span><button class="x" onclick="closeDetail()">&times;</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+<script>var CONNECT={"G72": [{"pin": "6", "color": "B", "commtxt": "", "dest": "G67", "destpin": "9"}, {"pin": "21", "color": "W", "commtxt": "", "dest": "G67", "destpin": "10"}, {"pin": "7", "color": "W", "commtxt": "", "dest": "G96", "destpin": "21"}, {"pin": "22", "color": "R", "commtxt": "", "dest": "G96", "destpin": "10"}, {"pin": "17", "color": "W", "commtxt": "", "dest": "G103", "destpin": "11"}, {"pin": "17", "color": "W", "commtxt": "", "dest": "G168", "destpin": "12"}, {"pin": "18", "color": "SB", "commtxt": "", "dest": "G103", "destpin": "1"}, {"pin": "18", "color": "SB", "commtxt": "", "dest": "G168", "destpin": "1"}, {"pin": "8", "color": "W", "commtxt": "", "dest": "G102", "destpin": "18"}, {"pin": "23", "color": "P", "commtxt": "", "dest": "G102", "destpin": "8"}], "G18": [{"pin": "9", "color": "B", "commtxt": "", "dest": "GN4", "destpin": "18"}, {"pin": "25", "color": "W", "commtxt": "", "dest": "GN4", "destpin": "17"}, {"pin": "36", "color": "L", "commtxt": "", "dest": "G94", "destpin": "7"}, {"pin": "38", "color": "L", "commtxt": "", "dest": "4D", "destpin": "32"}, {"pin": "22", "color": "B", "commtxt": "", "dest": "G92", "destpin": "17"}, {"pin": "23", "color": "W-B", "commtxt": "", "dest": "GD", "destpin": ""}], "GN4": [{"pin": "18", "color": "LG", "commtxt": "", "dest": "N52", "destpin": "2"}, {"pin": "16", "color": "P", "commtxt": "", "dest": "G96", "destpin": "1"}, {"pin": "17", "color": "W", "commtxt": "", "dest": "N52", "destpin": "8"}, {"pin": "15", "color": "W", "commtxt": "", "dest": "G96", "destpin": "12"}], "N52": [{"pin": "1", "color": "B", "commtxt": "", "dest": "GN4", "destpin": "16"}, {"pin": "7", "color": "W", "commtxt": "", "dest": "GN4", "destpin": "15"}], "G96": [{"pin": "3", "color": "W", "commtxt": "", "dest": "G105", "destpin": "9"}, {"pin": "14", "color": "L", "commtxt": "", "dest": "G105", "destpin": "20"}, {"pin": "20", "color": "W", "commtxt": "", "dest": "G104", "destpin": "10"}, {"pin": "9", "color": "SB", "commtxt": "", "dest": "G104", "destpin": "4"}], "G105": [{"pin": "11", "color": "LG", "commtxt": "", "dest": "G72", "destpin": "15"}, {"pin": "22", "color": "W", "commtxt": "", "dest": "G72", "destpin": "16"}], "G94": [{"pin": "8", "color": "LG", "commtxt": "", "dest": "G67", "destpin": "17"}], "A99": [{"pin": "43", "color": "W", "commtxt": "(*8)", "dest": "AG2", "destpin": "14"}, {"pin": "27", "color": "V", "commtxt": "(*8)", "dest": "AG2", "destpin": "15"}], "AG2": [{"pin": "14", "color": "W", "commtxt": "(*8)", "dest": "G96", "destpin": "19"}, {"pin": "15", "color": "V", "commtxt": "(*8)", "dest": "G96", "destpin": "8"}], "GA2": [{"pin": "2", "color": "SB", "commtxt": "(*8)", "dest": "A99", "destpin": "18"}, {"pin": "2", "color": "W", "commtxt": "", "dest": "G18", "destpin": "20"}], "A98": [{"pin": "38", "color": "Y", "commtxt": "(*8)", "dest": "AG1", "destpin": "19"}, {"pin": "39", "color": "W", "commtxt": "(*8)", "dest": "AG1", "destpin": "18"}], "AG1": [{"pin": "19", "color": "Y", "commtxt": "(*8)", "dest": "G104", "destpin": "1"}, {"pin": "18", "color": "W", "commtxt": "(*8)", "dest": "G104", "destpin": "7"}, {"pin": "19", "color": "L", "commtxt": "(*7)", "dest": "A39", "destpin": "19"}, {"pin": "20", "color": "P", "commtxt": "(*7)", "dest": "A39", "destpin": "5"}, {"pin": "15", "color": "W", "commtxt": "", "dest": "A24", "destpin": "18"}, {"pin": "16", "color": "W", "commtxt": "", "dest": "A24", "destpin": "18"}, {"pin": "14", "color": "B", "commtxt": "", "dest": "A24", "destpin": "8"}, {"pin": "15", "color": "B", "commtxt": "", "dest": "A24", "destpin": "8"}, {"pin": "?", "color": "", "commtxt": "", "dest": "AG1", "destpin": ""}, {"pin": "?", "color": "", "commtxt": "", "dest": "AG1", "destpin": ""}], "G104": [{"pin": "7", "color": "W", "commtxt": "(*7)", "dest": "AG1", "destpin": "19"}, {"pin": "1", "color": "Y", "commtxt": "(*7)", "dest": "AG1", "destpin": "20"}], "G92": [{"pin": "22", "color": "R", "commtxt": "", "dest": "4D", "destpin": "22"}], "A39": [{"pin": "34", "color": "V", "commtxt": "(*7)", "dest": "GA2", "destpin": "2"}], "G103": [{"pin": "13", "color": "W", "commtxt": "", "dest": "AG1", "destpin": "15"}, {"pin": "13", "color": "W", "commtxt": "", "dest": "AG1", "destpin": "16"}, {"pin": "3", "color": "G", "commtxt": "", "dest": "AG1", "destpin": "14"}, {"pin": "3", "color": "G", "commtxt": "", "dest": "AG1", "destpin": "15"}], "G168": [{"pin": "14", "color": "W", "commtxt": "", "dest": "AG1", "destpin": "15"}, {"pin": "14", "color": "W", "commtxt": "", "dest": "AG1", "destpin": "16"}, {"pin": "3", "color": "G", "commtxt": "", "dest": "AG1", "destpin": "14"}, {"pin": "3", "color": "G", "commtxt": "", "dest": "AG1", "destpin": "15"}], "G102": [{"pin": "15", "color": "W", "commtxt": "", "dest": "GN3", "destpin": "14"}, {"pin": "5", "color": "GR", "commtxt": "", "dest": "GN3", "destpin": "15"}], "GN3": [{"pin": "14", "color": "W", "commtxt": "", "dest": "N25", "destpin": "12"}, {"pin": "15", "color": "GR", "commtxt": "", "dest": "N25", "destpin": "11"}], "G114": [{"pin": "14", "color": "V", "commtxt": "", "dest": "G72", "destpin": "5"}, {"pin": "6", "color": "B", "commtxt": "", "dest": "G72", "destpin": "14"}], "G67": [{"pin": "6", "color": "BE", "commtxt": "", "dest": "HG5", "destpin": "1"}, {"pin": "4", "color": "B", "commtxt": "", "dest": "HG4", "destpin": "2"}, {"pin": "19", "color": "R", "commtxt": "", "dest": "HG4", "destpin": "4"}, {"pin": "5", "color": "W", "commtxt": "", "dest": "HG4", "destpin": "3"}, {"pin": "2", "color": "W", "commtxt": "", "dest": "G99", "destpin": "3"}, {"pin": "12", "color": "W", "commtxt": "", "dest": "G99", "destpin": "4"}, {"pin": "15", "color": "L", "commtxt": "", "dest": "G99", "destpin": "16"}, {"pin": "22", "color": "LG", "commtxt": "", "dest": "G20", "destpin": "5"}, {"pin": "21", "color": "W", "commtxt": "", "dest": "G20", "destpin": "12"}, {"pin": "23", "color": "W-B", "commtxt": "", "dest": "G99", "destpin": "9"}, {"pin": "18", "color": "", "commtxt": "", "dest": "", "destpin": ""}], "HG5": [{"pin": "1", "color": "BE", "commtxt": "", "dest": "HG3", "destpin": "20"}, {"pin": "9", "color": "LA-GR", "commtxt": "", "dest": "HG4", "destpin": "20"}, {"pin": "10", "color": "LA-B", "commtxt": "", "dest": "HG4", "destpin": "11"}], "HG3": [{"pin": "20", "color": "B", "commtxt": "", "dest": "PG4", "destpin": "1"}, {"pin": "11", "color": "B", "commtxt": "", "dest": "PG5", "destpin": "12"}, {"pin": "9", "color": "R", "commtxt": "", "dest": "PG5", "destpin": "2"}, {"pin": "10", "color": "W", "commtxt": "", "dest": "PG5", "destpin": "1"}, {"pin": "8", "color": "", "commtxt": "", "dest": "", "destpin": ""}], "PG4": [{"pin": "1", "color": "R", "commtxt": "", "dest": "P25", "destpin": "5"}], "HG4": [{"pin": "2", "color": "B", "commtxt": "", "dest": "HG3", "destpin": "11"}, {"pin": "4", "color": "R", "commtxt": "", "dest": "HG3", "destpin": "9"}, {"pin": "3", "color": "W", "commtxt": "", "dest": "HG3", "destpin": "10"}, {"pin": "20", "color": "LA-R", "commtxt": "", "dest": "G6", "destpin": "2"}, {"pin": "11", "color": "LA-BE", "commtxt": "", "dest": "G6", "destpin": "4"}, {"pin": "5", "color": "", "commtxt": "", "dest": "", "destpin": ""}], "PG5": [{"pin": "12", "color": "B", "commtxt": "", "dest": "P25", "destpin": "1"}, {"pin": "2", "color": "R", "commtxt": "", "dest": "P25", "destpin": "4"}, {"pin": "1", "color": "W", "commtxt": "", "dest": "P25", "destpin": "2"}, {"pin": "13", "color": "", "commtxt": "", "dest": "", "destpin": ""}], "G5": [{"pin": "1", "color": "LA-B", "commtxt": "", "dest": "IG3", "destpin": "15"}, {"pin": "3", "color": "LA-BR", "commtxt": "", "dest": "IG3", "destpin": "1"}], "IG3": [{"pin": "15", "color": "W", "commtxt": "", "dest": "I1", "destpin": "1"}, {"pin": "1", "color": "GR", "commtxt": "", "dest": "I1", "destpin": "2"}], "G66": [{"pin": "5", "color": "LA-W", "commtxt": "", "dest": "G5", "destpin": "2"}, {"pin": "1", "color": "LA-B", "commtxt": "", "dest": "G5", "destpin": "4"}, {"pin": "6", "color": "LA-L", "commtxt": "", "dest": "HG5", "destpin": "9"}, {"pin": "2", "color": "LA-G", "commtxt": "", "dest": "HG5", "destpin": "10"}, {"pin": "3", "color": "GR", "commtxt": "", "dest": "G190", "destpin": "15"}, {"pin": "4", "color": "LG", "commtxt": "", "dest": "4A", "destpin": "10"}, {"pin": "7", "color": "W-B", "commtxt": "", "dest": "GC", "destpin": ""}], "G6": [{"pin": "1", "color": "LA-BE", "commtxt": "", "dest": "JG3", "destpin": "15"}, {"pin": "3", "color": "LA-LG", "commtxt": "", "dest": "JG3", "destpin": "1"}], "JG3": [{"pin": "15", "color": "W", "commtxt": "", "dest": "J1", "destpin": "1"}, {"pin": "1", "color": "GR", "commtxt": "", "dest": "J1", "destpin": "2"}], "G65": [{"pin": "3", "color": "LA-W", "commtxt": "", "dest": "GM3", "destpin": "6"}, {"pin": "1", "color": "LA-R", "commtxt": "", "dest": "GM3", "destpin": "5"}, {"pin": "6", "color": "LA-Y", "commtxt": "", "dest": "GN1", "destpin": "8"}, {"pin": "2", "color": "LA-B", "commtxt": "", "dest": "GN1", "destpin": "1"}], "GM3": [{"pin": "6", "color": "LA-LG", "commtxt": "", "dest": "KM1", "destpin": "15"}, {"pin": "5", "color": "LA-R", "commtxt": "", "dest": "KM1", "destpin": "14"}], "KM1": [{"pin": "15", "color": "LA-W", "commtxt": "", "dest": "K1", "destpin": "1"}, {"pin": "14", "color": "LA-GR", "commtxt": "", "dest": "K1", "destpin": "2"}], "GN1": [{"pin": "8", "color": "LA-LG", "commtxt": "", "dest": "LN1", "destpin": "11"}, {"pin": "1", "color": "LA-W", "commtxt": "", "dest": "LN1", "destpin": "12"}], "LN1": [{"pin": "11", "color": "LA-W", "commtxt": "", "dest": "L1", "destpin": "1"}, {"pin": "12", "color": "LA-GR", "commtxt": "", "dest": "L1", "destpin": "2"}], "G190": [{"pin": "17", "color": "L", "commtxt": "", "dest": "4A", "destpin": "40"}], "G99": [{"pin": "1", "color": "W", "commtxt": "(*8)", "dest": "4D", "destpin": "21"}, {"pin": "1", "color": "W", "commtxt": "(*7)", "dest": "AG4", "destpin": "8"}, {"pin": "17", "color": "B", "commtxt": "(*7)", "dest": "AG7", "destpin": "7"}, {"pin": "17", "color": "L", "commtxt": "(*8)", "dest": "AG3", "destpin": "17"}, {"pin": "10", "color": "W-B", "commtxt": "", "dest": "G20", "destpin": "4"}], "AG4": [{"pin": "8", "color": "LA-W", "commtxt": "(*7)", "dest": "A74", "destpin": "9"}], "A74": [{"pin": "10", "color": "W", "commtxt": "(*7)", "dest": "A94", "destpin": "4"}], "C67": [{"pin": "4", "color": "W", "commtxt": "(*7)", "dest": "C31", "destpin": "1"}, {"pin": "4", "color": "W", "commtxt": "(*7)", "dest": "C31", "destpin": "2"}], "G178": [{"pin": "1", "color": "#", "commtxt": "", "dest": "G177", "destpin": "1"}, {"pin": "4", "color": "#", "commtxt": "", "dest": "G177", "destpin": "4"}, {"pin": "2", "color": "#", "commtxt": "", "dest": "G177", "destpin": "2"}, {"pin": "3", "color": "#", "commtxt": "", "dest": "G177", "destpin": "3"}, {"pin": "5", "color": "", "commtxt": "", "dest": "", "destpin": ""}], "AG7": [{"pin": "7", "color": "P", "commtxt": "(*7)", "dest": "A39", "destpin": "35"}], "AG3": [{"pin": "17", "color": "P", "commtxt": "(*8)", "dest": "A99", "destpin": "24"}], "GD": [{"pin": "?", "color": "W-B", "commtxt": "", "dest": "G99", "destpin": "11"}], "4D": [{"pin": "30", "color": "LA-B", "commtxt": "", "dest": "G91", "destpin": "11"}], "G91": [{"pin": "6", "color": "LA-R", "commtxt": "", "dest": "G98", "destpin": "8"}], "G98": [{"pin": "7", "color": "W", "commtxt": "", "dest": "G67", "destpin": "1"}], "G20,z6": [{"pin": "?", "color": "", "commtxt": "", "dest": "z6", "destpin": "3"}, {"pin": "?", "color": "", "commtxt": "", "dest": "z6", "destpin": "9"}, {"pin": "?", "color": "", "commtxt": "", "dest": "z6", "destpin": "10"}]};</script>
 <script>
-// ---- wheel zoom + drag pan (strip layout) ----
+var _base=1;
+function fit(){ var c=document.getElementById('canvas'); var s=document.getElementById('stage');
+  var availW=s.clientWidth-32, availH=s.clientHeight-32;
+  var k=Math.min(availW/c.offsetWidth, availH/c.offsetHeight); _base=k; _fitK=k; _tx=0; _ty=0; _tx=0; _ty=0;
+  c.style.transform='translate(0px,0px) scale('+k+')';
+  c.style.marginBottom=(c.offsetHeight*k-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*k-c.offsetWidth)+'px';
+}
+function zoom(dir){ var c=document.getElementById('canvas'); _base*= dir>0?1.25:0.8;
+  var mn=(typeof _fitK==='number'?_fitK:0.15);
+  _base=Math.max(mn,Math.min(6,_base));
+  if(_base<=mn+1e-9){ _tx=0; _ty=0; }
+  c.style.transform='translate('+_tx+'px,'+_ty+'px) scale('+_base+')';
+  c.style.marginBottom=(c.offsetHeight*_base-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*_base-c.offsetWidth)+'px';
+}
+window.addEventListener('load',fit);
+window.addEventListener('resize',fit);
+// ---- wheel zoom (to cursor) + drag pan ----
+var _tx=0,_ty=0;
+function _applyT(){ var c=document.getElementById('canvas');
+  if(!c) return;
+  c.style.transformOrigin='top left';
+  c.style.transform='translate('+_tx+'px,'+_ty+'px) scale('+_base+')';
+  c.style.marginBottom=(c.offsetHeight*_base-c.offsetHeight)+'px';
+  c.style.marginRight=(c.offsetWidth*_base-c.offsetWidth)+'px';
+}
 (function(){
-  var sc=document.querySelector('.scroll'); var fig=document.querySelector('figure.strip');
-  if(!sc||!fig) return;
-  sc.style.cursor='grab';
-  var k=1, k0=1;
-  function calcK0(){ k0=Math.min(1, sc.clientWidth/(fig.offsetWidth||1), sc.clientHeight/(fig.offsetHeight||1)); }
-  calcK0(); window.addEventListener('resize',calcK0);
-  sc.addEventListener('wheel',function(e){
+  var stage=document.getElementById('stage'); if(!stage) return;
+  stage.style.cursor='grab';
+  stage.addEventListener('wheel',function(e){
     e.preventDefault();
-    var r=sc.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
-    var old=k;
-    k*= e.deltaY<0?1.12:1/1.12;
-    calcK0();
-    k=Math.max(k0,Math.min(6,k));
-    if(k<=k0+1e-9){ sc.scrollLeft=0; sc.scrollTop=0; }
-    fig.style.transformOrigin='top left';
-    fig.style.transform='scale('+k+')';
-    sc.scrollLeft=(mx+sc.scrollLeft)*k/old-mx;
-    sc.scrollTop=(my+sc.scrollTop)*k/old-my;
+    var r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, old=_base;
+    _base*= e.deltaY<0?1.12:1/1.12;
+    var mn=(typeof _fitK==='number'?_fitK:0.15);
+    _base=Math.max(mn,Math.min(6,_base));
+    if(_base<=mn+1e-9){ _tx=0; _ty=0; }
+    _tx=mx-(mx-_tx)*(_base/old); _ty=my-(my-_ty)*(_base/old);
+    _applyT();
   },{passive:false});
   var drag=null,moved=0,suppress=false;
-  sc.addEventListener('mousedown',function(e){
+  stage.addEventListener('mousedown',function(e){
     if(e.button!==0) return;
-    drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop}; moved=0;
-    sc.style.cursor='grabbing'; e.preventDefault();
+    drag={x:e.clientX,y:e.clientY,tx:_tx,ty:_ty}; moved=0;
+    stage.style.cursor='grabbing'; e.preventDefault();
   });
   window.addEventListener('mousemove',function(e){
     if(!drag) return;
     moved=Math.max(moved,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
-    sc.scrollLeft=drag.l-(e.clientX-drag.x);
-    sc.scrollTop=drag.t-(e.clientY-drag.y);
+    _tx=drag.tx+(e.clientX-drag.x); _ty=drag.ty+(e.clientY-drag.y);
+    _applyT();
   });
   window.addEventListener('mouseup',function(){
     if(!drag) return;
-    drag=null; sc.style.cursor='grab';
+    drag=null; stage.style.cursor='grab';
     suppress=moved>4;
     setTimeout(function(){suppress=false;},80);
   });
-  sc.addEventListener('click',function(e){
+  stage.addEventListener('click',function(e){
     if(suppress){ e.stopPropagation(); e.preventDefault(); }
   },true);
 })();
+
+
+// ---- selection / multi-select (matches original EWD highlight) ----
+(function(){
+  var HL_PATH='#FF6666', HL_TEXT='#FF0000', HL_WIRE='#FF0000';
+  var SHAPES=['path','rect','circle','ellipse','line','polyline','polygon','text'];
+  var selected=[]; // [{attr,key,name,shapes:[]}]
+
+  function collect(el,res){
+    if(el.tagName && SHAPES.indexOf(el.tagName.toLowerCase())>=0) res.push(el);
+    if(el.querySelectorAll) el.querySelectorAll(SHAPES.join(',')).forEach(function(s){res.push(s);});
+    return res;
+  }
+  function owners(attr,key){
+    var res=[];
+    document.querySelectorAll('#canvas *').forEach(function(el){
+      if(el.getAttribute && el.getAttribute(attr)===key) res.push(el);
+    });
+    return res;
+  }
+  function attrOf(el){
+    while(el && el.getAttribute){
+      if(el.hasAttribute('ewd:code')) return ['ewd:code', el.getAttribute('ewd:code')];
+      // NOTE: the HTML parser lowercases attribute names, so the SVG's ewd:lineID is stored
+      // as ewd:lineid. Probe both so cable lines are selectable.
+      var lid = el.getAttribute('ewd:lineid') || el.getAttribute('ewd:lineID');
+      if(lid!==null && lid!=='' && lid!==undefined) return ['ewd:lineid', lid];
+      el=el.parentNode;
+    }
+    return null;
+  }
+  function titleOf(el){
+    var p=el;
+    while(p){ if(p.querySelector){ var t=p.querySelector('title'); if(t&&t.textContent) return t.textContent; } p=p.parentNode; }
+    return '';
+  }
+  function paint(el,isWire){
+    if(el.hasAttribute('ewd:oldColor')) return;
+    el.setAttribute('ewd:oldColor', el.style.fill||'');
+    el.setAttribute('ewd:oldStroke', el.style.stroke||'');
+    var tag=el.tagName.toLowerCase();
+    if(tag==='text'){ el.style.fill=HL_TEXT; }   // Ei8.Etd
+    else if(isWire){ el.style.stroke=HL_WIRE; }  // wires
+    else { el.style.fill=HL_PATH; }              // Ei8.Etc
+  }
+  function unpaint(el){
+    if(el.hasAttribute('ewd:oldColor')){ el.style.fill=el.getAttribute('ewd:oldColor'); el.removeAttribute('ewd:oldColor'); }
+    if(el.hasAttribute('ewd:oldStroke')){ el.style.stroke=el.getAttribute('ewd:oldStroke'); el.removeAttribute('ewd:oldStroke'); }
+  }
+  function shapesFor(attr,key){
+    var shapes=[], seen=[];
+    owners(attr,key).forEach(function(o){ collect(o,shapes); });
+    return shapes.filter(function(s){ if(seen.indexOf(s)>=0) return false; seen.push(s); return true; });
+  }
+  function idxOf(attr,key){ for(var i=0;i<selected.length;i++){ if(selected[i].attr===attr&&selected[i].key===key) return i; } return -1; }
+  function add(attr,key,name){
+    if(idxOf(attr,key)>=0) return;
+    var shapes=shapesFor(attr,key);
+    shapes.forEach(function(s){ paint(s, attr==='ewd:lineid'); });
+    selected.push({attr:attr,key:key,name:name||'',shapes:shapes});
+  }
+  function removeAt(i){ var it=selected[i]; if(!it) return; it.shapes.forEach(unpaint); selected.splice(i,1); }
+  function clearAll(){ while(selected.length){ removeAt(selected.length-1); } }
+  function detailCodesFor(key){
+    var candidates=[key];
+    String(key).split(',').forEach(function(s){ s=s.trim(); if(s&&candidates.indexOf(s)<0) candidates.push(s); });
+    var out=[];
+    candidates.forEach(function(c){ if(window.CONNECT&&window.CONNECT[c]) out.push(c); });
+    return out.length?out:[key];
+  }
+  // ---- flash selected elements (matches original EWD blink) ----
+  var blinkTimer=null, blinkPhase=true;
+  function blinkTick(){
+    blinkPhase=!blinkPhase;
+    for(var i=0;i<selected.length;i++){
+      var it=selected[i], isWire=(it.attr==='ewd:lineid');
+      for(var j=0;j<it.shapes.length;j++){
+        var s=it.shapes[j], tag=s.tagName.toLowerCase();
+        if(blinkPhase){                       // show highlight
+          if(tag==='text') s.style.fill=HL_TEXT;
+          else if(isWire) s.style.stroke=HL_WIRE;
+          else s.style.fill=HL_PATH;
+        } else {                              // show original colour
+          if(s.hasAttribute('ewd:oldColor')) s.style.fill=s.getAttribute('ewd:oldColor')||'';
+          if(s.hasAttribute('ewd:oldStroke')) s.style.stroke=s.getAttribute('ewd:oldStroke')||'';
+        }
+      }
+    }
+  }
+  function syncBlink(){
+    if(selected.length && !blinkTimer){ blinkTimer=setInterval(blinkTick, 430); }
+    else if(!selected.length && blinkTimer){ clearInterval(blinkTimer); blinkTimer=null; blinkPhase=true; }
+  }
+  function updateInfo(){
+    syncBlink();
+    var info=document.getElementById('ewdInfo'), bd=document.getElementById('btnDetail');
+    if(!selected.length){ if(info) info.textContent='— кликните по элементу (Ctrl/Shift+клик — мультивыбор) —'; if(bd) bd.disabled=true; window._sel=null; return; }
+    if(bd) bd.disabled=false;
+    if(selected.length===1){
+      var it=selected[0];
+      if(info) info.textContent=(it.name||it.key)+'  ['+it.key+']';
+    } else {
+      if(info) info.textContent='выбрано элементов: '+selected.length;
+    }
+    var last=selected[selected.length-1];
+    window._sel={
+      name:last.name, display:last.key, codes:detailCodesFor(last.key),
+      items:selected.map(function(it){ return {name:it.name, key:it.key, codes:detailCodesFor(it.key)}; })
+    };
+  }
+  // Selection must NOT move the view — just highlight (per request).
+  function scrollFirst(){ /* intentionally no auto-scroll/center */ }
+  function selectSingle(attr,key,name){ clearAll(); add(attr,key,name); updateInfo(); }
+  function toggle(attr,key,name){
+    var i=idxOf(attr,key);
+    if(i>=0) removeAt(i); else add(attr,key,name);
+    updateInfo();
+    if(i<0) scrollFirst();
+  }
+  // public: highlight a (possibly composite) code — used by the parent tree. Single item.
+  window.highlightCode=function(codeList, name){
+    clearAll();
+    if(!codeList){ updateInfo(); return; }
+    var raw=String(codeList).trim();
+    var candidates=[raw];
+    raw.split(',').forEach(function(s){ s=s.trim(); if(s&&candidates.indexOf(s)<0) candidates.push(s); });
+    var shapes=[], seen=[];
+    candidates.forEach(function(code){ owners('ewd:code',code).forEach(function(o){ collect(o,shapes); }); });
+    var uniq=shapes.filter(function(s){ if(seen.indexOf(s)>=0) return false; seen.push(s); return true; });
+    uniq.forEach(function(s){ paint(s,false); });
+    var nm=name||'';
+    if(!nm){ var o0=owners('ewd:code',candidates[0])[0]; if(o0) nm=titleOf(o0); }
+    selected.push({attr:'ewd:code',key:raw,name:nm||raw,shapes:uniq});
+    updateInfo(); scrollFirst();
+  };
+  window.clearHighlight=function(){ clearAll(); updateInfo(); };
+  function onClick(e){
+    var hit=attrOf(e.target);
+    var multi=e.ctrlKey||e.metaKey||e.shiftKey;
+    if(!hit){ if(!multi){ clearAll(); updateInfo(); } return; }
+    e.preventDefault();
+    var name=titleOf(e.target);
+    if(multi) toggle(hit[0],hit[1],name);
+    else selectSingle(hit[0],hit[1],name);
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var c=document.getElementById('canvas');
+    if(c) c.addEventListener('click',onClick);
+  });
+})();
+
+// ---- Component Detail button (matches original EWD "Component Detail") ----
+function wireColor(code){
+  var m={L:'#3366ff',B:'#222222',R:'#e02020',G:'#20b020',Y:'#e0c020',O:'#f08020',P:'#d060e0',W:'#ffffff',
+         BR:'#8a5a2b',GR:'#9098a0',SB:'#79c7f0',LG:'#7fe07f',V:'#8030d0',R2:'#e02020'};
+  code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');
+  return m[code]||'#d8dee4';
+}
+window.CONNMAP={}; window.SIGDEC={}; window.PINSIG={}; window.SIGDICT={}; window.BLOCKSIG={}; window.FITIDX={}; window.PINDETAIL={};
+function __ld(u,k){ try{ fetch(u).then(function(r){return r.json()}).then(function(m){window[k]=m||{};}).catch(function(){}); }catch(e){} }
+__ld('conn_map.json?v=5','CONNMAP');
+__ld('signal_decoder.json?v=5','SIGDEC');
+__ld('pin_signals.json?v=5','PINSIG');
+__ld('signal_dict.json?v=6','SIGDICT');
+__ld('block_signals.json?v=5','BLOCKSIG');
+__ld('fitbody_index.json?v=5','FITIDX');
+__ld('pin_detail.json?v=6','PINDETAIL');
+function closeDetail(){ var m=document.getElementById('detailModal'); if(m) m.style.display='none'; }
+function loadPinDetail(){ if(window.PINDETAIL&&window.PINDETAIL.__ok) return Promise.resolve(window.PINDETAIL);
+  if(!window.__posLoad){ window.__posLoad=fetch('pos_index.json?v=2').then(function(r){return r.json()}).then(function(m){window.POSIDX=m||{};}).catch(function(){window.POSIDX=window.POSIDX||{};}); }
+  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=6').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
+function eH(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function zoomImg(src){ var lb=document.getElementById('imgLb'); if(!lb){ lb=document.createElement('div'); lb.id='imgLb'; lb.onclick=function(){lb.style.display='none';}; lb.innerHTML='<img alt="">'; document.body.appendChild(lb); } var im=lb.querySelector('img'); im.src=src; lb.style.display='flex'; }
+function openFitBody(name,page,code){
+  var mo=document.getElementById('fbModal');
+  if(!mo){ mo=document.createElement('div'); mo.id='fbModal'; document.body.appendChild(mo); }
+  mo.innerHTML='<div class="fbBox"><div class="fbHead"><b>Расположение (Position of Parts) — '+eH(name)+'</b><button class="btnS" onclick="document.getElementById(\'fbModal\').style.display=\'none\'">✕ Закрыть</button></div><div class="fbNote">Загрузка '+eH(page)+'…</div></div>';
+  mo.style.display='flex';
+  fetchPageText(page).then(function(t){
+    var m=t.match(/<svg[\s\S]*<\/svg>/i);
+    var box=mo.querySelector('.fbBox');
+    if(!m){ box.innerHTML+='<div class="fbNote">Схема не найдена.</div>'; return; }
+    box.innerHTML='<div class="fbHead"><b>Расположение (Position of Parts) — '+eH(name)+'</b><small class="mono">'+eH(page)+'</small><button class="btnS" onclick="document.getElementById(\'fbModal\').style.display=\'none\'">✕ Закрыть</button></div><div class="fbWrap">'+m[0]+'</div><div class="fbNote"></div>';
+    var svg=box.querySelector('.fbWrap svg');
+    var note=box.querySelector('.fbNote');
+    if(!svg){ note.textContent='SVG не найден.'; return; }
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.width='100%'; svg.style.height='auto'; svg.style.maxHeight='78vh';
+    (function(){
+      var wrap=box.querySelector('.fbWrap'); if(!wrap) return;
+      wrap.style.transformOrigin='top left'; wrap.style.cursor='grab';
+      var s=1,tx=0,ty=0;
+      function ap(){ wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+      wrap.addEventListener('wheel',function(e){
+        e.preventDefault();
+        var r=wrap.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top, old=s;
+        s*= e.deltaY<0?1.12:1/1.12;
+        s=Math.max(1,Math.min(6,s));
+        if(s<=1+1e-9){ tx=0; ty=0; ap(); return; }
+        tx=mx-(mx-tx)*(s/old); ty=my-(my-ty)*(s/old);
+        ap();
+      },{passive:false});
+      var drag=null,mv=0,sup=false;
+      var move=function(e){
+        if(!drag) return;
+        mv=Math.max(mv,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
+        tx=drag.tx+(e.clientX-drag.x); ty=drag.ty+(e.clientY-drag.y); ap();
+      };
+      var up=function(){
+        if(!drag) return;
+        drag=null; wrap.style.cursor='grab';
+        sup=mv>4; setTimeout(function(){sup=false;},80);
+        window.removeEventListener('mousemove',move); window.removeEventListener('mouseup',up);
+      };
+      wrap.addEventListener('mousedown',function(e){
+        if(e.button!==0) return;
+        drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty}; mv=0;
+        wrap.style.cursor='grabbing'; e.preventDefault();
+        window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+      });
+      wrap.addEventListener('click',function(e){ if(sup){ e.stopPropagation(); e.preventDefault(); } },true);
+    })();
+    var nm=(name||'').toLowerCase(); var found=[];
+    var as=svg.querySelectorAll('a');
+    for(var i=0;i<as.length;i++){
+      var a=as[i];
+      var ac=(a.getAttribute('ewd:code')||'').toLowerCase();
+      var tl=a.querySelector('title');
+      var tt=(tl?(tl.textContent||''):'').trim().toLowerCase();
+      var match=false;
+      if(code){ match=(ac===String(code).toLowerCase()); }
+      else { match=!!(tt&&nm&&tt.indexOf(nm)>=0); }
+      if(match){ found.push(a); ewdMarkHi(svg,a); }
+    }
+    if(found.length){
+      if(code){ note.innerHTML='Подсвечен разъём '+eH(code)+' — кружок с его кодом на схеме.'; }
+      else { note.innerHTML='Подсвечены разъёмы блока «'+eH(name)+'». Совпадений: '+found.length+'.'; }
+    } else {
+      var texts=svg.querySelectorAll('text'), tf=0;
+      for(var ti=0;ti<texts.length;ti++){
+        var tx=(texts[ti].textContent||'').trim().toLowerCase();
+        if(nm&&tx===nm){ texts[ti].classList.add('ewdHiText'); tf++; }
+      }
+      if(tf){ note.innerHTML='Подсвечена метка «'+eH(name)+'» на схеме расположения.'; }
+      else { note.innerHTML='Маркер для «'+eH(name)+'»'+(code?' (разъём '+eH(code)+')':'')+' не найден — показана вся страница.'; }
+    }
+  }).catch(function(e){ var n=mo.querySelector('.fbNote'); if(n) n.textContent='Ошибка загрузки: '+e; });
+}
+var WCOL={B:'#000000',W:'#FFFFFF',R:'#E60012',G:'#009944',L:'#0068B7',Y:'#FFEA00',P:'#EA609E',V:'#6B1685',PU:'#6B1685',O:'#F39800',N:'#94252A',BR:'#94252A',GR:'#9FA0A0',GY:'#9FA0A0',LG:'#8FC31F',SB:'#00B4ED',BG:'#F2C989',BE:'#F2C989',LA:'#8187C2',DG:'#666464',SL:'#708090'};
+var WRU={B:'чёрный',W:'белый',R:'красный',G:'зелёный',L:'синий',Y:'жёлтый',P:'розовый',V:'фиолетовый',PU:'пурпурный',O:'оранжевый',N:'коричневый',BR:'коричневый',GR:'серый',GY:'серый',LG:'светло-зелёный',SB:'голубой',BG:'бежевый',BE:'бежевый',LA:'лавандовый',DG:'тёмно-серый',SL:'сланцевый'};
+var WRUI={B:'чёрной',W:'белой',R:'красной',G:'зелёной',L:'синей',Y:'жёлтой',P:'розовой',V:'фиолетовой',PU:'пурпурной',O:'оранжевой',N:'коричневой',BR:'коричневой',GR:'серой',GY:'серой',LG:'светло-зелёной',SB:'голубой',BG:'бежевой',BE:'бежевой',LA:'лавандовой',DG:'тёмно-серой',SL:'сланцевой'};
+function wireChip(code){
+  var s=String(code), p=s.split('-'), base=(p[0]||'').toUpperCase(), stripe=(p[1]||'').toUpperCase();
+  var cb=WCOL[base], cs=stripe?WCOL[stripe]:null;
+  if(!cb) return eH(s);
+  var bg='display:inline-block;width:22px;height:11px;border:1px solid #666;border-radius:2px;vertical-align:-1px;margin-right:5px;';
+  if(stripe&&cs) bg+='background:linear-gradient(135deg,'+cb+' 0 38%,'+cs+' 38% 62%,'+cb+' 62% 100%);';
+  else bg+='background:'+cb+';';
+  var tip=(WRU[base]||base)+(stripe?(' с '+(WRUI[stripe]||stripe)+' полосой'):'');
+  return '<span class="wchip" style="'+bg+'" title="'+tip+'"></span>';
+}
+function posPages(cd,nm){
+  var P=window.POSIDX||{}, out=[];
+  var cs=(P.codes||{})[cd]||[];
+  if(cs.length) out=out.concat(cs);
+  if(!out.length){
+    var key=String(nm||'').trim().toLowerCase();
+    out=(P.names||{})[key]||[];
+  }
+  out=out.filter(function(v,i,a){return a.indexOf(v)===i;});
+  function rank(f){ return /fitBodyL|locEngineL|locInpaneL/.test(f)?0:1; }
+  out.sort(function(a,b){ return rank(a)-rank(b); });
+  return out.slice(0,2);
+}
+function posLabel(fn){
+  var s=String(fn);
+  var m=s.match(/fitBody([LR])-?([PWG]\d*)/i);
+  if(m) return m[2]+' · '+m[1].toUpperCase();
+  return s.replace(/^scheme_/,'').replace(/\.html$/,'');
+}
+function openDetail(){
+  var sel=window._sel; if(!sel) return;
+  var items=sel.items||[{name:sel.name, key:sel.display, codes:sel.codes}];
+  loadPinDetail().then(function(){
+    var PD=window.PINDETAIL||{}, SIGD=window.SIGDICT||{}, FI=window.FITIDX||{}, BS=window.BLOCKSIG||{};
+    var out='';
+    var sig=items.map(function(it){return String(it.key||it.name||'');}).join('|');
+    if(window.__lastSig!==sig){ window.__lastSig=sig; window.__showAll=false; }
+    items.forEach(function(it){
+      var name=it.name||it.key||'';
+      var raw=(it.codes||[]).slice();
+      var codes=raw.slice();
+      for(var xi=0;xi<codes.length;xi++){
+        var xl=(window.CONNMAP||{})[codes[xi]]||[];
+        if(xl.length&&xl[0].name){
+          for(var xk in (window.CONNMAP||{})){
+            var xL=window.CONNMAP[xk]||[];
+            if(xL.length&&xL[0].name===xl[0].name&&codes.indexOf(xk)<0) codes.push(xk);
+          }
+        }
+      }
+      var allCodes=codes.slice();
+      codes=window.__showAll?allCodes:raw;
+      var fi=FI[String(name).toLowerCase()];
+      if(!fi){ for(var fk=0;fk<codes.length&&!fi;fk++){ var fl=(window.CONNMAP||{})[codes[fk]]||[]; if(fl.length&&fl[0].name) fi=FI[String(fl[0].name).toLowerCase()]; } }
+      var pgs=posPages('',String(name).toLowerCase());
+      if(!pgs.length){ for(var pk=0;pk<codes.length&&!pgs.length;pk++){ var pl=(window.CONNMAP||{})[codes[pk]]||[]; if(pl.length&&pl[0].name) pgs=posPages('',String(pl[0].name).toLowerCase()); } }
+      if(!pgs.length){ for(var pk2=0;pk2<codes.length&&!pgs.length;pk2++){ var pz=posPages(codes[pk2],''); if(pz.length) pgs=pz; } }
+      if(fi&&fi.length){ pgs=pgs.concat(fi.map(function(p){ return /^scheme_/.test(p)?p:('scheme_fitBodyL-'+p+'.html'); })); pgs=pgs.filter(function(v,i,a){return a.indexOf(v)===i;}); function rk2(f){ return /fitBodyL|locEngineL|locInpaneL/.test(f)?0:1; } pgs.sort(function(a,b){ return rk2(a)-rk2(b); }); pgs=pgs.slice(0,2); }
+      var pg=(fi&&fi.length)?fi[0]:((fi&&fi.page)||'');
+      out+='<div class="dHead"><div><div class="dTitle">'+eH(name)+(it.key&&it.key!==name?' <span class="mono">['+eH(it.key)+']</span>':'')+'</div><div class="src">Источник: '+eH(location.pathname.split('/').pop())+'</div></div>';
+      pgs.slice(0,2).forEach(function(pg1){ out+='<button class="btnP" onclick="openFitBody(this.getAttribute(\'data-n\'),this.getAttribute(\'data-p\'),this.getAttribute(\'data-c\'))" data-n="'+eH(name)+'" data-p="'+eH(pg1)+'" data-c="'+eH((raw[0]||''))+'">📍 Где находится — '+eH(posLabel(pg1))+'</button>'; });
+      out+='</div>';
+      if(allCodes.length>raw.length){
+        var extra=allCodes.filter(function(c){return raw.indexOf(c)<0;});
+        if(window.__showAll){ out+='<div class="small"><button class="btnS" onclick="window.__showAll=false;openDetail();">⬅ Только выбранный ('+eH(raw.join(', '))+')</button></div>'; }
+        else { out+='<div class="small"><button class="btnS" onclick="window.__showAll=true;openDetail();">➕ Показать все разъёмы блока ('+eH(extra.join(', '))+')</button></div>'; }
+      }
+      var strip='';
+      codes.forEach(function(cd){ var pd=PD[cd]; if(pd&&pd.pins) strip+='<span class="chip">'+eH(cd)+' ('+Object.keys(pd.pins).length+')</span>'; });
+      if(strip) out+='<div class="strip"><b>Пины:</b> '+strip+'</div>';
+      var any=false;
+      codes.forEach(function(cd){
+        var lst=(window.CONNMAP||{})[cd]||[];
+        var cm=(lst&&lst.length)?lst[0]:null;
+        var pd=PD[cd];
+        if(!pd&&!cm) return;
+        any=true;
+        out+='<div class="connSec"><div class="connHead">';
+        var img=(cm&&cm.img)||((cm&&cm.partNo)?'connfig/'+cm.partNo+'.svg':'');
+        if(img) out+='<img class="connImg" src="'+img+'" onclick="this.classList.toggle(\'big\')" title="Нажмите, чтобы увеличить или уменьшить">';
+        out+='<div class="connMeta"><b>Connector '+eH(cd)+'</b>'+(cm&&cm.name?' — '+eH(cm.name)+(cm.partNo?' ['+eH(cm.partNo)+']':'')+(cm.color?' · '+eH(cm.color):''):'');
+        var cpgs=posPages(cd,(cm&&cm.name)||name); if(!cpgs.length) cpgs=pgs;
+        cpgs.slice(0,2).forEach(function(pg1){ out+=' <button class="btnS" onclick="openFitBody(this.getAttribute(\'data-n\'),this.getAttribute(\'data-p\'),this.getAttribute(\'data-c\'))" data-n="'+eH((cm&&cm.name)||name)+'" data-p="'+eH(pg1)+'" data-c="'+eH(cd)+'">📍 Где находится ('+eH(posLabel(pg1))+')</button>'; });
+        out+='</div></div>';
+        if(pd&&pd.pins&&Object.keys(pd.pins).length){
+          out+='<details open><summary>Распиновка '+eH(cd)+' — пины, провода, сигналы (EN / RU)</summary>';
+          out+='<table class="pt"><tr><th>Пин</th><th>Провод</th><th>Цвет</th><th>Позиция</th><th>Сигнал</th><th>English</th><th>Описание (рус.)</th><th>Флаг</th><th>Вариант</th></tr>';
+          Object.keys(pd.pins).sort(function(a,b){return ((parseInt(a,10)||999)-(parseInt(b,10)||999))||String(a).localeCompare(String(b));}).forEach(function(pin){
+            pd.pins[pin].forEach(function(r,ri){
+              out+='<tr>'+(ri===0?'<td class="pin">'+eH(pin)+'</td>':'<td class="pin sub">〃</td>')+
+              '<td class="mono">'+(r.color?eH(r.color):'—')+'</td><td>'+(r.color?wireChip(r.color):'—')+'</td><td class="mono">'+(r.pos?eH(r.pos):'—')+'</td>'+
+              '<td class="sym">'+(r.sym?eH(r.sym):'—')+'</td>'+
+              '<td class="en">'+eH(r.en||'')+'</td><td>'+eH(r.ru||'')+'</td>'+
+              '<td>'+(r.flag==='стандарт'?'<span class="fstd">стандарт</span>':(r.flag?'<span class="fmod">'+eH(r.flag)+'</span>':''))+'</td>'+
+              '<td class="vn">'+eH(r.note||'')+'</td></tr>';
+            });
+          });
+          out+='</table></details>';
+        } else {
+          out+='<div class="small">Нет данных по пинам для этого разъёма.</div>';
+        }
+        out+='</div>';
+      });
+      if(!any){
+        var bs=BS[name]; var sigs=(bs&&bs.signals)||[];
+        if(sigs.length){
+          out+='<div class="connSec"><table class="pt"><tr><th>Сигнал</th><th>English</th><th>Описание (рус.)</th><th>Флаг</th></tr>';
+          sigs.forEach(function(s){ var d0=SIGD[s]||{};
+            out+='<tr><td class="sym">'+eH(s)+'</td><td class="en">'+eH(d0.en||'')+'</td><td>'+eH(d0.ru||'')+'</td><td>'+(d0.flag==='стандарт'?'<span class="fstd">стандарт</span>':(d0.flag?'<span class="fmod">'+eH(d0.flag)+'</span>':''))+'</td></tr>';
+          });
+          out+='</table></div>';
+        } else {
+          out+='<div class="small">Нет данных.</div>';
+        }
+      }
+    });
+    var notes=[];
+    var ts=document.querySelectorAll('svg text');
+    for(var i=0;i<ts.length;i++){ var s=(ts[i].textContent||'').trim(); if(/^\*\d+\s*:/.test(s)&&notes.indexOf(s)<0) notes.push(s); }
+    if(notes.length) out+='<div class="legend"><b>Пояснения со схемы (обозначения вариантов):</b><br>'+notes.map(eH).join(' &nbsp;·&nbsp; ')+'</div>';
+    document.getElementById('detailBody').innerHTML=out;
+    document.getElementById('detailTitle').textContent='Component Detail — '+items.map(function(x){return x.name||x.key||'';}).join(', ');
+    document.getElementById('detailModal').style.display='flex';
+  });
+}
+
 </script>
 </body>
 </html>
