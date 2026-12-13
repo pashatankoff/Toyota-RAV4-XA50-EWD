@@ -17,3 +17,6 @@ Thumbs.db
 *.tmp
 *.log
 diag_*.txt
+
+# Релизные архивы (загружаются в GitHub Releases отдельно)
+release/
