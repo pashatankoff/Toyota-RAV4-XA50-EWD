@@ -2138,15 +2138,15 @@ window.CONNMAP={}; window.SIGDEC={}; window.PINSIG={}; window.SIGDICT={}; window
 function __ld(u,k){ try{ fetch(u).then(function(r){return r.json()}).then(function(m){window[k]=m||{};}).catch(function(){}); }catch(e){} }
 __ld('conn_map.json?v=5','CONNMAP');
 __ld('signal_decoder.json?v=5','SIGDEC');
-__ld('pin_signals.json?v=5','PINSIG');
+__ld('pin_signals.json?v=6','PINSIG');
 __ld('signal_dict.json?v=6','SIGDICT');
 __ld('block_signals.json?v=5','BLOCKSIG');
 __ld('fitbody_index.json?v=5','FITIDX');
-__ld('pin_detail.json?v=6','PINDETAIL');
+__ld('pin_detail.json?v=7','PINDETAIL');
 function closeDetail(){ var m=document.getElementById('detailModal'); if(m) m.style.display='none'; }
 function loadPinDetail(){ if(window.PINDETAIL&&window.PINDETAIL.__ok) return Promise.resolve(window.PINDETAIL);
   if(!window.__posLoad){ window.__posLoad=fetch('pos_index.json?v=2').then(function(r){return r.json()}).then(function(m){window.POSIDX=m||{};}).catch(function(){window.POSIDX=window.POSIDX||{};}); }
-  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=6').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
+  return window.__posLoad.then(function(){ return fetch('pin_detail.json?v=7').then(function(r){return r.json()}).then(function(m){window.PINDETAIL=m||{};window.PINDETAIL.__ok=1;return window.PINDETAIL;}).catch(function(){window.PINDETAIL=window.PINDETAIL||{};return window.PINDETAIL;}); }); }
 function eH(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function zoomImg(src){ var lb=document.getElementById('imgLb'); if(!lb){ lb=document.createElement('div'); lb.id='imgLb'; lb.onclick=function(){lb.style.display='none';}; lb.innerHTML='<img alt="">'; document.body.appendChild(lb); } var im=lb.querySelector('img'); im.src=src; lb.style.display='flex'; }
 function openFitBody(name,page,code){

@@ -17,6 +17,12 @@ Thumbs.db
 *.tmp
 *.log
 diag_*.txt
+graphify-out/
+tools/
+
 
 # Релизные архивы (загружаются в GitHub Releases отдельно)
 release/
+
+#статья на DRIV2
+drive2/
